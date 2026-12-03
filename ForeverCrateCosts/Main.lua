@@ -118,8 +118,8 @@ local function render()
     sourceButton:SetText(mode=="cache" and "[Auctionator]" or "Auctionator")
     sourceButton:SetEnabled(not job and type(cacheAPI())=="function")
     if mode=="cache" then
-        status:SetText(string.format(T("Auctionator: %d / 126 цен. ≈ Оценка без проверки лотов.",
-            "Auctionator: %d / 126 prices. ≈ Cached; stock not checked."),cacheCount))
+        status:SetText(string.format(T("Auctionator: %d / 126 цен. Оценка по сохранённым ценам.",
+            "Auctionator: %d / 126 prices. Cached estimates; stock not checked."),cacheCount))
     elseif job then
         status:SetText(string.format(T("Проверено %d / %d    С ценой: %d","Checked %d / %d    Priced: %d"),job.i-1,#job.ids,job.priced))
     elseif doneAt then
@@ -138,7 +138,7 @@ local function render()
         "No recognized empty crates in your bags.") or T("Нет ящиков по этому фильтру.","No crates match this filter."))
     local function amount(v, incomplete)
         if not v then return "—" end
-        if mode=="cache" then return "|cffffd07b≈ "..money(v,true).."|r" end
+        if mode=="cache" then return "|cffffd07b"..money(v,true).."|r" end
         return money(v,true)..(incomplete and "*" or "")
     end
     for i,entry in ipairs(rows) do
