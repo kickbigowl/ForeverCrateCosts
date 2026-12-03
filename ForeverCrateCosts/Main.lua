@@ -333,10 +333,9 @@ local function shut()
         stop()
     end
 end
-local function make()
-    local root = AuctionHouseFrame
-    if pane or not root then return end
+local function buildPane(root)
     pane=CreateFrame("Frame",nil,root)
+    pane:Hide()
     pane:SetPoint("TOPLEFT",root,"TOPLEFT",4,-26)
     pane:SetPoint("BOTTOMRIGHT",root,"BOTTOMRIGHT",-6,38)
     pane:SetFrameLevel(root:GetFrameLevel()+40)
@@ -412,10 +411,8 @@ local function make()
             local b=CreateFrame("Button",nil,content)
             b:SetPoint("TOPLEFT",x,-78)
             b:SetSize(width-4,22)
-            b:SetNormalFontObject(GameFontNormalSmall)
-            b:SetHighlightFontObject(GameFontHighlightSmall)
-            b:SetText(label)
-            b:GetFontString():SetPoint("LEFT",0,0)
+            local text=front(b,label,width-4,0,-6,"GameFontNormalSmall")
+            b:SetFontString(text)
             b:SetScript("OnClick",function()
                 if sortBy==id then descending=not descending
                 else sortBy,descending=id,false end
@@ -437,16 +434,28 @@ local function make()
     footer:ClearAllPoints()
     footer:SetPoint("BOTTOMLEFT",content,"BOTTOMLEFT",15,7)
     emptyState=front(content,"",650,30,-137,"GameFontHighlight")
-    pane:Hide()
-    -- Close the overlay when switching to another auction tab.
+end
+local function make()
+    local root=AuctionHouseFrame
+    if not root or tab then return end
     local otherTabs={}
     for _,other in ipairs(root.Tabs or {}) do otherTabs[#otherTabs+1]=other end
-    tab=button(root,T("Ящики","Crates"),80,0,0,function() end)
-    tab:ClearAllPoints()
-    tab:SetSize(80,19)
-    tab:SetPoint("TOPRIGHT",root,"TOPRIGHT",-35,-3)
-    tab:SetFrameLevel(root:GetFrameLevel()+45)
+    tab=CreateFrame("Button","ForeverCrateCostsTab",root,"AuctionHouseFrameDisplayModeTabTemplate")
+    -- This overlay is not a Blizzard display mode or part of its tab count.
+    -- Leave native IDs, indices and selection untouched.
+    if root.Tabs then
+        for i=#root.Tabs,1,-1 do
+            if root.Tabs[i]==tab then table.remove(root.Tabs,i) end
+        end
+    end
+    tab:EnableMouse(true)
+    tab:RegisterForClicks("LeftButtonUp")
+    -- Keep clear of Auctionator's own tabs next to the Blizzard tabs.
+    tab:SetPoint("BOTTOMRIGHT",root,"BOTTOMRIGHT",-22,-28)
+    tab:SetText(T("Ящики","Crates"))
+    PanelTemplates_TabResize(tab,20,nil,85)
     tab:SetScript("OnClick",function()
+        if not pane then buildPane(root) end
         if pane:IsShown() then shut(); return end
         if type(cacheAPI())=="function" then
             readCache()
@@ -464,6 +473,15 @@ local function make()
         end)
     end
     root:HookScript("OnHide",function() shut(); books,doneAt={},nil end)
+end
+SLASH_FOREVERCRATECOSTS1="/fcc"
+SlashCmdList.FOREVERCRATECOSTS=function()
+    if AuctionHouseFrame and AuctionHouseFrame:IsShown() then
+        make()
+        tab:Click()
+    else
+        print(T("Ящики: сначала открой аукцион.","Crates: open the auction house first."))
+    end
 end
 local events = {
     AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, BAG_UPDATE_DELAYED=true,

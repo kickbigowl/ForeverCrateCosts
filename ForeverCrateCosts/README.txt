@@ -1,11 +1,11 @@
-Forever Crate Costs 1.2.2 — WoW Forever (1.60.1, Interface 16001)
+Forever Crate Costs 1.2.3 — WoW Forever (1.60.1, Interface 16001)
 
 Установка
 1. Закрой игру или выйди до выбора персонажа.
 2. Распакуй папку ForeverCrateCosts в:
    World of Warcraft\_forever_\Interface\AddOns\
 3. Проверь, что ForeverCrateCosts.toc лежит прямо в папке ForeverCrateCosts.
-4. Зайди на персонажа → открой аукцион → кнопка «Ящики» вверху справа.
+4. Зайди на персонажа → открой аукцион → вкладка «Ящики» внизу справа (или /fcc).
    Если у Auctionator есть сохранённые цены, вкладка покажет их сразу.
 
 Два источника цен
