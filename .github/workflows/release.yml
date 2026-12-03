@@ -1,0 +1,27 @@
+name: Package ForeverCrateCosts
+on:
+  push:
+    branches: [main]
+    paths: ['ForeverCrateCosts/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: crate-release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish version from manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^## Version: //p' ForeverCrateCosts/ForeverCrateCosts.toc | tr -d '\r')
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          archive="ForeverCrateCosts-$tag-forever.zip"
+          zip -qr "$archive" ForeverCrateCosts
+          unzip -t "$archive"
+          gh release create "$tag" "$archive" --target "$GITHUB_SHA" --title "ForeverCrateCosts $version" --notes "WoW Forever · Interface 16001"
