@@ -68,6 +68,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
         if not matches and crate.questID then
             local item=crate.delivery or crate[5][1]
             matches=M.fold(item[locale]):find(q,1,true) or tostring(crate.questID)==q
+                or M.fold(M.turnInText(crate,locale)):find(q,1,true)
         end
         if (not owned or inBags) and crate[2]<=level and matches then
             local box=inBags and 0 or M.quote(books[crate[1]],1)

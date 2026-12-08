@@ -27,7 +27,7 @@ local sections, snapshots={},{}
 local itemHeader, footer
 local function quests() return catalog==M.quests end
 local function entryLabel()
-    return quests() and T("Бланк / предмет","Writ / item") or T("Пустой ящик","Empty crate")
+    return quests() and T("Бланк/предмет","Writ / item") or T("Пустой ящик","Empty crate")
 end
 local prevSort, prevDesc
 local function bagAPI()
@@ -97,6 +97,10 @@ local function tooltip(w)
     if not row then return end
     GameTooltip:SetOwner(w,"ANCHOR_CURSOR")
     GameTooltip:SetText(name(row.crate),1,.82,0,true)
+    if row.crate.questID then
+        local place=M.turnInText(row.crate,ru and 4 or 3)
+        GameTooltip:AddLine(place or T("Место сдачи не подтверждено","Turn-in location unconfirmed"),.68,.77,.71,true)
+    end
     if row.owned then
         GameTooltip:AddLine(T("У тебя в сумках: ","In your bags: ")..row.owned,1,1,1)
     else
@@ -126,14 +130,16 @@ local function tooltip(w)
 end
 local render
 local visibleRows={}
+local function rowHeight() return quests() and 40 or 27 end
 local function drawRows(offset)
+    local height=rowHeight()
     local function amount(v, incomplete)
         if not v then return "—" end
         if mode=="cache" then return "|cffffd07b"..money(v,true).."|r" end
         return money(v,true)..(incomplete and "*" or "")
     end
-    local first=math.floor(offset/27)+1
-    local last=math.min(#visibleRows,first+math.ceil(scroll:GetHeight()/27))
+    local first=math.floor(offset/height)+1
+    local last=math.min(#visibleRows,first+math.ceil(scroll:GetHeight()/height))
     local count=0
     for i=first,last do
         local entry=visibleRows[i]
@@ -142,7 +148,7 @@ local function drawRows(offset)
         local w=widgets[count]
         if not w then
             w=CreateFrame("Button",nil,inner)
-            w:SetSize(744,27)
+            w:SetWidth(744)
             w:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD")
             w.shade=w:CreateTexture(nil,"BACKGROUND")
             w.shade:SetAllPoints()
@@ -156,6 +162,8 @@ local function drawRows(offset)
             end)
             w.toggle:SetHeight(20)
             w.a=front(w,"",184,30,-8)
+            w.place=front(w,"",710,30,-23)
+            w.place:SetTextColor(.68,.77,.71)
             w.l=front(w,"",29,215,-8)
             w.b=front(w,"",193,247,-8)
             w.c=front(w,"",94,444,-8)
@@ -168,7 +176,12 @@ local function drawRows(offset)
             w:SetScript("OnLeave",function() GameTooltip:Hide() end)
             widgets[count]=w
         end
-        w:SetPoint("TOPLEFT",inner,"TOPLEFT",0,-(i-1)*27)
+        w:SetHeight(height)
+        w:SetPoint("TOPLEFT",inner,"TOPLEFT",0,-(i-1)*height)
+        w.place:SetShown(quests())
+        if quests() then
+            w.place:SetText(M.turnInText(row.crate,ru and 4 or 3) or T("Место сдачи не подтверждено","Turn-in location unconfirmed"))
+        end
         w.result,w.option=row,option
         if option then
             w.toggle:Hide()
@@ -239,7 +252,7 @@ render=function()
     emptyState:SetText(bagsOnly and next(bags)==nil and T("В сумках нет предметов из этого списка.",
         "No items from this list in your bags.") or T("Нет совпадений.","No matching entries."))
     visibleRows=rows
-    inner:SetHeight(math.max(1,#rows*27))
+    inner:SetHeight(math.max(1,#rows*rowHeight()))
     scroll:UpdateScrollChildRect()
     local max=scroll:GetVerticalScrollRange()
     if max and scroll:GetVerticalScroll()>max then scroll:SetVerticalScroll(max) end
