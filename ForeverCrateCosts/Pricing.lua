@@ -62,9 +62,14 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
     local q=M.fold(search):match("^%s*(.-)%s*$")
     for _,crate in ipairs(crates) do
         local label=crate[locale]
-        local short=label:match(": (.+)$") or label
+        local short=crate.delivery and label or label:match(": (.+)$") or label
         local inBags=owned and owned[crate[1]]
-        if (not owned or inBags) and crate[2]<=level and M.fold(label):find(q,1,true) then
+        local matches=M.fold(label):find(q,1,true)
+        if not matches and crate.questID then
+            local item=crate.delivery or crate[5][1]
+            matches=M.fold(item[locale]):find(q,1,true) or tostring(crate.questID)==q
+        end
+        if (not owned or inBags) and crate[2]<=level and matches then
             local box=inBags and 0 or M.quote(books[crate[1]],1)
             local allMat,options=true,{}
             for _,opt in ipairs(crate[5]) do
@@ -79,7 +84,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
             local best,matCost
             if first and first.price then best,matCost=first.opt,first.price end
             rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,
-                label=short,key=M.fold(short),owned=inBags,total=box and matCost and box+matCost or nil,
+                label=short,key=M.fold(short),owned=inBags,total=crate.delivery and box or box and matCost and box+matCost or nil,
                 allMat=allMat,all=allMat and (inBags~=nil or books[crate[1]]~=nil)}
         end
     end
