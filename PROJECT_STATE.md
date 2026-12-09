@@ -1,0 +1,23 @@
+# ForeverCrateCosts development checkpoint
+
+Baseline v1.5.1, commit 6fd58ebf721ca0d8f1a600995291e3dbfb72bf33. The stable ZIP and main branch remain available. Target: WoW Forever 1.60.1 (16001), Windows x64, ruRU/enUS. 
+
+The baseline has six runtime Lua modules, no addon XML and one manifest. Data, Quests and Locations define crate alternatives, writs and direct deliveries. Pricing computes commodity checkout or a whole-stack minimum via dynamic programming. History compacts requested quantities. Main owns the auction tab, scanner, inventory, view state and Auctionator lookup. tests/auction.lua loads actual Forever frame methods and optionally LibAHTab. verification/catalog-check.zip is the existing offline reference archive.
+
+## Baseline audit
+
+|Priority|Evidence in v1.5.1|Consequence and change|
+|---|---|---|
+|High|Main.closeHistory flushes observations on close/logout, saveBook replaces individual IDs across searches|Several searches become one visit; expired observations can survive a failed refresh. Start a new record per completed operation and discard cancelled work.|
+|High|Pricing.bagCounts indexes only entry[1]; rank sets owned box price to zero|Materials disappear and owned goods lose market value. Index option IDs, count stacks and calculate separate market and shortfall totals.|
+|High|readCache reads price only at tab show, on source toggle or when changing catalogue|Updates during an open session can be missed. Add a filtered event-driven adapter.|
+|High|release.yml publishes any new numeric version on main after unzip -t|Functional tests never gate publication. Use a candidate workflow with an explicit manifest allowlist.|
+|Medium|M.visible and row.toggle require sortBy == "name"; searchEntry for crates indexes only their label|Expanding by price and finding a crate by ingredient are impossible.|
+|Medium|Main.advance calls render after each item; render ranks and sorts the entire selected catalogue; search rerenders per keystroke|Concrete sources of work. Frame drops and input latency require a client profile for attribution.|
+|Medium|LibAHTab hookup replaces the library button's click script; fallback assumes template registered a tab|Test both actual integration paths. Tab bug reported on older versions; reproduction on 1.5.1 pending.|
+|Medium|Coin fallback uses texture paths; layout uses fixed widths and single-line totals|Fallback texture availability and clipping depend on client fonts/UI scale. Test text fallback and long amounts.|
+|Medium|No SavedVariables schema or validation before indexing; settings are locals|Bad data can interrupt OnShow; choices reset on reload. Add migration and diagnostics.|
+|Medium|First five modules plus scanner: no permanent OnUpdate; scanner ticker cancels on stop. Row controls already pooled.|Preserve lazy UI and measure closed-tab work separately.|
+|Data|Baseline release lists 434 unique items and 159/160 quest locations. DB2 BuyPrice alone does not establish a vendor offer.|Reconcile reference archive and preserve unknown vendor, reward and objective fields.|
+
+Commits from initialization through 1.2.1, coin/layout patches 1.2.2–1.2.4, writs and locations 1.3.x, native tab/scanner 1.4.0, visit history 1.5.0 and verification archive 1.5.1 were inspected. Nine releases start at 1.2.1. Next: verify Auctionator 359 package and run the inherited suite against pinned Forever frame code.

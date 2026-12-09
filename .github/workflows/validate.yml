@@ -1,0 +1,19 @@
+name: Validate Forever addon
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y lua5.1
+      - run: python3 tools/validation/dependencies.py "$RUNNER_TEMP/forever-test"
+      - name: Validate Lua and native tab
+        run: |
+          find ForeverCrateCosts -name '*.lua' -exec luac5.1 -p '{}' +
+          lua5.1 tests/auction.lua "$RUNNER_TEMP/forever-test"
+      - name: Validate Auctionator tab library
+        run: |
+          lib=$(find "$RUNNER_TEMP/forever-test" -name LibAHTab.lua -print -quit)
+          lua5.1 tests/auction.lua "$RUNNER_TEMP/forever-test" "$(dirname "$(dirname "$lib")")"
