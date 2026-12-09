@@ -18,3 +18,18 @@ for path in sorted(root.rglob("*")):
         chosen = rel in choices and terms.search(line)
         if chosen or any(s in line for s in ("CBOR:", "CBOR.", "AUCTIONATOR_PRICE_DATABASE", "DBKey", "PRICE_HISTORY_DAYS", "GetDayKey", "FullScanComplete", "SCAN_DAY", "PRICE_HISTORY_LENGTH", "## Version:", "134500")):
             print(f"{rel}:{i}  {line.strip()}")
+
+# Trace the save envelope and scan payload. These are the wire-contract operations
+# that a reader/adapter must recognize when testing a different release.
+window = {"Source/Variables/Main.lua": [(1,46),(110,135),(150,257)],
+          "Source/Database/Mixin.lua": [(14,56),(103,142),(186,207)],
+          "Source_ModernAH/API/v1/RegisterForDBUpdate.lua": [(8,32)],
+          "Source_ModernAH/FullScan/Mixins/Frame.lua": [(218,288)],
+          "Source_ModernAH/IncrementalScan/Mixins/Frame.lua": [(90,143)]}
+for rel, ranges in window.items():
+    lines = (root/rel).read_text(encoding="utf-8-sig").splitlines()
+    for lo, hi in ranges:
+        for i in range(lo, min(hi, len(lines))+1):
+            line = lines[i-1].strip()
+            if line and not line.startswith("--") and line not in {"end", "else", "})", "end)", "}"}:
+                print(f"contract {rel}:{i}  {line}")
