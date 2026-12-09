@@ -288,6 +288,20 @@ assert(ForeverCrateCostsDB.markets["EU/42/Horde/1434"]==nil,"cached estimates mu
 scanOrder(20)
 event("PLAYER_LOGOUT"); event("AUCTION_HOUSE_CLOSED")
 assert(#ForeverCrateCostsDB.markets["EU/42/Horde/1434"]==1,"logout commits the visit only once")
+-- Filtering by bags still needs a current writ quote to calculate full value.
+C_Container={
+    GetContainerNumSlots=function(bag) return bag==0 and 2 or 0 end,
+    GetContainerItemInfo=function(_,slot)
+        if slot==1 then return {itemID=writ,stackCount=1} end
+        return {itemID=8069,stackCount=50}
+    end,
+}
+reopen()
+button("В сумках"):Click()
+scanOrder(20)
+assert(requests[#requests].id==writ and row().result.haveBox==1)
+assert(row().result.market==4530 and row().result.shortfall==3000)
+assert(row().e:GetText()=="4530c" and row().c:GetText()=="3000c")
 -- Seven snapshots in the existing SavedVariables format, written by 1.5.0.
 local history={}
 for i,p in ipairs({53,51,55,40,57,48,56}) do

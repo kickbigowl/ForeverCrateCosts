@@ -18,7 +18,7 @@ assert(r.m==50 and r.h["2500"]==65 and r.l["2500"]==50 and r.a["2500"]==8)
 now=now+86400
 assert(db:GetPriceAge("2447")==1 and db:GetPrice("2447")==50)
 db:SetPrice("2447",45,2)
-print("359 day rollover",r.h["2501"],r.l["2501"],r.h["2500"],r.l["2500"],db:GetPriceAge("2447"))
+assert(r.h["2501"]==nil and r.h["2500"]==65 and r.l["2500"]==45 and db:GetPriceAge("2447")==1)
 -- Recreate an addon session on the new day and check its first observation.
 dofile(root.."/Source/Database/Mixin.lua")
 db=setmetatable({},{__index=Auctionator.DatabaseMixin})

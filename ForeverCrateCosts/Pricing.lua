@@ -131,7 +131,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,
                 label=entry.short,key=entry.key,owned=inBags,haveBox=haveBox,ready=crate.delivery and haveBox or math.min(haveBox,ready),
                 missingOption=missingOption,shortfall=crate.delivery and missingBox or cheapestMissing,market=crate.delivery and marketBox or marketBox and matCost and marketBox+matCost,total=crate.delivery and box or box and matCost and box+matCost or nil,
-                allMat=allMat,all=allMat and (inBags~=nil or (books[crate[1]] and not books[crate[1]].uncertain))}
+                allMat=allMat,all=allMat and books[crate[1]]~=nil and not books[crate[1]].uncertain}
         end
     end
     table.sort(rows,function(a,b)

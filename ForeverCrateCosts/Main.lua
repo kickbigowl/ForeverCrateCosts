@@ -554,7 +554,7 @@ local function start()
     local rows=M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags)
     for _,row in ipairs(rows) do
         for _,opt in ipairs(row.crate[5]) do add(opt[1]) end
-        if not bagsOnly and not row.crate.bound then add(row.crate[1]) end
+        if not row.crate.bound then add(row.crate[1]) end
     end
     if #ids==0 then
         render()

@@ -43,3 +43,5 @@ Verified the standalone preview in Chromium and the nine-file ZIP. Added closed-
 Added upstream SetPrice execution, undefined-global lint, the repeatable candidate release gate, architecture, development, data format, performance and external test reports. Native client verification remains open.
 
 Upstream 359 execution confirmed m/h/l/a on three same-day updates. The simulated midnight rollover differed from the initial expectation, so the test now prints the actual day selection and separately verifies a new session. Added a four-file, private reconciliation command.
+
+Both original binary saves reconciled: 45 item keys each, all 84 current CSV rows and 14 changed last prices. The anonymized fixture matches all six overlapping IDs and twelve daily records. Fixed the filtered live scanner so an owned writ retains its full market quote alongside the actual shortfall. In-client verification remains open.

@@ -1,7 +1,7 @@
 {
   "kind": "real_day_aggregates",
-  "raw_verified": false,
-  "source": "user-supplied JSON and CSV, reconciled by item and day",
+  "raw_verified": true,
+  "source": "binary SavedVariables reconciled with JSON and CSV by item and day",
   "items": {
     "10620": {
       "last": 1806,
