@@ -39,3 +39,5 @@ Added payload/corruption/allocation regressions, decoder fixtures, 10 reproducib
 Added standalone bilingual-data Russian HTML preview with inventory editing, comparable history, source switching, variants and sorting; packaged the runtime from the TOC only. A Chromium interaction suite gates the candidate artifact. Completed earlier 50,000-listing capture benchmark: median 5.613 ms total CPU across batches, maximum individual batch 0.075 ms on the external runner.
 
 Verified the standalone preview in Chromium and the nine-file ZIP. Added closed-tab operation counts, coalesced search/progress rendering, explicit source states, shortfall sorting and bank-independent scan diagnostics. Next: release gate, reference coverage and final reports.
+
+Added upstream SetPrice execution, undefined-global lint, the repeatable candidate release gate, architecture, development, data format, performance and external test reports. Native client verification remains open.
