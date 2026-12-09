@@ -1,0 +1,97 @@
+{
+  "kind": "real_day_aggregates",
+  "raw_verified": false,
+  "source": "user-supplied JSON and CSV, reconciled by item and day",
+  "items": {
+    "10620": {
+      "last": 1806,
+      "days": {
+        "2526": {
+          "high": 1806,
+          "low": 1806,
+          "quantity": 5781
+        }
+      }
+    },
+    "12359": {
+      "last": 2040,
+      "days": {
+        "2526": {
+          "high": 2014,
+          "low": 2014,
+          "quantity": 7282
+        },
+        "2528": {
+          "high": 1929,
+          "low": 1929,
+          "quantity": 6454
+        },
+        "2532": {
+          "high": 2040,
+          "low": 2040,
+          "quantity": 2562
+        }
+      }
+    },
+    "12775": {
+      "last": 115099,
+      "days": {
+        "2526": {
+          "high": 129593,
+          "low": 129593,
+          "quantity": 18
+        },
+        "2528": {
+          "high": 102907,
+          "low": 102907,
+          "quantity": 20
+        },
+        "2532": {
+          "high": 115099,
+          "low": 115099,
+          "quantity": 7
+        }
+      }
+    },
+    "15994": {
+      "last": 5099,
+      "days": {
+        "2526": {
+          "high": 5099,
+          "low": 5099,
+          "quantity": 460
+        }
+      }
+    },
+    "16000": {
+      "last": 11000,
+      "days": {
+        "2526": {
+          "high": 11000,
+          "low": 11000,
+          "quantity": 194
+        }
+      }
+    },
+    "264131": {
+      "last": 1,
+      "days": {
+        "2526": {
+          "high": 997,
+          "low": 997,
+          "quantity": 247
+        },
+        "2528": {
+          "high": 8,
+          "low": 8,
+          "quantity": 172
+        },
+        "2532": {
+          "high": 1,
+          "low": 1,
+          "quantity": 262
+        }
+      }
+    }
+  }
+}

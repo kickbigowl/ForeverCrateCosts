@@ -25,3 +25,5 @@ Commits from initialization through 1.2.1, coin/layout patches 1.2.2–1.2.4, wr
 Baseline native tab integration passed on the pinned Forever frame. The first library job exposed a fixture path assumption: Auctionator 359 separates LibStub and LibAHTab. The harness now loads their actual paths. The verified archive digest and relevant upstream data/API definitions are recorded by CI.
 
 Both inherited integration paths passed with the real library and pinned client source, including 960 basket checks per path. The market history in 359 is day-indexed, with separate last price and daily high, optional low and quantity. Source inspection located the full-scan payload and the shared DB update notification.
+
+Added a binary-safe offline reader/validator/export/diff and a six-ID anonymized real fixture. The second JSON copy matches the first. All 84 current CSV rows match by key and day. Raw file readback is still outstanding. Next: isolate runtime scan capture and catalogue calculations.
