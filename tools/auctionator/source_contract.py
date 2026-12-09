@@ -33,3 +33,10 @@ for rel, ranges in window.items():
             line = lines[i-1].strip()
             if line and not line.startswith("--") and line not in {"end", "else", "})", "end)", "}"}:
                 print(f"contract {rel}:{i}  {line}")
+
+for p in root.rglob("*.lua"):
+    rel = p.relative_to(root).as_posix()
+    if rel.endswith("FullScan/Mixins/Frame.lua") and "Modern" in rel or ("EventBus" in rel and "Libs" not in rel) or rel.endswith("Variables/Main.lua"):
+        for i, line in enumerate(p.read_text(encoding="utf-8-sig").splitlines(), 1):
+            if any(k in line for k in ("ReceiveEvent", "function Auctionator.EventBus", "replicateInfo =", "itemLink =", "scanData[", "TimeOfLastReplicateScan", "self.state =", "GetConnectedRealmRoot", "UnitFactionGroup", "GetRealmName", "GetRegionalRulesetName")):
+                print(f"wire {rel}:{i}  {line.strip()}")

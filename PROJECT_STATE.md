@@ -27,3 +27,5 @@ Baseline native tab integration passed on the pinned Forever frame. The first li
 Both inherited integration paths passed with the real library and pinned client source, including 960 basket checks per path. The market history in 359 is day-indexed, with separate last price and daily high, optional low and quantity. Source inspection located the full-scan payload and the shared DB update notification.
 
 Added a binary-safe offline reader/validator/export/diff and a six-ID anonymized real fixture. The second JSON copy matches the first. All 84 current CSV rows match by key and day. Raw file readback is still outstanding. Next: isolate runtime scan capture and catalogue calculations.
+
+Reconciled the existing reference archive into an ID-indexed machine-readable view with all 190 catalogue entries, 434 unique items and 436 relationships. Automated checks compare every entry to the live Lua tables. Unverified vendor offers remain null. Next: live snapshot and ownership integration.

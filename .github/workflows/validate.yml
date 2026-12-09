@@ -10,6 +10,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y lua5.1
       - run: python3 tools/validation/dependencies.py "$RUNNER_TEMP/forever-test"
       - run: python3 tools/auctionator/source_contract.py "$RUNNER_TEMP/forever-test/Auctionator"
+      - run: python3 tools/validation/catalog.py
       - name: Validate Lua and native tab
         run: |
           find ForeverCrateCosts -name '*.lua' -exec luac5.1 -p '{}' +

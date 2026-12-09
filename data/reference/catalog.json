@@ -1,0 +1,9397 @@
+{
+ "build": "1.60.1.71309",
+ "verified": "2026-12-09",
+ "source": "verification/catalog-check.zip: items.csv, uses.csv, manifest.json",
+ "items": {
+  "765": {
+   "en": "Silverleaf",
+   "ru": "Сребролист",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 10,
+   "db2BuyPackCopper": 40,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "785": {
+   "en": "Mageroyal",
+   "ru": "Магороза",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 20,
+   "db2BuyPackCopper": 80,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2317": {
+   "en": "Dark Leather Tunic",
+   "ru": "Темный кожаный мундир",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 15,
+   "binding": 2,
+   "sellCopper": 689,
+   "db2BuyPackCopper": 3446,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2318": {
+   "en": "Light Leather",
+   "ru": "Тонкая кожа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 15,
+   "db2BuyPackCopper": 60,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2319": {
+   "en": "Medium Leather",
+   "ru": "Жесткая кожа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 50,
+   "db2BuyPackCopper": 200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2447": {
+   "en": "Peacebloom",
+   "ru": "Мироцвет",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 10,
+   "db2BuyPackCopper": 40,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": {
+    "npc": "Hula'mahi",
+    "unitCopper": 40,
+    "source": "https://questcorehq.com/wowdb/forever/item/2447/peacebloom"
+   }
+  },
+  "2449": {
+   "en": "Earthroot",
+   "ru": "Землекорень",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 20,
+   "db2BuyPackCopper": 80,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2450": {
+   "en": "Briarthorn",
+   "ru": "Остротерн",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 25,
+   "db2BuyPackCopper": 100,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2453": {
+   "en": "Bruiseweed",
+   "ru": "Синячник",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 25,
+   "db2BuyPackCopper": 100,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2589": {
+   "en": "Linen Cloth",
+   "ru": "Льняной материал",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 13,
+   "db2BuyPackCopper": 55,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2592": {
+   "en": "Wool Cloth",
+   "ru": "Шерсть",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 33,
+   "db2BuyPackCopper": 135,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2770": {
+   "en": "Copper Ore",
+   "ru": "Медная руда",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 5,
+   "db2BuyPackCopper": 20,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2771": {
+   "en": "Tin Ore",
+   "ru": "Оловянная руда",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 25,
+   "db2BuyPackCopper": 100,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2772": {
+   "en": "Iron Ore",
+   "ru": "Железная руда",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2775": {
+   "en": "Silver Ore",
+   "ru": "Серебряная руда",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 75,
+   "db2BuyPackCopper": 300,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2776": {
+   "en": "Gold Ore",
+   "ru": "Золотая руда",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2840": {
+   "en": "Copper Bar",
+   "ru": "Медный слиток",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 10,
+   "db2BuyPackCopper": 40,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2841": {
+   "en": "Bronze Bar",
+   "ru": "Бронзовый слиток",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 50,
+   "db2BuyPackCopper": 200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2842": {
+   "en": "Silver Bar",
+   "ru": "Серебряный слиток",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2865": {
+   "en": "Rough Bronze Leggings",
+   "ru": "Грубые бронзовые поножи",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 16,
+   "binding": 2,
+   "sellCopper": 577,
+   "db2BuyPackCopper": 2885,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2996": {
+   "en": "Bolt of Linen Cloth",
+   "ru": "Рулон льняной ткани",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 40,
+   "db2BuyPackCopper": 160,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "2997": {
+   "en": "Bolt of Woolen Cloth",
+   "ru": "Рулон шерсти",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3355": {
+   "en": "Wild Steelbloom",
+   "ru": "Дикий сталецвет",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 50,
+   "db2BuyPackCopper": 200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3356": {
+   "en": "Kingsblood",
+   "ru": "Королевская кровь",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 30,
+   "db2BuyPackCopper": 120,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3357": {
+   "en": "Liferoot",
+   "ru": "Жизнекорень",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 75,
+   "db2BuyPackCopper": 300,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3358": {
+   "en": "Khadgar's Whisker",
+   "ru": "Кадгаров ус",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 175,
+   "db2BuyPackCopper": 700,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3369": {
+   "en": "Grave Moss",
+   "ru": "Могильный мох",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 25,
+   "db2BuyPackCopper": 100,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3383": {
+   "en": "Elixir of Wisdom",
+   "ru": "Эликсир мудрости",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3385": {
+   "en": "Lesser Mana Potion",
+   "ru": "Малое зелье маны",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 14,
+   "binding": 0,
+   "sellCopper": 30,
+   "db2BuyPackCopper": 120,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3387": {
+   "en": "Limited Invulnerability Potion",
+   "ru": "Слабое зелье неуязвимости",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 45,
+   "binding": 0,
+   "sellCopper": 30,
+   "db2BuyPackCopper": 120,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3388": {
+   "en": "Lesser Troll's Blood Elixir",
+   "ru": "Малый эликсир тролльей крови",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 15,
+   "binding": 0,
+   "sellCopper": 40,
+   "db2BuyPackCopper": 160,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3390": {
+   "en": "Elixir of Lesser Agility",
+   "ru": "Малый эликсир ловкости",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 18,
+   "binding": 0,
+   "sellCopper": 35,
+   "db2BuyPackCopper": 140,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3391": {
+   "en": "Elixir of Ogre Strength",
+   "ru": "Эликсир силы огра",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 20,
+   "db2BuyPackCopper": 80,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3484": {
+   "en": "Green Iron Boots",
+   "ru": "Зеленые железные сапоги",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 24,
+   "binding": 2,
+   "sellCopper": 1767,
+   "db2BuyPackCopper": 8837,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3485": {
+   "en": "Green Iron Gauntlets",
+   "ru": "Зеленые железные рукавицы",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 25,
+   "binding": 2,
+   "sellCopper": 1295,
+   "db2BuyPackCopper": 6477,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3491": {
+   "en": "Heavy Bronze Mace",
+   "ru": "Тяжелая бронзовая палица",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 4,
+   "stack": 1,
+   "requiredLevel": 20,
+   "binding": 2,
+   "sellCopper": 2741,
+   "db2BuyPackCopper": 13709,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3575": {
+   "en": "Iron Bar",
+   "ru": "Железный слиток",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 200,
+   "db2BuyPackCopper": 800,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3576": {
+   "en": "Tin Bar",
+   "ru": "Оловянный слиток",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 35,
+   "db2BuyPackCopper": 140,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3577": {
+   "en": "Gold Bar",
+   "ru": "Золотой слиток",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 600,
+   "db2BuyPackCopper": 2400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3818": {
+   "en": "Fadeleaf",
+   "ru": "Бледнолист",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 125,
+   "db2BuyPackCopper": 500,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3819": {
+   "en": "Wintersbite",
+   "ru": "Морозник",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3820": {
+   "en": "Stranglekelp",
+   "ru": "Удавник",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3821": {
+   "en": "Goldthorn",
+   "ru": "Златошип",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3823": {
+   "en": "Lesser Invisibility Potion",
+   "ru": "Зелье малой невидимости",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 23,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3824": {
+   "en": "Shadow Oil",
+   "ru": "Масло Тьмы",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 24,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3827": {
+   "en": "Mana Potion",
+   "ru": "Зелье маны",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 22,
+   "binding": 0,
+   "sellCopper": 120,
+   "db2BuyPackCopper": 480,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3837": {
+   "en": "Golden Scale Coif",
+   "ru": "Золотой чешуйчатый капюшон",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 33,
+   "binding": 2,
+   "sellCopper": 3084,
+   "db2BuyPackCopper": 15420,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3848": {
+   "en": "Big Bronze Knife",
+   "ru": "Большой бронзовый нож",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 15,
+   "stack": 1,
+   "requiredLevel": 15,
+   "binding": 2,
+   "sellCopper": 915,
+   "db2BuyPackCopper": 3660,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3853": {
+   "en": "Moonsteel Broadsword",
+   "ru": "Палаш лунной стали",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 31,
+   "binding": 2,
+   "sellCopper": 8615,
+   "db2BuyPackCopper": 34460,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3858": {
+   "en": "Mithril Ore",
+   "ru": "Мифриловая руда",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3859": {
+   "en": "Steel Bar",
+   "ru": "Стальной слиток",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 60,
+   "db2BuyPackCopper": 240,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "3860": {
+   "en": "Mithril Bar",
+   "ru": "Мифриловый слиток",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 400,
+   "db2BuyPackCopper": 1600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4231": {
+   "en": "Cured Light Hide",
+   "ru": "Обработанная легкая шкура",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 110,
+   "db2BuyPackCopper": 440,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4233": {
+   "en": "Cured Medium Hide",
+   "ru": "Обработанная средняя шкура",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 200,
+   "db2BuyPackCopper": 800,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4234": {
+   "en": "Heavy Leather",
+   "ru": "Толстая кожа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4236": {
+   "en": "Cured Heavy Hide",
+   "ru": "Обработанная тяжелая шкура",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 225,
+   "db2BuyPackCopper": 900,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4245": {
+   "en": "Small Silk Pack",
+   "ru": "Маленькая шелковая сумка",
+   "quality": 1,
+   "classId": 1,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 2000,
+   "db2BuyPackCopper": 8000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4252": {
+   "en": "Dark Leather Shoulders",
+   "ru": "Темные кожаные наплечники",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 23,
+   "binding": 2,
+   "sellCopper": 1457,
+   "db2BuyPackCopper": 7286,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4254": {
+   "en": "Barbaric Gloves",
+   "ru": "Варварские перчатки",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 25,
+   "binding": 2,
+   "sellCopper": 1071,
+   "db2BuyPackCopper": 5356,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4304": {
+   "en": "Thick Leather",
+   "ru": "Плотная кожа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 300,
+   "db2BuyPackCopper": 1200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4305": {
+   "en": "Bolt of Silk Cloth",
+   "ru": "Рулон шелка",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 600,
+   "db2BuyPackCopper": 2400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4306": {
+   "en": "Silk Cloth",
+   "ru": "Шелковый материал",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4313": {
+   "en": "Red Woolen Boots",
+   "ru": "Красные шерстяные сапоги",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 15,
+   "binding": 2,
+   "sellCopper": 416,
+   "db2BuyPackCopper": 2083,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4317": {
+   "en": "Phoenix Pants",
+   "ru": "Штаны Феникса",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 20,
+   "binding": 2,
+   "sellCopper": 1076,
+   "db2BuyPackCopper": 5382,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4321": {
+   "en": "Spider Silk Slippers",
+   "ru": "Туфли из паутины",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 23,
+   "binding": 2,
+   "sellCopper": 1120,
+   "db2BuyPackCopper": 5600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4329": {
+   "en": "Star Belt",
+   "ru": "Звездный пояс",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 35,
+   "binding": 2,
+   "sellCopper": 2120,
+   "db2BuyPackCopper": 10603,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4338": {
+   "en": "Mageweave Cloth",
+   "ru": "Магическая ткань",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4339": {
+   "en": "Bolt of Mageweave",
+   "ru": "Рулон магической ткани",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1250,
+   "db2BuyPackCopper": 5000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4359": {
+   "en": "Handful of Copper Bolts",
+   "ru": "Горсть медных винтов",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 12,
+   "db2BuyPackCopper": 50,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4361": {
+   "en": "Copper Tube",
+   "ru": "Медная труба",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 120,
+   "db2BuyPackCopper": 480,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4363": {
+   "en": "Copper Modulator",
+   "ru": "Медный регулятор",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 50,
+   "db2BuyPackCopper": 200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4371": {
+   "en": "Bronze Tube",
+   "ru": "Бронзовая трубка",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 200,
+   "db2BuyPackCopper": 800,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4373": {
+   "en": "Shadow Goggles",
+   "ru": "Теневые очки",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 722,
+   "db2BuyPackCopper": 3613,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4375": {
+   "en": "Whirring Bronze Gizmo",
+   "ru": "Трещащий бронзовый механизм",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 115,
+   "db2BuyPackCopper": 460,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4380": {
+   "en": "Big Bronze Bomb",
+   "ru": "Большая бронзовая бомба",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 0,
+   "stack": 10,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4381": {
+   "en": "Minor Recombobulator",
+   "ru": "Малый атомарный перенаправлятор",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 600,
+   "db2BuyPackCopper": 2400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4382": {
+   "en": "Bronze Framework",
+   "ru": "Бронзовый каркас",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 600,
+   "db2BuyPackCopper": 2400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4383": {
+   "en": "Moonsight Rifle",
+   "ru": "Лунная винтовка",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 24,
+   "binding": 2,
+   "sellCopper": 3183,
+   "db2BuyPackCopper": 15915,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4384": {
+   "en": "Explosive Sheep",
+   "ru": "Взрывоопасная овца",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1000,
+   "db2BuyPackCopper": 4000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4387": {
+   "en": "Iron Strut",
+   "ru": "Железная балка",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 400,
+   "db2BuyPackCopper": 1600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4392": {
+   "en": "Advanced Target Dummy",
+   "ru": "Усовершенствованный манекен-мишень",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 14,
+   "stack": 10,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 2500,
+   "db2BuyPackCopper": 10000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4393": {
+   "en": "Craftsman's Monocle",
+   "ru": "Монокль ремесленника",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 32,
+   "binding": 2,
+   "sellCopper": 2632,
+   "db2BuyPackCopper": 13162,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4395": {
+   "en": "Goblin Land Mine",
+   "ru": "Гоблинская мина",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 0,
+   "stack": 10,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1600,
+   "db2BuyPackCopper": 6400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4396": {
+   "en": "Mechanical Dragonling",
+   "ru": "Механический дракончик",
+   "quality": 1,
+   "classId": 4,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 30,
+   "binding": 2,
+   "sellCopper": 6000,
+   "db2BuyPackCopper": 24000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4623": {
+   "en": "Lesser Stoneshield Potion",
+   "ru": "Малое зелье каменного щита",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 33,
+   "binding": 0,
+   "sellCopper": 375,
+   "db2BuyPackCopper": 1500,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4625": {
+   "en": "Firebloom",
+   "ru": "Огнецвет",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "4852": {
+   "en": "Flash Bomb",
+   "ru": "Световая бомба",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 27,
+   "binding": 0,
+   "sellCopper": 300,
+   "db2BuyPackCopper": 1200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5507": {
+   "en": "Ornate Spyglass",
+   "ru": "Украшенная подзорная труба",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 14,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 600,
+   "db2BuyPackCopper": 2400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5540": {
+   "en": "Pearl-handled Dagger",
+   "ru": "Кинжал с жемчужной рукояткой",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 15,
+   "stack": 1,
+   "requiredLevel": 18,
+   "binding": 2,
+   "sellCopper": 2107,
+   "db2BuyPackCopper": 10539,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5541": {
+   "en": "Iridescent Hammer",
+   "ru": "Радужный молот",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 4,
+   "stack": 1,
+   "requiredLevel": 23,
+   "binding": 2,
+   "sellCopper": 3693,
+   "db2BuyPackCopper": 18469,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5633": {
+   "en": "Great Rage Potion",
+   "ru": "Сильнодействующее зелье ярости",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 25,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5634": {
+   "en": "Free Action Potion",
+   "ru": "Зелье свободы действий",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 75,
+   "db2BuyPackCopper": 300,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5766": {
+   "en": "Lesser Wizard's Robe",
+   "ru": "Простое одеяние волшебника",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 22,
+   "binding": 2,
+   "sellCopper": 1338,
+   "db2BuyPackCopper": 6691,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5958": {
+   "en": "Fine Leather Pants",
+   "ru": "Тонкие кожаные штаны",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 16,
+   "binding": 2,
+   "sellCopper": 829,
+   "db2BuyPackCopper": 4145,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5965": {
+   "en": "Guardian Cloak",
+   "ru": "Плащ стража",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 32,
+   "binding": 2,
+   "sellCopper": 2536,
+   "db2BuyPackCopper": 12680,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "5996": {
+   "en": "Draught of Water Breathing",
+   "ru": "Настой водного дыхания",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 8,
+   "binding": 0,
+   "sellCopper": 95,
+   "db2BuyPackCopper": 380,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6037": {
+   "en": "Truesilver Bar",
+   "ru": "Слиток истинного серебра",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1250,
+   "db2BuyPackCopper": 5000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6041": {
+   "en": "Steel Weapon Chain",
+   "ru": "Стальная цепь для оружия",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 6,
+   "stack": 5,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1500,
+   "db2BuyPackCopper": 6000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6048": {
+   "en": "Shadow Protection Potion",
+   "ru": "Зелье защиты от темной магии",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 17,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6049": {
+   "en": "Fire Protection Potion",
+   "ru": "Зелье защиты от огня",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 23,
+   "binding": 0,
+   "sellCopper": 170,
+   "db2BuyPackCopper": 680,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6050": {
+   "en": "Frost Protection Potion",
+   "ru": "Зелье защиты от магии льда",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 28,
+   "binding": 0,
+   "sellCopper": 300,
+   "db2BuyPackCopper": 1200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6052": {
+   "en": "Nature Protection Potion",
+   "ru": "Зелье защиты от сил природы",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 28,
+   "binding": 0,
+   "sellCopper": 300,
+   "db2BuyPackCopper": 1200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6263": {
+   "en": "Blue Overalls",
+   "ru": "Синий комбинезон",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 15,
+   "binding": 2,
+   "sellCopper": 589,
+   "db2BuyPackCopper": 2947,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6264": {
+   "en": "Greater Adept's Robe",
+   "ru": "Большее одеяние Адепта",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 18,
+   "binding": 2,
+   "sellCopper": 884,
+   "db2BuyPackCopper": 4420,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "6712": {
+   "en": "Practice Lock",
+   "ru": "Учебный замок",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 12,
+   "db2BuyPackCopper": 50,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7048": {
+   "en": "Azure Silk Hood",
+   "ru": "Лазурный шелковый капюшон",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 24,
+   "binding": 2,
+   "sellCopper": 745,
+   "db2BuyPackCopper": 3725,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7061": {
+   "en": "Earthen Silk Belt",
+   "ru": "Шелковый пояс Земли",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 34,
+   "binding": 2,
+   "sellCopper": 2017,
+   "db2BuyPackCopper": 10087,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7063": {
+   "en": "Crimson Silk Robe",
+   "ru": "Багровое шелковое одеяние",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 36,
+   "binding": 2,
+   "sellCopper": 4741,
+   "db2BuyPackCopper": 23707,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7284": {
+   "en": "Red Whelp Gloves",
+   "ru": "Перчатки из чешуи красного дракончика",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 19,
+   "binding": 2,
+   "sellCopper": 586,
+   "db2BuyPackCopper": 2933,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7349": {
+   "en": "Herbalist's Gloves",
+   "ru": "Перчатки травника",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 22,
+   "binding": 2,
+   "sellCopper": 861,
+   "db2BuyPackCopper": 4308,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7358": {
+   "en": "Pilferer's Gloves",
+   "ru": "Перчатки жулика",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 23,
+   "binding": 2,
+   "sellCopper": 885,
+   "db2BuyPackCopper": 4428,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7371": {
+   "en": "Heavy Quiver",
+   "ru": "Тяжелый колчан",
+   "quality": 2,
+   "classId": 11,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 30,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7378": {
+   "en": "Dusky Bracers",
+   "ru": "Мглистые наручи",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 32,
+   "binding": 2,
+   "sellCopper": 2146,
+   "db2BuyPackCopper": 10731,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7391": {
+   "en": "Swift Boots",
+   "ru": "Сапоги быстроты",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 35,
+   "binding": 2,
+   "sellCopper": 4253,
+   "db2BuyPackCopper": 21266,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7506": {
+   "en": "Gnomish Universal Remote",
+   "ru": "Универсальный гномий пульт управления",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7911": {
+   "en": "Truesilver Ore",
+   "ru": "Руда истинного серебра",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7922": {
+   "en": "Steel Plate Helm",
+   "ru": "Стальной латный шлем",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 4,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 2,
+   "sellCopper": 1944,
+   "db2BuyPackCopper": 7776,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7928": {
+   "en": "Ornate Mithril Shoulders",
+   "ru": "Изысканный мифриловый наплечник",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 4,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 2,
+   "sellCopper": 4857,
+   "db2BuyPackCopper": 24286,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7929": {
+   "en": "Orcish War Leggings",
+   "ru": "Орочьи боевые поножи",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 2,
+   "sellCopper": 7739,
+   "db2BuyPackCopper": 38698,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7941": {
+   "en": "Heavy Mithril Axe",
+   "ru": "Тяжелый мифриловый топор",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 37,
+   "binding": 2,
+   "sellCopper": 12520,
+   "db2BuyPackCopper": 62601,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7942": {
+   "en": "Blue Glittering Axe",
+   "ru": "Синий блистающий топор",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 39,
+   "binding": 2,
+   "sellCopper": 14659,
+   "db2BuyPackCopper": 73296,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7943": {
+   "en": "Wicked Mithril Blade",
+   "ru": "Гибельный мифриловый клинок",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 7,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 2,
+   "sellCopper": 15891,
+   "db2BuyPackCopper": 79459,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7947": {
+   "en": "Ebon Shiv",
+   "ru": "Эбеновый нож",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 15,
+   "stack": 1,
+   "requiredLevel": 46,
+   "binding": 2,
+   "sellCopper": 24892,
+   "db2BuyPackCopper": 124460,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7964": {
+   "en": "Solid Sharpening Stone",
+   "ru": "Твердое точило",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 20,
+   "requiredLevel": 25,
+   "binding": 0,
+   "sellCopper": 40,
+   "db2BuyPackCopper": 160,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "7969": {
+   "en": "Mithril Spurs",
+   "ru": "Мифриловые шпоры",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8069": {
+   "en": "Crafted Solid Shot",
+   "ru": "Твердый искусно изготовленный патрон",
+   "quality": 1,
+   "classId": 6,
+   "subclassId": 3,
+   "stack": 200,
+   "requiredLevel": 30,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 300,
+   "vendorPackSize": 200,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8170": {
+   "en": "Rugged Leather",
+   "ru": "Грубая кожа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8172": {
+   "en": "Cured Thick Hide",
+   "ru": "Обработанная плотная шкура",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 6,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8174": {
+   "en": "Comfortable Leather Hat",
+   "ru": "Удобная кожаная шляпа",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 35,
+   "binding": 2,
+   "sellCopper": 4131,
+   "db2BuyPackCopper": 20657,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8189": {
+   "en": "Turtle Scale Breastplate",
+   "ru": "Кираса из черепашьего панциря",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 37,
+   "binding": 2,
+   "sellCopper": 7567,
+   "db2BuyPackCopper": 37838,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8192": {
+   "en": "Nightscape Shoulders",
+   "ru": "Ночные наплечники",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 37,
+   "binding": 2,
+   "sellCopper": 4782,
+   "db2BuyPackCopper": 23914,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8200": {
+   "en": "Big Voodoo Robe",
+   "ru": "Большое вудуистское одеяние",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 38,
+   "binding": 2,
+   "sellCopper": 7275,
+   "db2BuyPackCopper": 36378,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8201": {
+   "en": "Big Voodoo Mask",
+   "ru": "Большая вудуистская маска",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 39,
+   "binding": 2,
+   "sellCopper": 5350,
+   "db2BuyPackCopper": 26754,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8210": {
+   "en": "Wild Leather Shoulders",
+   "ru": "Дикарские кожаные наплечники",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 39,
+   "binding": 2,
+   "sellCopper": 5537,
+   "db2BuyPackCopper": 27685,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8214": {
+   "en": "Wild Leather Helmet",
+   "ru": "Дикарский кожаный шлем",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 2,
+   "sellCopper": 6230,
+   "db2BuyPackCopper": 31151,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8217": {
+   "en": "Quickdraw Quiver",
+   "ru": "Колчан быстрой тетивы",
+   "quality": 2,
+   "classId": 11,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 0,
+   "sellCopper": 1000,
+   "db2BuyPackCopper": 4000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8218": {
+   "en": "Thick Leather Ammo Pouch",
+   "ru": "Подсумок из плотной кожи",
+   "quality": 2,
+   "classId": 11,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 0,
+   "sellCopper": 1000,
+   "db2BuyPackCopper": 4000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8831": {
+   "en": "Purple Lotus",
+   "ru": "Лиловый лотос",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 300,
+   "db2BuyPackCopper": 1200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8836": {
+   "en": "Arthas' Tears",
+   "ru": "Слезы Артаса",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 95,
+   "db2BuyPackCopper": 380,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8838": {
+   "en": "Sungrass",
+   "ru": "Солнечник",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 60,
+   "db2BuyPackCopper": 240,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8839": {
+   "en": "Blindweed",
+   "ru": "Пастушья сумка",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 375,
+   "db2BuyPackCopper": 1500,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8845": {
+   "en": "Ghost Mushroom",
+   "ru": "Призрачная поганка",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 375,
+   "db2BuyPackCopper": 1500,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8846": {
+   "en": "Gromsblood",
+   "ru": "Кровь Грома",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8949": {
+   "en": "Elixir of Agility",
+   "ru": "Эликсир Ловкости",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 27,
+   "binding": 0,
+   "sellCopper": 200,
+   "db2BuyPackCopper": 800,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "8951": {
+   "en": "Elixir of Defense",
+   "ru": "Эликсир защиты",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 29,
+   "binding": 0,
+   "sellCopper": 200,
+   "db2BuyPackCopper": 800,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9060": {
+   "en": "Inlaid Mithril Cylinder",
+   "ru": "Инкрустированный мифриловый цилиндр",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1000,
+   "db2BuyPackCopper": 4000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9061": {
+   "en": "Goblin Rocket Fuel",
+   "ru": "Гоблинское ракетное топливо",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9088": {
+   "en": "Gift of Arthas",
+   "ru": "Эликсир \"Дар Артаса\"",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 38,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9144": {
+   "en": "Wildvine Potion",
+   "ru": "Зелье из дикой лозы",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9224": {
+   "en": "Potion of Demon Slaying",
+   "ru": "Зелье истребления демонов",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 40,
+   "binding": 0,
+   "sellCopper": 700,
+   "db2BuyPackCopper": 2800,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9233": {
+   "en": "Draught of Detect Demon",
+   "ru": "Настой обнаружения демонов",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 40,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9366": {
+   "en": "Golden Scale Gauntlets",
+   "ru": "Золотые чешуйчатые рукавицы",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 36,
+   "binding": 2,
+   "sellCopper": 3689,
+   "db2BuyPackCopper": 18446,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "9998": {
+   "en": "Black Mageweave Vest",
+   "ru": "Черный жилет из магической ткани",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 36,
+   "binding": 2,
+   "sellCopper": 4815,
+   "db2BuyPackCopper": 24076,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10004": {
+   "en": "Shadoweave Robe",
+   "ru": "Тенетканое одеяние",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 38,
+   "binding": 2,
+   "sellCopper": 5738,
+   "db2BuyPackCopper": 28694,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10008": {
+   "en": "White Bandit Mask",
+   "ru": "Белая бандитская маска",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 38,
+   "binding": 2,
+   "sellCopper": 3492,
+   "db2BuyPackCopper": 13968,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10009": {
+   "en": "Red Mageweave Pants",
+   "ru": "Красные штаны из магической ткани",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 38,
+   "binding": 2,
+   "sellCopper": 5284,
+   "db2BuyPackCopper": 26424,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10023": {
+   "en": "Shadoweave Gloves",
+   "ru": "Тенетканые перчатки",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 2,
+   "sellCopper": 3334,
+   "db2BuyPackCopper": 16672,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10025": {
+   "en": "Shadoweave Mask",
+   "ru": "Тенетканая маска",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 44,
+   "binding": 2,
+   "sellCopper": 6790,
+   "db2BuyPackCopper": 33952,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10036": {
+   "en": "Tuxedo Jacket",
+   "ru": "Куртка-смокинг",
+   "quality": 1,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 30,
+   "binding": 0,
+   "sellCopper": 1741,
+   "db2BuyPackCopper": 8708,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10042": {
+   "en": "Cindercloth Robe",
+   "ru": "Одеяние из пепельной ткани",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 40,
+   "binding": 2,
+   "sellCopper": 6644,
+   "db2BuyPackCopper": 33222,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10048": {
+   "en": "Colorful Kilt",
+   "ru": "Многоцветный килт",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 14,
+   "binding": 2,
+   "sellCopper": 935,
+   "db2BuyPackCopper": 4678,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10050": {
+   "en": "Mageweave Bag",
+   "ru": "Сумка из магической ткани",
+   "quality": 1,
+   "classId": 1,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 2500,
+   "db2BuyPackCopper": 10000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10052": {
+   "en": "Orange Martial Shirt",
+   "ru": "Оранжевая воинская рубашка",
+   "quality": 1,
+   "classId": 4,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1500,
+   "db2BuyPackCopper": 6000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10498": {
+   "en": "Gyromatic Micro-Adjustor",
+   "ru": "Шлицевой гироинструмент",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 1,
+   "binding": 0,
+   "sellCopper": 16,
+   "db2BuyPackCopper": 81,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10500": {
+   "en": "Fire Goggles",
+   "ru": "Огненные очки",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 3478,
+   "db2BuyPackCopper": 17394,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10501": {
+   "en": "Catseye Ultra Goggles",
+   "ru": "Суперочки \"Кошачий глаз\"",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 4398,
+   "db2BuyPackCopper": 21993,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10504": {
+   "en": "Green Lens",
+   "ru": "Зеленая линза",
+   "quality": 3,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 7770,
+   "db2BuyPackCopper": 38852,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10514": {
+   "en": "Mithril Frag Bomb",
+   "ru": "Мифриловая осколочная бомба",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 0,
+   "stack": 10,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 750,
+   "db2BuyPackCopper": 3000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10548": {
+   "en": "Sniper Scope",
+   "ru": "Снайперский прицел",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 14,
+   "stack": 5,
+   "requiredLevel": 40,
+   "binding": 0,
+   "sellCopper": 2500,
+   "db2BuyPackCopper": 10000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10558": {
+   "en": "Gold Power Core",
+   "ru": "Золотое силовое ядро",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10559": {
+   "en": "Mithril Tube",
+   "ru": "Мифриловая труба",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 750,
+   "db2BuyPackCopper": 3000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10560": {
+   "en": "Unstable Trigger",
+   "ru": "Нестабильное пусковое устройство",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1000,
+   "db2BuyPackCopper": 4000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10561": {
+   "en": "Mithril Casing",
+   "ru": "Мифриловая обшивка",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1000,
+   "db2BuyPackCopper": 4000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10592": {
+   "en": "Catseye Draught",
+   "ru": "Настой \"Кошачий глаз\"",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 30,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10620": {
+   "en": "Thorium Ore",
+   "ru": "Ториевая руда",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10939": {
+   "en": "Greater Magic Essence",
+   "ru": "Большая магическая субстанция",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10940": {
+   "en": "Strange Dust",
+   "ru": "Странная пыль",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 800,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "10978": {
+   "en": "Small Glimmering Shard",
+   "ru": "Малый мерцающий осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11082": {
+   "en": "Greater Astral Essence",
+   "ru": "Великая астральная субстанция",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11083": {
+   "en": "Soul Dust",
+   "ru": "Пыль духа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11084": {
+   "en": "Large Glimmering Shard",
+   "ru": "Большой мерцающий осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11128": {
+   "en": "Golden Rod",
+   "ru": "Золотой жезл",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11135": {
+   "en": "Greater Mystic Essence",
+   "ru": "Великая таинственная субстанция",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11137": {
+   "en": "Vision Dust",
+   "ru": "Пыль провидения",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11138": {
+   "en": "Small Glowing Shard",
+   "ru": "Малый светящийся осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11139": {
+   "en": "Large Glowing Shard",
+   "ru": "Большой светящийся осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11144": {
+   "en": "Truesilver Rod",
+   "ru": "Жезл из истинного серебра",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1000,
+   "db2BuyPackCopper": 4000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11175": {
+   "en": "Greater Nether Essence",
+   "ru": "Великая субстанция Пустоты",
+   "quality": 2,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11176": {
+   "en": "Dream Dust",
+   "ru": "Сонная пыль",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11177": {
+   "en": "Small Radiant Shard",
+   "ru": "Малый светозарный осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11178": {
+   "en": "Large Radiant Shard",
+   "ru": "Большой светозарный осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11370": {
+   "en": "Dark Iron Ore",
+   "ru": "Руда черного железа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 500,
+   "db2BuyPackCopper": 2000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11371": {
+   "en": "Dark Iron Bar",
+   "ru": "Слиток черного железа",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 600,
+   "db2BuyPackCopper": 2400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "11590": {
+   "en": "Mechanical Repair Kit",
+   "ru": "Автоматический ремонтный набор",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 14,
+   "stack": 5,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "12190": {
+   "en": "Dreamless Sleep Potion",
+   "ru": "Зелье спокойного сна",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "12359": {
+   "en": "Thorium Bar",
+   "ru": "Ториевый слиток",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 7,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 600,
+   "db2BuyPackCopper": 2400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "12416": {
+   "en": "Radiant Belt",
+   "ru": "Светозарный пояс",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 47,
+   "binding": 2,
+   "sellCopper": 7595,
+   "db2BuyPackCopper": 37979,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "12417": {
+   "en": "Radiant Circlet",
+   "ru": "Светозарный венец",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 54,
+   "binding": 2,
+   "sellCopper": 17034,
+   "db2BuyPackCopper": 85174,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "12422": {
+   "en": "Imperial Plate Chest",
+   "ru": "Императорское зерцало",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 4,
+   "stack": 1,
+   "requiredLevel": 55,
+   "binding": 2,
+   "sellCopper": 16204,
+   "db2BuyPackCopper": 81021,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "12775": {
+   "en": "Huge Thorium Battleaxe",
+   "ru": "Огромный ториевый боевой топор",
+   "quality": 2,
+   "classId": 2,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 51,
+   "binding": 2,
+   "sellCopper": 39949,
+   "db2BuyPackCopper": 199746,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13457": {
+   "en": "Greater Fire Protection Potion",
+   "ru": "Сильное зелье защиты от огня",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 48,
+   "binding": 0,
+   "sellCopper": 750,
+   "db2BuyPackCopper": 3000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13463": {
+   "en": "Dreamfoil",
+   "ru": "Снолист",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13464": {
+   "en": "Golden Sansam",
+   "ru": "Золотой сансам",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 100,
+   "db2BuyPackCopper": 400,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13465": {
+   "en": "Mountain Silversage",
+   "ru": "Горный серебряный шалфей",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 150,
+   "db2BuyPackCopper": 600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13466": {
+   "en": "Plaguebloom",
+   "ru": "Чумоцвет",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13467": {
+   "en": "Icecap",
+   "ru": "Ледяной зев",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 9,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 250,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13513": {
+   "en": "Flask of Chromatic Resistance",
+   "ru": "Настой всецветного сопротивления",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 3,
+   "stack": 20,
+   "requiredLevel": 50,
+   "binding": 0,
+   "sellCopper": 5000,
+   "db2BuyPackCopper": 20000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "13864": {
+   "en": "Runecloth Boots",
+   "ru": "Сапоги из рунной ткани",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 51,
+   "binding": 2,
+   "sellCopper": 9553,
+   "db2BuyPackCopper": 47767,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14046": {
+   "en": "Runecloth Bag",
+   "ru": "Сумка из рунной ткани",
+   "quality": 1,
+   "classId": 1,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 5000,
+   "db2BuyPackCopper": 20000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14047": {
+   "en": "Runecloth",
+   "ru": "Рунная ткань",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 400,
+   "db2BuyPackCopper": 1600,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14048": {
+   "en": "Bolt of Runecloth",
+   "ru": "Рулон рунной ткани",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 5,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 2000,
+   "db2BuyPackCopper": 8000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14108": {
+   "en": "Felcloth Boots",
+   "ru": "Сапоги из ткани Скверны",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 52,
+   "binding": 2,
+   "sellCopper": 11112,
+   "db2BuyPackCopper": 55560,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14130": {
+   "en": "Wizardweave Turban",
+   "ru": "Тюрбан из чародейской ткани",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 56,
+   "binding": 2,
+   "sellCopper": 12768,
+   "db2BuyPackCopper": 63843,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14141": {
+   "en": "Ghostweave Vest",
+   "ru": "Жилет из призрачной ткани",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 50,
+   "binding": 2,
+   "sellCopper": 12859,
+   "db2BuyPackCopper": 64296,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14343": {
+   "en": "Small Brilliant Shard",
+   "ru": "Малый сверкающий осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "14344": {
+   "en": "Large Brilliant Shard",
+   "ru": "Большой сверкающий осколок",
+   "quality": 3,
+   "classId": 7,
+   "subclassId": 12,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 1,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15053": {
+   "en": "Volcanic Breastplate",
+   "ru": "Вулканическая кираса",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 52,
+   "binding": 2,
+   "sellCopper": 9501,
+   "db2BuyPackCopper": 38005,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15071": {
+   "en": "Frostsaber Boots",
+   "ru": "Сапоги из кожи ледопарда",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 50,
+   "binding": 2,
+   "sellCopper": 11443,
+   "db2BuyPackCopper": 57218,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15075": {
+   "en": "Chimeric Vest",
+   "ru": "Химерический жилет",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 53,
+   "binding": 2,
+   "sellCopper": 18449,
+   "db2BuyPackCopper": 92245,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15080": {
+   "en": "Heavy Scorpid Helm",
+   "ru": "Шлем из толстой чешуи скорпида",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 54,
+   "binding": 2,
+   "sellCopper": 18230,
+   "db2BuyPackCopper": 91152,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15084": {
+   "en": "Wicked Leather Bracers",
+   "ru": "Гибельные кожаные наручи",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 48,
+   "binding": 2,
+   "sellCopper": 7311,
+   "db2BuyPackCopper": 36555,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15087": {
+   "en": "Wicked Leather Pants",
+   "ru": "Гибельные кожаные штаны",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 53,
+   "binding": 2,
+   "sellCopper": 17892,
+   "db2BuyPackCopper": 89463,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15092": {
+   "en": "Runic Leather Bracers",
+   "ru": "Рунические кожаные наручи",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 50,
+   "binding": 2,
+   "sellCopper": 7656,
+   "db2BuyPackCopper": 38283,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15094": {
+   "en": "Runic Leather Headband",
+   "ru": "Руническая кожаная головная повязка",
+   "quality": 2,
+   "classId": 4,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 53,
+   "binding": 2,
+   "sellCopper": 14155,
+   "db2BuyPackCopper": 70777,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15869": {
+   "en": "Silver Skeleton Key",
+   "ru": "Серебряная отмычка",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 50,
+   "db2BuyPackCopper": 200,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15872": {
+   "en": "Arcanite Skeleton Key",
+   "ru": "Арканитовая отмычка",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 625,
+   "db2BuyPackCopper": 2500,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15994": {
+   "en": "Thorium Widget",
+   "ru": "Ториевое устройство",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 2500,
+   "db2BuyPackCopper": 10000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "15996": {
+   "en": "Lifelike Mechanical Toad",
+   "ru": "Механическая жаба",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 2500,
+   "db2BuyPackCopper": 10000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "16000": {
+   "en": "Thorium Tube",
+   "ru": "Ториевая труба",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 3750,
+   "db2BuyPackCopper": 15000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "16005": {
+   "en": "Dark Iron Bomb",
+   "ru": "Бомба из черного железа",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 0,
+   "stack": 10,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1250,
+   "db2BuyPackCopper": 5000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "16023": {
+   "en": "Masterwork Target Dummy",
+   "ru": "Манекен-мишень искусной работы",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 14,
+   "stack": 10,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 10000,
+   "db2BuyPackCopper": 40000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "18232": {
+   "en": "Field Repair Bot 74A",
+   "ru": "Полевой ремонтный робот 74A",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 14,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 10000,
+   "db2BuyPackCopper": 40000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "18253": {
+   "en": "Major Rejuvenation Potion",
+   "ru": "Сильнейшее зелье омоложения",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 1,
+   "stack": 5,
+   "requiredLevel": 50,
+   "binding": 0,
+   "sellCopper": 15,
+   "db2BuyPackCopper": 60,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "18258": {
+   "en": "Gordok Ogre Suit",
+   "ru": "Доспехи клана Гордок",
+   "quality": 2,
+   "classId": 12,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 55,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "18587": {
+   "en": "Goblin Jumper Cables XL",
+   "ru": "Гоблинский кабельный макси-дефибриллятор",
+   "quality": 1,
+   "classId": 4,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 2000,
+   "db2BuyPackCopper": 8000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "18631": {
+   "en": "Truesilver Transformer",
+   "ru": "Преобразователь истинного серебра",
+   "quality": 1,
+   "classId": 7,
+   "subclassId": 1,
+   "stack": 20,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 3000,
+   "db2BuyPackCopper": 12000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "18645": {
+   "en": "Gnomish Alarm-O-Bot",
+   "ru": "Гномий тревого-бот",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 14,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1500,
+   "db2BuyPackCopper": 6000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "18662": {
+   "en": "Heavy Leather Ball",
+   "ru": "Мяч из толстой кожи",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 0,
+   "sellCopper": 5,
+   "db2BuyPackCopper": 20,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "20549": {
+   "en": "Darkrune Gauntlets",
+   "ru": "Темнорунические рукавицы",
+   "quality": 3,
+   "classId": 4,
+   "subclassId": 4,
+   "stack": 1,
+   "requiredLevel": 58,
+   "binding": 2,
+   "sellCopper": 11484,
+   "db2BuyPackCopper": 57421,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "21277": {
+   "en": "Tranquil Mechanical Yeti",
+   "ru": "Спокойный механический йети",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 0,
+   "sellCopper": 1250,
+   "db2BuyPackCopper": 5000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "21340": {
+   "en": "Soul Pouch",
+   "ru": "Сума душ",
+   "quality": 2,
+   "classId": 1,
+   "subclassId": 1,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 5000,
+   "db2BuyPackCopper": 20000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "22246": {
+   "en": "Enchanted Mageweave Pouch",
+   "ru": "Зачарованный мешочек из магической ткани",
+   "quality": 2,
+   "classId": 1,
+   "subclassId": 3,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 2500,
+   "db2BuyPackCopper": 10000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "22251": {
+   "en": "Cenarion Herb Bag",
+   "ru": "Кенарийская сумка для трав",
+   "quality": 2,
+   "classId": 1,
+   "subclassId": 2,
+   "stack": 1,
+   "requiredLevel": 0,
+   "binding": 2,
+   "sellCopper": 10000,
+   "db2BuyPackCopper": 40000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "246948": {
+   "en": "Distilled Firewater",
+   "ru": "Дистиллированная огненная вода",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 2,
+   "stack": 20,
+   "requiredLevel": 45,
+   "binding": 0,
+   "sellCopper": 200,
+   "db2BuyPackCopper": 1000,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248682": {
+   "en": "Waylaid Crate: Apprentice Herbs",
+   "ru": "Перехваченный ящик: травы ученика",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248683": {
+   "en": "Waylaid Crate: Apprentice Ore",
+   "ru": "Перехваченный ящик: руда ученика",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248684": {
+   "en": "Waylaid Crate: Apprentice Textiles",
+   "ru": "Перехваченный ящик: текстиль ученика",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248685": {
+   "en": "Waylaid Crate: Apprentice Curiosities",
+   "ru": "Перехваченный ящик: диковинки ученика",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248686": {
+   "en": "Waylaid Crate: Journeyman Herbs",
+   "ru": "Перехваченный ящик: травы подмастерья",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248687": {
+   "en": "Waylaid Crate: Journeyman Ore",
+   "ru": "Перехваченный ящик: руда подмастерья",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248688": {
+   "en": "Waylaid Crate: Journeyman Textiles",
+   "ru": "Перехваченный ящик: текстиль подмастерья",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248689": {
+   "en": "Waylaid Crate: Journeyman Curiosities",
+   "ru": "Перехваченный ящик: диковинки подмастерья",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248690": {
+   "en": "Waylaid Crate: Earthly Expert Herbs",
+   "ru": "Перехваченный ящик: корни и стебли умельца",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248691": {
+   "en": "Waylaid Crate: Flowering Expert Herbs",
+   "ru": "Перехваченный ящик: цветущие травы умельца",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248692": {
+   "en": "Waylaid Crate: Expert Ore",
+   "ru": "Перехваченный ящик: руда умельца",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248693": {
+   "en": "Waylaid Crate: Expert Textiles",
+   "ru": "Перехваченный ящик: текстиль умельца",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248694": {
+   "en": "Waylaid Crate: Expert Curiosities",
+   "ru": "Перехваченный ящик: диковинки умельца",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248695": {
+   "en": "Waylaid Crate: Earthly Artisan Herbs",
+   "ru": "Перехваченный ящик: корни и стебли искусника",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248696": {
+   "en": "Waylaid Crate: Flowering Artisan Herbs",
+   "ru": "Перехваченный ящик: цветущие травы искусника",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248697": {
+   "en": "Waylaid Crate: Artisan Ore",
+   "ru": "Перехваченный ящик: руда искусника",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248698": {
+   "en": "Waylaid Crate: Artisan Textiles",
+   "ru": "Перехваченный ящик: текстиль искусника",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248699": {
+   "en": "Waylaid Crate: Artisan Curiosities",
+   "ru": "Перехваченный ящик: диковинки искусника",
+   "quality": 1,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248702": {
+   "en": "Waylaid Crate: Apprentice Fabrics",
+   "ru": "Перехваченный ящик: ткани ученика",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248703": {
+   "en": "Waylaid Crate: Apprentice Ingots",
+   "ru": "Перехваченный ящик: слитки ученика",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248704": {
+   "en": "Waylaid Crate: Apprentice Parts",
+   "ru": "Перехваченный ящик: детали ученика",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248705": {
+   "en": "Waylaid Crate: Journeyman Fabrics",
+   "ru": "Перехваченный ящик: ткани подмастерья",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248706": {
+   "en": "Waylaid Crate: Journeyman Ingots",
+   "ru": "Перехваченный ящик: слитки подмастерья",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248707": {
+   "en": "Waylaid Crate: Journeyman Parts",
+   "ru": "Перехваченный ящик: детали подмастерья",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248708": {
+   "en": "Waylaid Crate: Expert Fabrics",
+   "ru": "Перехваченный ящик: ткани умельца",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248709": {
+   "en": "Waylaid Crate: Expert Ingots",
+   "ru": "Перехваченный ящик: слитки умельца",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248710": {
+   "en": "Waylaid Crate: Expert Parts",
+   "ru": "Перехваченный ящик: детали умельца",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 20,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248711": {
+   "en": "Waylaid Crate: Artisan Fabrics",
+   "ru": "Перехваченный ящик: ткани искусника",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248712": {
+   "en": "Waylaid Crate: Artisan Ingots",
+   "ru": "Перехваченный ящик: слитки искусника",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248713": {
+   "en": "Waylaid Crate: Artisan Parts",
+   "ru": "Перехваченный ящик: детали искусника",
+   "quality": 2,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 5,
+   "requiredLevel": 35,
+   "binding": 0,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248765": {
+   "en": "Sealed Apprentice Crate",
+   "ru": "Запечатанный ящик ученика",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248766": {
+   "en": "Sealed Journeyman Crate",
+   "ru": "Запечатанный ящик подмастерья",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248767": {
+   "en": "Sealed Expert Crate",
+   "ru": "Запечатанный ящик умельца",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248768": {
+   "en": "Sealed Artisan Crate",
+   "ru": "Запечатанный ящик искусника",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248770": {
+   "en": "Sealed Apprentice Crate",
+   "ru": "Запечатанный ящик ученика",
+   "quality": 2,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248771": {
+   "en": "Sealed Journeyman Crate",
+   "ru": "Запечатанный ящик подмастерья",
+   "quality": 2,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248772": {
+   "en": "Sealed Expert Crate",
+   "ru": "Запечатанный ящик умельца",
+   "quality": 2,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "248773": {
+   "en": "Sealed Artisan Crate",
+   "ru": "Запечатанный ящик искусника",
+   "quality": 2,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "262917": {
+   "en": "Notarized Shipping Container",
+   "ru": "Нотариально заверенный грузовой контейнер",
+   "quality": 1,
+   "classId": 15,
+   "subclassId": 0,
+   "stack": 5,
+   "requiredLevel": 1,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": null,
+   "vendorOffer": null
+  },
+  "264011": {
+   "en": "Craftsman's Writ: Elixir of Ogre's Strength",
+   "ru": "Задание мастера: эликсир силы огра",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94004,
+   "vendorOffer": null
+  },
+  "264012": {
+   "en": "Craftsman's Writ: Elixir of Wisdom",
+   "ru": "Задание мастера: эликсир мудрости",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94212,
+   "vendorOffer": null
+  },
+  "264013": {
+   "en": "Craftsman's Writ: Lesser Mana Potion",
+   "ru": "Задание мастера: малое зелье маны",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94213,
+   "vendorOffer": null
+  },
+  "264014": {
+   "en": "Craftsman's Writ: Shadow Protection Potion",
+   "ru": "Задание мастера: зелье защиты от темной магии",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94214,
+   "vendorOffer": null
+  },
+  "264015": {
+   "en": "Craftsman's Writ: Free Action Potion",
+   "ru": "Задание мастера: зелье свободы действий",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94215,
+   "vendorOffer": null
+  },
+  "264016": {
+   "en": "Craftsman's Writ: Elixir of Lesser Agility",
+   "ru": "Задание мастера: малый эликсир ловкости",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94216,
+   "vendorOffer": null
+  },
+  "264017": {
+   "en": "Craftsman's Writ: Lesser Troll's Blood Elixir",
+   "ru": "Задание мастера: малый эликсир тролльей крови",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94217,
+   "vendorOffer": null
+  },
+  "264018": {
+   "en": "Craftsman's Writ: Elixir of Defense",
+   "ru": "Задание мастера: эликсир защиты",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94218,
+   "vendorOffer": null
+  },
+  "264019": {
+   "en": "Craftsman's Writ: Draught of Water Breathing",
+   "ru": "Задание мастера: настой водного дыхания",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94219,
+   "vendorOffer": null
+  },
+  "264020": {
+   "en": "Craftsman's Writ: Pearl-Handled Dagger",
+   "ru": "Задание мастера: кинжал с жемчужной рукояткой",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94220,
+   "vendorOffer": null
+  },
+  "264021": {
+   "en": "Craftsman's Writ: Golden Rod",
+   "ru": "Задание мастера: золотой жезл",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94221,
+   "vendorOffer": null
+  },
+  "264022": {
+   "en": "Craftsman's Writ: Iridescent Hammer",
+   "ru": "Задание мастера: радужный молот",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94222,
+   "vendorOffer": null
+  },
+  "264023": {
+   "en": "Craftsman's Writ: Silver Skeleton Key",
+   "ru": "Задание мастера: серебряная отмычка",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94223,
+   "vendorOffer": null
+  },
+  "264024": {
+   "en": "Craftsman's Writ: Heavy Bronze Mace",
+   "ru": "Задание мастера: тяжелая бронзовая палица",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94224,
+   "vendorOffer": null
+  },
+  "264025": {
+   "en": "Craftsman's Writ: Rough Bronze Leggings",
+   "ru": "Задание мастера: грубые бронзовые поножи",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94225,
+   "vendorOffer": null
+  },
+  "264026": {
+   "en": "Craftsman's Writ: Green Iron Gauntlets",
+   "ru": "Задание мастера: зеленые железные рукавицы",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94226,
+   "vendorOffer": null
+  },
+  "264027": {
+   "en": "Craftsman's Writ: Big Bronze Knife",
+   "ru": "Задание мастера: большой бронзовый нож",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94227,
+   "vendorOffer": null
+  },
+  "264028": {
+   "en": "Craftsman's Writ: Green Iron Boots",
+   "ru": "Задание мастера: зеленые железные сапоги",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94228,
+   "vendorOffer": null
+  },
+  "264029": {
+   "en": "Craftsman's Writ: Ornate Spyglass",
+   "ru": "Задание мастера: изысканная подзорная труба",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94229,
+   "vendorOffer": null
+  },
+  "264030": {
+   "en": "Craftsman's Writ: Explosive Sheep",
+   "ru": "Задание мастера: взрывоопасная овца",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94230,
+   "vendorOffer": null
+  },
+  "264031": {
+   "en": "Craftsman's Writ: Moonsight Rifle",
+   "ru": "Задание мастера: лунная винтовка",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94231,
+   "vendorOffer": null
+  },
+  "264032": {
+   "en": "Craftsman's Writ: Minor Recombobulator",
+   "ru": "Задание мастера: малый атомарный перенаправлятор",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94232,
+   "vendorOffer": null
+  },
+  "264033": {
+   "en": "Craftsman's Writ: Practice Lock",
+   "ru": "Задание мастера: учебный замок",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94233,
+   "vendorOffer": null
+  },
+  "264034": {
+   "en": "Craftsman's Writ: Shadow Goggles",
+   "ru": "Задание мастера: теневые очки",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94234,
+   "vendorOffer": null
+  },
+  "264035": {
+   "en": "Craftsman's Writ: Gnomish Universal Remote",
+   "ru": "Задание мастера: универсальный гномий пульт управления",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94235,
+   "vendorOffer": null
+  },
+  "264036": {
+   "en": "Craftsman's Writ: Big Bronze Bomb",
+   "ru": "Задание мастера: большая бронзовая бомба",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94236,
+   "vendorOffer": null
+  },
+  "264037": {
+   "en": "Craftsman's Writ: Crafted Solid Shot",
+   "ru": "Задание мастера: твердый искусно изготовленный патрон",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94237,
+   "vendorOffer": null
+  },
+  "264038": {
+   "en": "Craftsman's Writ: Heavy Leather Ball",
+   "ru": "Задание мастера: мяч из толстой кожи",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94238,
+   "vendorOffer": null
+  },
+  "264039": {
+   "en": "Craftsman's Writ: Fine Leather Pants",
+   "ru": "Задание мастера: тонкие кожаные штаны",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94239,
+   "vendorOffer": null
+  },
+  "264040": {
+   "en": "Craftsman's Writ: Herbalist's Gloves",
+   "ru": "Задание мастера: перчатки травника",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94240,
+   "vendorOffer": null
+  },
+  "264041": {
+   "en": "Craftsman's Writ: Dark Leather Tunic",
+   "ru": "Задание мастера: темный кожаный мундир",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94241,
+   "vendorOffer": null
+  },
+  "264042": {
+   "en": "Craftsman's Writ: Pilferer's Gloves",
+   "ru": "Задание мастера: перчатки жулика",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94242,
+   "vendorOffer": null
+  },
+  "264043": {
+   "en": "Craftsman's Writ: Heavy Quiver",
+   "ru": "Задание мастера: тяжелый колчан",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94243,
+   "vendorOffer": null
+  },
+  "264044": {
+   "en": "Craftsman's Writ: Dark Leather Shoulders",
+   "ru": "Задание мастера: темные кожаные наплечники",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94244,
+   "vendorOffer": null
+  },
+  "264045": {
+   "en": "Craftsman's Writ: Barbaric Gloves",
+   "ru": "Задание мастера: варварские перчатки",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94245,
+   "vendorOffer": null
+  },
+  "264046": {
+   "en": "Craftsman's Writ: Red Whelp Gloves",
+   "ru": "Задание мастера: перчатки из чешуи красного дракончика",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94246,
+   "vendorOffer": null
+  },
+  "264047": {
+   "en": "Craftsman's Writ: Lesser Wizard's Robe",
+   "ru": "Задание мастера: малое одеяние волшебника",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94247,
+   "vendorOffer": null
+  },
+  "264048": {
+   "en": "Craftsman's Writ: Blue Overalls",
+   "ru": "Задание мастера: синий комбинезон",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94248,
+   "vendorOffer": null
+  },
+  "264049": {
+   "en": "Craftsman's Writ: Azure Silk Hood",
+   "ru": "Задание мастера: лазурный шелковый капюшон",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94249,
+   "vendorOffer": null
+  },
+  "264050": {
+   "en": "Craftsman's Writ: Small Silk Pack",
+   "ru": "Задание мастера: маленькая шелковая сумка",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94250,
+   "vendorOffer": null
+  },
+  "264051": {
+   "en": "Craftsman's Writ: Phoenix Pants",
+   "ru": "Задание мастера: штаны феникса",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94251,
+   "vendorOffer": null
+  },
+  "264052": {
+   "en": "Craftsman's Writ: Red Woolen Boots",
+   "ru": "Задание мастера: красные шерстяные сапоги",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94252,
+   "vendorOffer": null
+  },
+  "264053": {
+   "en": "Craftsman's Writ: Colorful Kilt",
+   "ru": "Задание мастера: многоцветный килт",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94253,
+   "vendorOffer": null
+  },
+  "264054": {
+   "en": "Craftsman's Writ: Greater Adept's Robe",
+   "ru": "Задание мастера: большое одеяние адепта",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94254,
+   "vendorOffer": null
+  },
+  "264055": {
+   "en": "Craftsman's Writ: Spider Silk Slippers",
+   "ru": "Задание мастера: туфли из паутины",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94255,
+   "vendorOffer": null
+  },
+  "264056": {
+   "en": "Craftsman's Writ: Frost Protection Potion",
+   "ru": "Задание мастера: зелье защиты от магии льда",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94256,
+   "vendorOffer": null
+  },
+  "264057": {
+   "en": "Craftsman's Writ: Lesser Invisibility Potion",
+   "ru": "Задание мастера: малое зелье невидимости",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94257,
+   "vendorOffer": null
+  },
+  "264058": {
+   "en": "Craftsman's Writ: Lesser Stoneshield Potion",
+   "ru": "Задание мастера: малое зелье каменного щита",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94258,
+   "vendorOffer": null
+  },
+  "264059": {
+   "en": "Craftsman's Writ: Nature Protection Potion",
+   "ru": "Задание мастера: зелье Природной защиты",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94259,
+   "vendorOffer": null
+  },
+  "264060": {
+   "en": "Craftsman's Writ: Catseye Draught",
+   "ru": "Задание мастера: настой \"Кошачий глаз\"",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94260,
+   "vendorOffer": null
+  },
+  "264061": {
+   "en": "Craftsman's Writ: Great Rage Potion",
+   "ru": "Задание мастера: сильнодействующее зелье ярости",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94261,
+   "vendorOffer": null
+  },
+  "264062": {
+   "en": "Craftsman's Writ: Mana Potion",
+   "ru": "Задание мастера: зелье маны",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94262,
+   "vendorOffer": null
+  },
+  "264063": {
+   "en": "Craftsman's Writ: Fire Protection Potion",
+   "ru": "Задание мастера: зелье защиты от огня",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94263,
+   "vendorOffer": null
+  },
+  "264064": {
+   "en": "Craftsman's Writ: Shadow Oil",
+   "ru": "Задание мастера: масло Тьмы",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94264,
+   "vendorOffer": null
+  },
+  "264065": {
+   "en": "Craftsman's Writ: Goblin Rocket Fuel",
+   "ru": "Задание мастера: гоблинское ракетное топливо",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94265,
+   "vendorOffer": null
+  },
+  "264066": {
+   "en": "Craftsman's Writ: Elixir of Agility",
+   "ru": "Задание мастера: эликсир Ловкости",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94266,
+   "vendorOffer": null
+  },
+  "264067": {
+   "en": "Craftsman's Writ: Wildvine Potion",
+   "ru": "Задание мастера: зелье из дикой лозы",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94267,
+   "vendorOffer": null
+  },
+  "264068": {
+   "en": "Craftsman's Writ: Steel Plate Helm",
+   "ru": "Задание мастера: стальной латный шлем",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94268,
+   "vendorOffer": null
+  },
+  "264069": {
+   "en": "Craftsman's Writ: Inlaid Mithril Cylinder",
+   "ru": "Задание мастера: инкрустированный мифриловый цилиндр",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94269,
+   "vendorOffer": null
+  },
+  "264070": {
+   "en": "Craftsman's Writ: Steel Weapon Chain",
+   "ru": "Задание мастера: стальная цепь для оружия",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94270,
+   "vendorOffer": null
+  },
+  "264071": {
+   "en": "Craftsman's Writ: Ornate Mithril Shoulders",
+   "ru": "Задание мастера: изысканный мифриловый наплечник",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94271,
+   "vendorOffer": null
+  },
+  "264072": {
+   "en": "Craftsman's Writ: Blue Glittering Axe",
+   "ru": "Задание мастера: синий блистающий топор",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94272,
+   "vendorOffer": null
+  },
+  "264073": {
+   "en": "Craftsman's Writ: Moonsteel Broadsword",
+   "ru": "Задание мастера: палаш лунной стали",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94273,
+   "vendorOffer": null
+  },
+  "264074": {
+   "en": "Craftsman's Writ: Golden Scale Coif",
+   "ru": "Задание мастера: золотой чешуйчатый капюшон",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94274,
+   "vendorOffer": null
+  },
+  "264075": {
+   "en": "Craftsman's Writ: Solid Sharpening Stone",
+   "ru": "Задание мастера: твердое точило",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94275,
+   "vendorOffer": null
+  },
+  "264076": {
+   "en": "Craftsman's Writ: Wicked Mithril Blade",
+   "ru": "Задание мастера: гибельный мифриловый клинок",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94276,
+   "vendorOffer": null
+  },
+  "264077": {
+   "en": "Craftsman's Writ: Truesilver Rod",
+   "ru": "Задание мастера: жезл из истинного серебра",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94277,
+   "vendorOffer": null
+  },
+  "264078": {
+   "en": "Craftsman's Writ: Golden Scale Gauntlets",
+   "ru": "Задание мастера: золотые чешуйчатые рукавицы",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94278,
+   "vendorOffer": null
+  },
+  "264079": {
+   "en": "Craftsman's Writ: Heavy Mithril Axe",
+   "ru": "Задание мастера: тяжелый мифриловый топор",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94279,
+   "vendorOffer": null
+  },
+  "264080": {
+   "en": "Craftsman's Writ: Mechanical Dragonling",
+   "ru": "Задание мастера: механический дракончик",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94280,
+   "vendorOffer": null
+  },
+  "264081": {
+   "en": "Craftsman's Writ: Advanced Target Dummy",
+   "ru": "Задание мастера: усовершенствованный манекен-мишень",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94281,
+   "vendorOffer": null
+  },
+  "264082": {
+   "en": "Craftsman's Writ: Craftsman's Monocle",
+   "ru": "Задание мастера: монокль ремесленника",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94282,
+   "vendorOffer": null
+  },
+  "264083": {
+   "en": "Craftsman's Writ: Goblin Land Mine",
+   "ru": "Задание мастера: гоблинская мина",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94283,
+   "vendorOffer": null
+  },
+  "264084": {
+   "en": "Craftsman's Writ: Catseye Ultra Goggles",
+   "ru": "Задание мастера: суперочки \"Кошачий глаз\"",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94284,
+   "vendorOffer": null
+  },
+  "264085": {
+   "en": "Craftsman's Writ: Unstable Trigger",
+   "ru": "Задание мастера: нестабильное пусковое устройство",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94285,
+   "vendorOffer": null
+  },
+  "264086": {
+   "en": "Craftsman's Writ: Flash Bomb",
+   "ru": "Задание мастера: световая бомба",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94286,
+   "vendorOffer": null
+  },
+  "264087": {
+   "en": "Craftsman's Writ: Fire Goggles",
+   "ru": "Задание мастера: огненные очки",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94287,
+   "vendorOffer": null
+  },
+  "264088": {
+   "en": "Craftsman's Writ: Mithril Frag Bomb",
+   "ru": "Задание мастера: мифриловая осколочная бомба",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94288,
+   "vendorOffer": null
+  },
+  "264089": {
+   "en": "Craftsman's Writ: Gyromatic Micro-Adjuster",
+   "ru": "Задание мастера: шлицевой гироинструмент",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94289,
+   "vendorOffer": null
+  },
+  "264090": {
+   "en": "Craftsman's Writ: Mechanical Repair Kit",
+   "ru": "Задание мастера: автоматический ремонтный набор",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94290,
+   "vendorOffer": null
+  },
+  "264091": {
+   "en": "Craftsman's Writ: Dark Iron Bomb",
+   "ru": "Задание мастера: бомба из черного железа",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94291,
+   "vendorOffer": null
+  },
+  "264092": {
+   "en": "Craftsman's Writ: Comfortable Leather Hat",
+   "ru": "Задание мастера: удобная кожаная шляпа",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94292,
+   "vendorOffer": null
+  },
+  "264093": {
+   "en": "Craftsman's Writ: Guardian Cloak",
+   "ru": "Задание мастера: плащ стража",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94293,
+   "vendorOffer": null
+  },
+  "264094": {
+   "en": "Craftsman's Writ: Dusky Bracers",
+   "ru": "Задание мастера: мглистые наручи",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94294,
+   "vendorOffer": null
+  },
+  "264095": {
+   "en": "Craftsman's Writ: Wild Leather Helmet",
+   "ru": "Задание мастера: дикарский кожаный шлем",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94295,
+   "vendorOffer": null
+  },
+  "264096": {
+   "en": "Craftsman's Writ: Wild Leather Shoulders",
+   "ru": "Задание мастера: буйные кожаные наплечники",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94296,
+   "vendorOffer": null
+  },
+  "264097": {
+   "en": "Craftsman's Writ: Quickdraw Quiver",
+   "ru": "Задание мастера: колчан быстрой тетивы",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94297,
+   "vendorOffer": null
+  },
+  "264098": {
+   "en": "Craftsman's Writ: Swift Boots",
+   "ru": "Задание мастера: сапоги быстроты",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94298,
+   "vendorOffer": null
+  },
+  "264099": {
+   "en": "Craftsman's Writ: Nightscape Shoulders",
+   "ru": "Задание мастера: ночные наплечники",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94299,
+   "vendorOffer": null
+  },
+  "264100": {
+   "en": "Craftsman's Writ: Big Voodoo Mask",
+   "ru": "Задание мастера: большая вудуистская маска",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94300,
+   "vendorOffer": null
+  },
+  "264101": {
+   "en": "Craftsman's Writ: Big Voodoo Robe",
+   "ru": "Задание мастера: большое вудуистское одеяние",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94301,
+   "vendorOffer": null
+  },
+  "264102": {
+   "en": "Craftsman's Writ: Turtle Scale Breastplate",
+   "ru": "Задание мастера: кираса из черепашьего панциря",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94302,
+   "vendorOffer": null
+  },
+  "264103": {
+   "en": "Craftsman's Writ: Thick Leather Ammo Pouch",
+   "ru": "Задание мастера: подсумок из плотной кожи",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94303,
+   "vendorOffer": null
+  },
+  "264104": {
+   "en": "Craftsman's Writ: Mageweave Bag",
+   "ru": "Задание мастера: сумка из магической ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94304,
+   "vendorOffer": null
+  },
+  "264105": {
+   "en": "Craftsman's Writ: Shadoweave Gloves",
+   "ru": "Задание мастера: тенетканые перчатки",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94305,
+   "vendorOffer": null
+  },
+  "264106": {
+   "en": "Craftsman's Writ: Crimson Silk Robe",
+   "ru": "Задание мастера: багровое шелковое одеяние",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94306,
+   "vendorOffer": null
+  },
+  "264107": {
+   "en": "Craftsman's Writ: Shadoweave Robe",
+   "ru": "Задание мастера: тенетканое одеяние",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94307,
+   "vendorOffer": null
+  },
+  "264108": {
+   "en": "Craftsman's Writ: Enchanted Mageweave Pouch",
+   "ru": "Задание мастера: зачарованный мешочек из магической ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94308,
+   "vendorOffer": null
+  },
+  "264109": {
+   "en": "Craftsman's Writ: Star Belt",
+   "ru": "Задание мастера: звездный пояс",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94309,
+   "vendorOffer": null
+  },
+  "264110": {
+   "en": "Craftsman's Writ: Black Mageweave Vest",
+   "ru": "Задание мастера: черный жилет из магической ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94310,
+   "vendorOffer": null
+  },
+  "264111": {
+   "en": "Craftsman's Writ: Red Mageweave Pants",
+   "ru": "Задание мастера: красные штаны из магической ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94311,
+   "vendorOffer": null
+  },
+  "264112": {
+   "en": "Craftsman's Writ: Orange Martial Shirt",
+   "ru": "Задание мастера: оранжевая воинская рубашка",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94312,
+   "vendorOffer": null
+  },
+  "264113": {
+   "en": "Craftsman's Writ: White Bandit Mask",
+   "ru": "Задание мастера: белая бандитская маска",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94313,
+   "vendorOffer": null
+  },
+  "264114": {
+   "en": "Craftsman's Writ: Cindercloth Robe",
+   "ru": "Задание мастера: одеяние из пепельной ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94314,
+   "vendorOffer": null
+  },
+  "264115": {
+   "en": "Craftsman's Writ: Earthen Silk Belt",
+   "ru": "Задание мастера: шелковый пояс Земли",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94315,
+   "vendorOffer": null
+  },
+  "264116": {
+   "en": "Craftsman's Writ: Potion of Demonslaying",
+   "ru": "Задание мастера: зелье истребления демонов",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94316,
+   "vendorOffer": null
+  },
+  "264117": {
+   "en": "Craftsman's Writ: Dreamless Sleep Potion",
+   "ru": "Задание мастера: зелье спокойного сна",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94317,
+   "vendorOffer": null
+  },
+  "264118": {
+   "en": "Craftsman's Writ: Greater Fire Protection Potion",
+   "ru": "Задание мастера: сильное зелье защиты от огня",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94318,
+   "vendorOffer": null
+  },
+  "264119": {
+   "en": "Craftsman's Writ: Draught of Detect Demon",
+   "ru": "Задание мастера: настой обнаружения демонов",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94319,
+   "vendorOffer": null
+  },
+  "264120": {
+   "en": "Craftsman's Writ: Gift of Arthas",
+   "ru": "Задание мастера: \"Дар Артаса\"",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94320,
+   "vendorOffer": null
+  },
+  "264121": {
+   "en": "Craftsman's Writ: Flask of Chromatic Resistance",
+   "ru": "Задание мастера: настой всецветного сопротивления",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94321,
+   "vendorOffer": null
+  },
+  "264122": {
+   "en": "Craftsman's Writ: Limited Invulnerability Potion",
+   "ru": "Задание мастера: слабое зелье неуязвимости",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94322,
+   "vendorOffer": null
+  },
+  "264123": {
+   "en": "Craftsman's Writ: Major Rejuvenation Potion",
+   "ru": "Задание мастера: большое зелье омоложения",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94323,
+   "vendorOffer": null
+  },
+  "264124": {
+   "en": "Craftsman's Writ: Distilled Firewater",
+   "ru": "Задание мастера: дистиллированная огненная вода",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94324,
+   "vendorOffer": null
+  },
+  "264125": {
+   "en": "Craftsman's Writ: Radiant Circlet",
+   "ru": "Задание мастера: светозарный венец",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94325,
+   "vendorOffer": null
+  },
+  "264126": {
+   "en": "Craftsman's Writ: Radiant Belt",
+   "ru": "Задание мастера: светозарный пояс",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94326,
+   "vendorOffer": null
+  },
+  "264127": {
+   "en": "Craftsman's Writ: Orcish War Leggings",
+   "ru": "Задание мастера: орочьи боевые поножи",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94327,
+   "vendorOffer": null
+  },
+  "264128": {
+   "en": "Craftsman's Writ: Mithril Spurs",
+   "ru": "Задание мастера: мифриловые шпоры",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94328,
+   "vendorOffer": null
+  },
+  "264129": {
+   "en": "Craftsman's Writ: Imperial Plate Chest",
+   "ru": "Задание мастера: императорское зерцало",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94329,
+   "vendorOffer": null
+  },
+  "264130": {
+   "en": "Craftsman's Writ: Darkrune Gauntlets",
+   "ru": "Задание мастера: темнорунические рукавицы",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94330,
+   "vendorOffer": null
+  },
+  "264131": {
+   "en": "Craftsman's Writ: Huge Thorium Battleaxe",
+   "ru": "Задание мастера: огромный ториевый боевой топор",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94331,
+   "vendorOffer": null
+  },
+  "264132": {
+   "en": "Craftsman's Writ: Arcanite Skeleton Key",
+   "ru": "Задание мастера: арканитовая отмычка",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94332,
+   "vendorOffer": null
+  },
+  "264133": {
+   "en": "Craftsman's Writ: Ebon Shiv",
+   "ru": "Задание мастера: эбеновый нож",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94333,
+   "vendorOffer": null
+  },
+  "264134": {
+   "en": "Craftsman's Writ: Masterwork Target Dummy",
+   "ru": "Задание мастера: манекен-мишень искусной работы",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94334,
+   "vendorOffer": null
+  },
+  "264135": {
+   "en": "Craftsman's Writ: Green Lens",
+   "ru": "Задание мастера: зеленая линза",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94335,
+   "vendorOffer": null
+  },
+  "264136": {
+   "en": "Craftsman's Writ: Lifelike Mechanical Toad",
+   "ru": "Задание мастера: механическая жаба",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94336,
+   "vendorOffer": null
+  },
+  "264137": {
+   "en": "Craftsman's Writ: Gnomish Alarm-O-Bot",
+   "ru": "Задание мастера: гномий тревого-бот",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94337,
+   "vendorOffer": null
+  },
+  "264138": {
+   "en": "Craftsman's Writ: Goblin Jumper Cables XL",
+   "ru": "Задание мастера: гоблинский кабельный макси-дефибриллятор",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94338,
+   "vendorOffer": null
+  },
+  "264139": {
+   "en": "Craftsman's Writ: Field Repair Bot 74A",
+   "ru": "Задание мастера: полевой ремонтный робот 74A",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94339,
+   "vendorOffer": null
+  },
+  "264140": {
+   "en": "Craftsman's Writ: Truesilver Transformer",
+   "ru": "Задание мастера: преобразователь истинного серебра",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94340,
+   "vendorOffer": null
+  },
+  "264141": {
+   "en": "Craftsman's Writ: Sniper Scope",
+   "ru": "Задание мастера: снайперский прицел",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94341,
+   "vendorOffer": null
+  },
+  "264142": {
+   "en": "Craftsman's Writ: Tranquil Mechanical Yeti",
+   "ru": "Задание мастера: спокойный механический йети",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94342,
+   "vendorOffer": null
+  },
+  "264143": {
+   "en": "Craftsman's Writ: Wicked Leather Pants",
+   "ru": "Задание мастера: гибельные кожаные штаны",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94343,
+   "vendorOffer": null
+  },
+  "264144": {
+   "en": "Craftsman's Writ: Gordok Ogre Suit",
+   "ru": "Задание мастера: доспехи клана Гордок",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94344,
+   "vendorOffer": null
+  },
+  "264145": {
+   "en": "Craftsman's Writ: Volcanic Breastplate",
+   "ru": "Задание мастера: вулканическая кираса",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94345,
+   "vendorOffer": null
+  },
+  "264146": {
+   "en": "Craftsman's Writ: Runic Leather Headband",
+   "ru": "Задание мастера: руническая кожаная головная повязка",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94346,
+   "vendorOffer": null
+  },
+  "264147": {
+   "en": "Craftsman's Writ: Wicked Leather Bracers",
+   "ru": "Задание мастера: гибельные кожаные наручи",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94347,
+   "vendorOffer": null
+  },
+  "264148": {
+   "en": "Craftsman's Writ: Chimeric Vest",
+   "ru": "Задание мастера: химерический жилет",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94348,
+   "vendorOffer": null
+  },
+  "264149": {
+   "en": "Craftsman's Writ: Heavy Scorpid Helm",
+   "ru": "Задание мастера: шлем из толстой чешуи скорпида",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94349,
+   "vendorOffer": null
+  },
+  "264150": {
+   "en": "Craftsman's Writ: Runic Leather Bracers",
+   "ru": "Задание мастера: рунические кожаные наручи",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94350,
+   "vendorOffer": null
+  },
+  "264151": {
+   "en": "Craftsman's Writ: Frostsaber Boots",
+   "ru": "Задание мастера: сапоги из кожи ледопарда",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94351,
+   "vendorOffer": null
+  },
+  "264152": {
+   "en": "Craftsman's Writ: Wizardweave Turban",
+   "ru": "Задание мастера: тюрбан из чародейской ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94352,
+   "vendorOffer": null
+  },
+  "264153": {
+   "en": "Craftsman's Writ: Runecloth Bag",
+   "ru": "Задание мастера: сумка из рунной ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94353,
+   "vendorOffer": null
+  },
+  "264154": {
+   "en": "Craftsman's Writ: Runecloth Boots",
+   "ru": "Задание мастера: сапоги из рунной ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94354,
+   "vendorOffer": null
+  },
+  "264155": {
+   "en": "Craftsman's Writ: Tuxedo Jacket",
+   "ru": "Задание мастера: куртка-смокинг",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94355,
+   "vendorOffer": null
+  },
+  "264156": {
+   "en": "Craftsman's Writ: Felcloth Boots",
+   "ru": "Задание мастера: сапоги из ткани Скверны",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94356,
+   "vendorOffer": null
+  },
+  "264157": {
+   "en": "Craftsman's Writ: Cenarion Herb Bag",
+   "ru": "Задание мастера: кенарийская сумка для трав",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94357,
+   "vendorOffer": null
+  },
+  "264158": {
+   "en": "Craftsman's Writ: Shadoweave Mask",
+   "ru": "Задание мастера: тенетканая маска",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94358,
+   "vendorOffer": null
+  },
+  "264159": {
+   "en": "Craftsman's Writ: Ghostweave Vest",
+   "ru": "Задание мастера: жилет из призрачной ткани",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94359,
+   "vendorOffer": null
+  },
+  "264160": {
+   "en": "Craftsman's Writ: Soul Pouch",
+   "ru": "Задание мастера: сума душ",
+   "quality": 3,
+   "classId": 0,
+   "subclassId": 8,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 0,
+   "sellCopper": 1,
+   "db2BuyPackCopper": 5,
+   "vendorPackSize": 1,
+   "startsQuest": 94360,
+   "vendorOffer": null
+  },
+  "280180": {
+   "en": "Shipping Label",
+   "ru": "Транспортная этикетка",
+   "quality": 1,
+   "classId": 12,
+   "subclassId": 0,
+   "stack": 1,
+   "requiredLevel": 10,
+   "binding": 1,
+   "sellCopper": 0,
+   "db2BuyPackCopper": 0,
+   "vendorPackSize": 1,
+   "startsQuest": 98248,
+   "vendorOffer": null
+  }
+ },
+ "entries": {
+  "248682": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2447,
+     20
+    ],
+    [
+     765,
+     20
+    ],
+    [
+     2449,
+     10
+    ],
+    [
+     785,
+     10
+    ],
+    [
+     2450,
+     10
+    ]
+   ]
+  },
+  "248683": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2770,
+     20
+    ],
+    [
+     2771,
+     20
+    ]
+   ]
+  },
+  "248684": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2589,
+     40
+    ],
+    [
+     2318,
+     20
+    ]
+   ]
+  },
+  "248685": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     10940,
+     20
+    ],
+    [
+     10939,
+     4
+    ],
+    [
+     10978,
+     6
+    ],
+    [
+     11084,
+     2
+    ]
+   ]
+  },
+  "248686": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     3820,
+     10
+    ],
+    [
+     2453,
+     10
+    ],
+    [
+     3355,
+     10
+    ],
+    [
+     3369,
+     10
+    ],
+    [
+     3356,
+     10
+    ]
+   ]
+  },
+  "248687": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2775,
+     10
+    ],
+    [
+     2772,
+     20
+    ]
+   ]
+  },
+  "248688": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2592,
+     20
+    ],
+    [
+     4306,
+     40
+    ],
+    [
+     2319,
+     20
+    ]
+   ]
+  },
+  "248689": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     11083,
+     20
+    ],
+    [
+     11082,
+     4
+    ],
+    [
+     11138,
+     6
+    ],
+    [
+     11139,
+     2
+    ]
+   ]
+  },
+  "248690": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     3357,
+     20
+    ],
+    [
+     3818,
+     10
+    ],
+    [
+     3821,
+     10
+    ],
+    [
+     3358,
+     10
+    ]
+   ]
+  },
+  "248691": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     3819,
+     10
+    ],
+    [
+     4625,
+     10
+    ],
+    [
+     8831,
+     20
+    ],
+    [
+     8836,
+     10
+    ]
+   ]
+  },
+  "248692": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2776,
+     10
+    ],
+    [
+     3858,
+     20
+    ]
+   ]
+  },
+  "248693": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     4338,
+     40
+    ],
+    [
+     4234,
+     20
+    ]
+   ]
+  },
+  "248694": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     11137,
+     20
+    ],
+    [
+     11135,
+     4
+    ],
+    [
+     11177,
+     6
+    ],
+    [
+     11178,
+     2
+    ]
+   ]
+  },
+  "248695": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     13464,
+     10
+    ],
+    [
+     8838,
+     20
+    ],
+    [
+     8839,
+     10
+    ],
+    [
+     8845,
+     10
+    ],
+    [
+     8846,
+     10
+    ]
+   ]
+  },
+  "248696": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     13463,
+     20
+    ],
+    [
+     13465,
+     20
+    ],
+    [
+     13466,
+     20
+    ],
+    [
+     13467,
+     20
+    ]
+   ]
+  },
+  "248697": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     7911,
+     10
+    ],
+    [
+     10620,
+     20
+    ],
+    [
+     11370,
+     20
+    ]
+   ]
+  },
+  "248698": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     14047,
+     40
+    ],
+    [
+     4304,
+     20
+    ],
+    [
+     8170,
+     20
+    ]
+   ]
+  },
+  "248699": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     11176,
+     20
+    ],
+    [
+     11175,
+     4
+    ],
+    [
+     14343,
+     6
+    ],
+    [
+     14344,
+     2
+    ]
+   ]
+  },
+  "248702": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     4231,
+     2
+    ],
+    [
+     2996,
+     20
+    ]
+   ]
+  },
+  "248703": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2840,
+     20
+    ],
+    [
+     3576,
+     20
+    ],
+    [
+     2841,
+     10
+    ]
+   ]
+  },
+  "248704": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     4359,
+     16
+    ],
+    [
+     4361,
+     16
+    ],
+    [
+     4363,
+     4
+    ]
+   ]
+  },
+  "248705": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2997,
+     6
+    ],
+    [
+     4305,
+     10
+    ],
+    [
+     4233,
+     2
+    ]
+   ]
+  },
+  "248706": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     2842,
+     10
+    ],
+    [
+     3575,
+     20
+    ]
+   ]
+  },
+  "248707": {
+   "kind": "crate",
+   "level": 10,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     4371,
+     8
+    ],
+    [
+     4375,
+     7
+    ],
+    [
+     4382,
+     4
+    ],
+    [
+     10558,
+     45
+    ]
+   ]
+  },
+  "248708": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     4339,
+     8
+    ],
+    [
+     4236,
+     2
+    ]
+   ]
+  },
+  "248709": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     3860,
+     20
+    ],
+    [
+     3859,
+     15
+    ],
+    [
+     3577,
+     10
+    ]
+   ]
+  },
+  "248710": {
+   "kind": "crate",
+   "level": 20,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     4387,
+     8
+    ],
+    [
+     10559,
+     5
+    ],
+    [
+     10560,
+     12
+    ],
+    [
+     10561,
+     5
+    ]
+   ]
+  },
+  "248711": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     14048,
+     8
+    ],
+    [
+     8172,
+     2
+    ]
+   ]
+  },
+  "248712": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     11371,
+     2
+    ],
+    [
+     6037,
+     10
+    ],
+    [
+     12359,
+     20
+    ]
+   ]
+  },
+  "248713": {
+   "kind": "crate",
+   "level": 35,
+   "quest": null,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     15994,
+     5
+    ],
+    [
+     18631,
+     5
+    ],
+    [
+     16000,
+     2
+    ]
+   ]
+  },
+  "248765": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91899,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "248766": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91900,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "248767": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91901,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "248768": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91902,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "248770": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91904,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "248771": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91905,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "248772": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91906,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "248773": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 91907,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "262917": {
+   "kind": "delivery",
+   "level": 1,
+   "quest": 93862,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  },
+  "264011": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94004,
+   "turnIn": "Alterac Mountains / Sos'mol",
+   "turnInRu": "Альтеракские горы / Ма'лют",
+   "bound": false,
+   "options": [
+    [
+     3391,
+     1
+    ]
+   ]
+  },
+  "264012": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94212,
+   "turnIn": "Arathi Highlands / Muggol Breezebeard",
+   "turnInRu": "Нагорье Арати / Муггол Ветробород",
+   "bound": false,
+   "options": [
+    [
+     3383,
+     1
+    ]
+   ]
+  },
+  "264013": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94213,
+   "turnIn": "Ashenvale / Ash'alari",
+   "turnInRu": "Ясеневый лес / Аш'алари",
+   "bound": false,
+   "options": [
+    [
+     3385,
+     1
+    ]
+   ]
+  },
+  "264014": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94214,
+   "turnIn": "Duskwood / Kzixx",
+   "turnInRu": "Сумеречный лес / Кзикс",
+   "bound": false,
+   "options": [
+    [
+     6048,
+     1
+    ]
+   ]
+  },
+  "264015": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94215,
+   "turnIn": "Hillsbrad Foothills / Webbed Mudsnout Gnoll",
+   "turnInRu": "Предгорья Хилсбрада / Webbed Mudsnout Gnoll",
+   "bound": false,
+   "options": [
+    [
+     5634,
+     1
+    ]
+   ]
+  },
+  "264016": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94216,
+   "turnIn": "Stonetalon Mountains / Ziz Fizziks",
+   "turnInRu": "Когтистые горы / Зиз Физзикс",
+   "bound": false,
+   "options": [
+    [
+     3390,
+     1
+    ]
+   ]
+  },
+  "264017": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94217,
+   "turnIn": "Stranglethorn Vale / Short John Mithril",
+   "turnInRu": "Тернистая долина / Short John Mithril",
+   "bound": false,
+   "options": [
+    [
+     3388,
+     1
+    ]
+   ]
+  },
+  "264018": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94218,
+   "turnIn": "Thousand Needles / Rizzle Brassbolts",
+   "turnInRu": "Тысяча Игл / Риззл Медноштиф",
+   "bound": false,
+   "options": [
+    [
+     8951,
+     1
+    ]
+   ]
+  },
+  "264019": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94219,
+   "turnIn": "Wetlands / Kixxle",
+   "turnInRu": "Болотина / Киккль",
+   "bound": false,
+   "options": [
+    [
+     5996,
+     1
+    ]
+   ]
+  },
+  "264020": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94220,
+   "turnIn": "Alterac Mountains / Alan Sneeks",
+   "turnInRu": "Альтеракские горы / Alan Sneeks",
+   "bound": false,
+   "options": [
+    [
+     5540,
+     1
+    ]
+   ]
+  },
+  "264021": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94221,
+   "turnIn": "Arathi Highlands / Muggol Breezebeard",
+   "turnInRu": "Нагорье Арати / Муггол Ветробород",
+   "bound": false,
+   "options": [
+    [
+     11128,
+     1
+    ]
+   ]
+  },
+  "264022": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94222,
+   "turnIn": "Ashenvale / Cowardly Peon",
+   "turnInRu": "Ясеневый лес / Трусливый батрак",
+   "bound": false,
+   "options": [
+    [
+     5541,
+     1
+    ]
+   ]
+  },
+  "264023": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94223,
+   "turnIn": "Duskwood / Battered Trunk",
+   "turnInRu": "Сумеречный лес / Потрепанный ящик",
+   "bound": false,
+   "options": [
+    [
+     15869,
+     1
+    ]
+   ]
+  },
+  "264024": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94224,
+   "turnIn": "Hillsbrad Foothills / Gorgrash",
+   "turnInRu": "Предгорья Хилсбрада / Gorgrash",
+   "bound": false,
+   "options": [
+    [
+     3491,
+     1
+    ]
+   ]
+  },
+  "264025": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94225,
+   "turnIn": "Stonetalon Mountains / Ziz Fizziks",
+   "turnInRu": "Когтистые горы / Зиз Физзикс",
+   "bound": false,
+   "options": [
+    [
+     2865,
+     1
+    ]
+   ]
+  },
+  "264026": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94226,
+   "turnIn": "Stranglethorn Vale / \"Sea Wolf\" MacKinley",
+   "turnInRu": "Тернистая долина / \"Sea Wolf\" MacKinley",
+   "bound": false,
+   "options": [
+    [
+     3485,
+     1
+    ]
+   ]
+  },
+  "264027": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94227,
+   "turnIn": "Thousand Needles / \"Plucky\" Johnson",
+   "turnInRu": "Тысяча Игл / \"Plucky\" Johnson",
+   "bound": false,
+   "options": [
+    [
+     3848,
+     1
+    ]
+   ]
+  },
+  "264028": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94228,
+   "turnIn": "Wetlands / Kixxle",
+   "turnInRu": "Болотина / Киккль",
+   "bound": false,
+   "options": [
+    [
+     3484,
+     1
+    ]
+   ]
+  },
+  "264029": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94229,
+   "turnIn": "Alterac Mountains / Alan Sneeks",
+   "turnInRu": "Альтеракские горы / Alan Sneeks",
+   "bound": false,
+   "options": [
+    [
+     5507,
+     1
+    ]
+   ]
+  },
+  "264030": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94230,
+   "turnIn": "Arathi Highlands / Alyce",
+   "turnInRu": "Нагорье Арати / Элис",
+   "bound": false,
+   "options": [
+    [
+     4384,
+     1
+    ]
+   ]
+  },
+  "264031": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94231,
+   "turnIn": "Ashenvale / Grembly",
+   "turnInRu": "Ясеневый лес / Грембли",
+   "bound": false,
+   "options": [
+    [
+     4383,
+     1
+    ]
+   ]
+  },
+  "264032": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94232,
+   "turnIn": "Duskwood / Kzixx",
+   "turnInRu": "Сумеречный лес / Кзикс",
+   "bound": false,
+   "options": [
+    [
+     4381,
+     1
+    ]
+   ]
+  },
+  "264033": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94233,
+   "turnIn": "Hillsbrad Foothills / Gorgrash",
+   "turnInRu": "Предгорья Хилсбрада / Gorgrash",
+   "bound": false,
+   "options": [
+    [
+     6712,
+     1
+    ]
+   ]
+  },
+  "264034": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94234,
+   "turnIn": "Stonetalon Mountains / Ziz Fizziks",
+   "turnInRu": "Когтистые горы / Зиз Физзикс",
+   "bound": false,
+   "options": [
+    [
+     4373,
+     1
+    ]
+   ]
+  },
+  "264035": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94235,
+   "turnIn": "Stranglethorn Vale / Scooty",
+   "turnInRu": "Тернистая долина / Scooty",
+   "bound": false,
+   "options": [
+    [
+     7506,
+     1
+    ]
+   ]
+  },
+  "264036": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94236,
+   "turnIn": "Thousand Needles / Razzeric",
+   "turnInRu": "Тысяча Игл / Раззерик",
+   "bound": false,
+   "options": [
+    [
+     4380,
+     1
+    ]
+   ]
+  },
+  "264037": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94237,
+   "turnIn": "Wetlands / Kixxle",
+   "turnInRu": "Болотина / Киккль",
+   "bound": false,
+   "options": [
+    [
+     8069,
+     200
+    ]
+   ]
+  },
+  "264038": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94238,
+   "turnIn": "Alterac Mountains / Sos'mol",
+   "turnInRu": "Альтеракские горы / Ма'лют",
+   "bound": false,
+   "options": [
+    [
+     18662,
+     1
+    ]
+   ]
+  },
+  "264039": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94239,
+   "turnIn": "Arathi Highlands / Alyce",
+   "turnInRu": "Нагорье Арати / Элис",
+   "bound": false,
+   "options": [
+    [
+     5958,
+     1
+    ]
+   ]
+  },
+  "264040": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94240,
+   "turnIn": "Ashenvale / Murache",
+   "turnInRu": "Ясеневый лес / Murache",
+   "bound": false,
+   "options": [
+    [
+     7349,
+     1
+    ]
+   ]
+  },
+  "264041": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94241,
+   "turnIn": "Duskwood / Kzixx",
+   "turnInRu": "Сумеречный лес / Кзикс",
+   "bound": false,
+   "options": [
+    [
+     2317,
+     1
+    ]
+   ]
+  },
+  "264042": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94242,
+   "turnIn": "Hillsbrad Foothills / Kris Legace",
+   "turnInRu": "Предгорья Хилсбрада / Крис Легас",
+   "bound": false,
+   "options": [
+    [
+     7358,
+     1
+    ]
+   ]
+  },
+  "264043": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94243,
+   "turnIn": "Stonetalon Mountains / Ziz Fizziks",
+   "turnInRu": "Когтистые горы / Зиз Физзикс",
+   "bound": false,
+   "options": [
+    [
+     7371,
+     1
+    ]
+   ]
+  },
+  "264044": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94244,
+   "turnIn": "Stranglethorn Vale / Narkk",
+   "turnInRu": "Тернистая долина / Наркк",
+   "bound": false,
+   "options": [
+    [
+     4252,
+     1
+    ]
+   ]
+  },
+  "264045": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94245,
+   "turnIn": "Thousand Needles / Goblin Pit Boss",
+   "turnInRu": "Тысяча Игл / Начальник гоблинского гаража",
+   "bound": false,
+   "options": [
+    [
+     4254,
+     1
+    ]
+   ]
+  },
+  "264046": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94246,
+   "turnIn": "Wetlands / Kixxle",
+   "turnInRu": "Болотина / Киккль",
+   "bound": false,
+   "options": [
+    [
+     7284,
+     1
+    ]
+   ]
+  },
+  "264047": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94247,
+   "turnIn": "Alterac Mountains / Alan Sneeks",
+   "turnInRu": "Альтеракские горы / Alan Sneeks",
+   "bound": false,
+   "options": [
+    [
+     5766,
+     1
+    ]
+   ]
+  },
+  "264048": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94248,
+   "turnIn": "Arathi Highlands / Alyce",
+   "turnInRu": "Нагорье Арати / Элис",
+   "bound": false,
+   "options": [
+    [
+     6263,
+     1
+    ]
+   ]
+  },
+  "264049": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94249,
+   "turnIn": "Ashenvale / Cowardly Peon",
+   "turnInRu": "Ясеневый лес / Трусливый батрак",
+   "bound": false,
+   "options": [
+    [
+     7048,
+     1
+    ]
+   ]
+  },
+  "264050": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94250,
+   "turnIn": "Duskwood / Kzixx",
+   "turnInRu": "Сумеречный лес / Кзикс",
+   "bound": false,
+   "options": [
+    [
+     4245,
+     1
+    ]
+   ]
+  },
+  "264051": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94251,
+   "turnIn": "Alterac Mountains / Bath'rah the Windwatcher",
+   "turnInRu": "Альтеракские горы / Бат'ра Ветростраж",
+   "bound": false,
+   "options": [
+    [
+     4317,
+     1
+    ]
+   ]
+  },
+  "264052": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94252,
+   "turnIn": "Stonetalon Mountains / Ziz Fizziks",
+   "turnInRu": "Когтистые горы / Зиз Физзикс",
+   "bound": false,
+   "options": [
+    [
+     4313,
+     1
+    ]
+   ]
+  },
+  "264053": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94253,
+   "turnIn": "Stranglethorn Vale / Hekshi",
+   "turnInRu": "Тернистая долина / Hekshi",
+   "bound": false,
+   "options": [
+    [
+     10048,
+     1
+    ]
+   ]
+  },
+  "264054": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94254,
+   "turnIn": "Thousand Needles / Magus Tirth",
+   "turnInRu": "Тысяча Игл / Волхв Тирт",
+   "bound": false,
+   "options": [
+    [
+     6264,
+     1
+    ]
+   ]
+  },
+  "264055": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94255,
+   "turnIn": "Wetlands / Kixxle",
+   "turnInRu": "Болотина / Киккль",
+   "bound": false,
+   "options": [
+    [
+     4321,
+     1
+    ]
+   ]
+  },
+  "264056": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94256,
+   "turnIn": "Badlands / Lotwil Veriatus",
+   "turnInRu": "Бесплодные земли / Лотвиль Вериатус",
+   "bound": false,
+   "options": [
+    [
+     6050,
+     1
+    ]
+   ]
+  },
+  "264057": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94257,
+   "turnIn": "Desolace / Centaur Pariah",
+   "turnInRu": "Пустоши / Кентавр-пария",
+   "bound": false,
+   "options": [
+    [
+     3823,
+     1
+    ]
+   ]
+  },
+  "264058": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94258,
+   "turnIn": "Dustwallow Marsh / Mudcrush Durtfeet",
+   "turnInRu": "Пылевые топи / Дробильщик Грязноног",
+   "bound": false,
+   "options": [
+    [
+     4623,
+     1
+    ]
+   ]
+  },
+  "264059": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94259,
+   "turnIn": "Felwood / Greta Mosshoof",
+   "turnInRu": "Оскверненный лес / Грета Замшелое Копыто",
+   "bound": false,
+   "options": [
+    [
+     6052,
+     1
+    ]
+   ]
+  },
+  "264060": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94260,
+   "turnIn": "Feralas / Scout Raroul",
+   "turnInRu": "Фералас / Разведчик Рарул",
+   "bound": false,
+   "options": [
+    [
+     10592,
+     1
+    ]
+   ]
+  },
+  "264061": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94261,
+   "turnIn": "Moonglade / Dendrite Starblaze",
+   "turnInRu": "Лунная поляна / Dendrite Starblaze",
+   "bound": false,
+   "options": [
+    [
+     5633,
+     1
+    ]
+   ]
+  },
+  "264062": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94262,
+   "turnIn": "Riverglades / Spek",
+   "turnInRu": "Лесоречье / Spek",
+   "bound": false,
+   "options": [
+    [
+     3827,
+     1
+    ]
+   ]
+  },
+  "264063": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94263,
+   "turnIn": "Searing Gorge / Durganon",
+   "turnInRu": "Тлеющее ущелье / Дурганон",
+   "bound": false,
+   "options": [
+    [
+     6049,
+     1
+    ]
+   ]
+  },
+  "264064": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94264,
+   "turnIn": "Swamp of Sorrows / Mukomonji",
+   "turnInRu": "Болото Печали / Мукомонджи",
+   "bound": false,
+   "options": [
+    [
+     3824,
+     1
+    ]
+   ]
+  },
+  "264065": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94265,
+   "turnIn": "Tanaris / Alchemist Pestlezugg",
+   "turnInRu": "Танарис / Alchemist Pestlezugg",
+   "bound": false,
+   "options": [
+    [
+     9061,
+     1
+    ]
+   ]
+  },
+  "264066": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94266,
+   "turnIn": "The Hinterlands / Juo",
+   "turnInRu": "Внутренние земли / Джуо",
+   "bound": false,
+   "options": [
+    [
+     8949,
+     1
+    ]
+   ]
+  },
+  "264067": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94267,
+   "turnIn": "Un'Goro Crater / Spark Nilminer",
+   "turnInRu": "Кратер Ун'Горо / Искр Пустокоп",
+   "bound": false,
+   "options": [
+    [
+     9144,
+     1
+    ]
+   ]
+  },
+  "264068": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94268,
+   "turnIn": "Badlands / Furious Shadowforge Digger",
+   "turnInRu": "Бесплодные земли / Furious Shadowforge Digger",
+   "bound": false,
+   "options": [
+    [
+     7922,
+     1
+    ]
+   ]
+  },
+  "264069": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94269,
+   "turnIn": "Desolace / Bibbly F'utzbuckle",
+   "turnInRu": "Пустоши / Биббли Скобкофуз",
+   "bound": false,
+   "options": [
+    [
+     9060,
+     1
+    ]
+   ]
+  },
+  "264070": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94270,
+   "turnIn": "Dustwallow Marsh / Ugbert",
+   "turnInRu": "Пылевые топи / Угберт",
+   "bound": false,
+   "options": [
+    [
+     6041,
+     1
+    ]
+   ]
+  },
+  "264071": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94271,
+   "turnIn": "Felwood / Taronn Redfeather",
+   "turnInRu": "Оскверненный лес / Тарун Красное Перо",
+   "bound": false,
+   "options": [
+    [
+     7928,
+     1
+    ]
+   ]
+  },
+  "264072": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94272,
+   "turnIn": "Feralas / Scout Raroul",
+   "turnInRu": "Фералас / Разведчик Рарул",
+   "bound": false,
+   "options": [
+    [
+     7942,
+     1
+    ]
+   ]
+  },
+  "264073": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94273,
+   "turnIn": "Moonglade / Meliri",
+   "turnInRu": "Лунная поляна / Meliri",
+   "bound": false,
+   "options": [
+    [
+     3853,
+     1
+    ]
+   ]
+  },
+  "264074": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94274,
+   "turnIn": "Riverglades / Spek",
+   "turnInRu": "Лесоречье / Spek",
+   "bound": false,
+   "options": [
+    [
+     3837,
+     1
+    ]
+   ]
+  },
+  "264075": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94275,
+   "turnIn": "Searing Gorge / Master Smith Burninate",
+   "turnInRu": "Тлеющее ущелье / Master Smith Burninate",
+   "bound": false,
+   "options": [
+    [
+     7964,
+     1
+    ]
+   ]
+  },
+  "264076": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94276,
+   "turnIn": "Swamp of Sorrows / Mukomonji",
+   "turnInRu": "Болото Печали / Мукомонджи",
+   "bound": false,
+   "options": [
+    [
+     7943,
+     1
+    ]
+   ]
+  },
+  "264077": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94277,
+   "turnIn": "Tanaris / Spigot Operator Luglunket",
+   "turnInRu": "Танарис / Оператор крана Тормозиллер",
+   "bound": false,
+   "options": [
+    [
+     11144,
+     1
+    ]
+   ]
+  },
+  "264078": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94278,
+   "turnIn": "The Hinterlands / Gilveradin Sunchaser",
+   "turnInRu": "Внутренние земли / Гилверадин Ловчий Солнца",
+   "bound": false,
+   "options": [
+    [
+     9366,
+     1
+    ]
+   ]
+  },
+  "264079": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94279,
+   "turnIn": "Un'Goro Crater / Torwa Pathfinder",
+   "turnInRu": "Кратер Ун'Горо / Torwa Pathfinder",
+   "bound": false,
+   "options": [
+    [
+     7941,
+     1
+    ]
+   ]
+  },
+  "264080": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94280,
+   "turnIn": "Badlands / Garyanne Fleezlebop",
+   "turnInRu": "Бесплодные земли / Garyanne Fleezlebop",
+   "bound": false,
+   "options": [
+    [
+     4396,
+     1
+    ]
+   ]
+  },
+  "264081": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94281,
+   "turnIn": "Desolace / Bibbly F'utzbuckle",
+   "turnInRu": "Пустоши / Биббли Скобкофуз",
+   "bound": false,
+   "options": [
+    [
+     4392,
+     1
+    ]
+   ]
+  },
+  "264082": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94282,
+   "turnIn": "Dustwallow Marsh / The Ravenous",
+   "turnInRu": "Пылевые топи / Ненасытный",
+   "bound": false,
+   "options": [
+    [
+     4393,
+     1
+    ]
+   ]
+  },
+  "264083": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94283,
+   "turnIn": "Felwood / Jessir Moonbow",
+   "turnInRu": "Оскверненный лес / Джессира Лунная Радуга",
+   "bound": false,
+   "options": [
+    [
+     4395,
+     1
+    ]
+   ]
+  },
+  "264084": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94284,
+   "turnIn": "Feralas / Scout Raroul",
+   "turnInRu": "Фералас / Разведчик Рарул",
+   "bound": false,
+   "options": [
+    [
+     10501,
+     1
+    ]
+   ]
+  },
+  "264085": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94285,
+   "turnIn": "Moonglade / Narianna",
+   "turnInRu": "Лунная поляна / Нарианна",
+   "bound": false,
+   "options": [
+    [
+     10560,
+     1
+    ]
+   ]
+  },
+  "264086": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94286,
+   "turnIn": "Riverglades / Spek",
+   "turnInRu": "Лесоречье / Spek",
+   "bound": false,
+   "options": [
+    [
+     4852,
+     1
+    ]
+   ]
+  },
+  "264087": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94287,
+   "turnIn": "Searing Gorge / Durganon",
+   "turnInRu": "Тлеющее ущелье / Дурганон",
+   "bound": false,
+   "options": [
+    [
+     10500,
+     1
+    ]
+   ]
+  },
+  "264088": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94288,
+   "turnIn": "Swamp of Sorrows / Bullets Bigblast",
+   "turnInRu": "Болото Печали / Пульчик Порохс",
+   "bound": false,
+   "options": [
+    [
+     10514,
+     1
+    ]
+   ]
+  },
+  "264089": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94289,
+   "turnIn": "Tanaris / Jhordy Lapforge",
+   "turnInRu": "Танарис / Jhordy Lapforge",
+   "bound": false,
+   "options": [
+    [
+     10498,
+     1
+    ]
+   ]
+  },
+  "264090": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94290,
+   "turnIn": "The Hinterlands / Rhapsody Shindigger",
+   "turnInRu": "Внутренние земли / Рапсод Землекоп",
+   "bound": false,
+   "options": [
+    [
+     11590,
+     1
+    ]
+   ]
+  },
+  "264091": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94291,
+   "turnIn": "Un'Goro Crater / Gibbert",
+   "turnInRu": "Кратер Ун'Горо / Таратор",
+   "bound": false,
+   "options": [
+    [
+     16005,
+     1
+    ]
+   ]
+  },
+  "264092": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94292,
+   "turnIn": "Badlands / Garek",
+   "turnInRu": "Бесплодные земли / Гарек",
+   "bound": false,
+   "options": [
+    [
+     8174,
+     1
+    ]
+   ]
+  },
+  "264093": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94293,
+   "turnIn": "Desolace / Azore Aldamort",
+   "turnInRu": "Пустоши / Азор Альдаморт",
+   "bound": false,
+   "options": [
+    [
+     5965,
+     1
+    ]
+   ]
+  },
+  "264094": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94294,
+   "turnIn": "Dustwallow Marsh / The Ravenous",
+   "turnInRu": "Пылевые топи / Ненасытный",
+   "bound": false,
+   "options": [
+    [
+     7378,
+     1
+    ]
+   ]
+  },
+  "264095": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94295,
+   "turnIn": "Felwood / Ivy Leafrunner",
+   "turnInRu": "Оскверненный лес / Ivy Leafrunner",
+   "bound": false,
+   "options": [
+    [
+     8214,
+     1
+    ]
+   ]
+  },
+  "264096": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94296,
+   "turnIn": "Feralas / Scout Raroul",
+   "turnInRu": "Фералас / Разведчик Рарул",
+   "bound": false,
+   "options": [
+    [
+     8210,
+     1
+    ]
+   ]
+  },
+  "264097": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94297,
+   "turnIn": "Moonglade / Narianna",
+   "turnInRu": "Лунная поляна / Нарианна",
+   "bound": false,
+   "options": [
+    [
+     8217,
+     1
+    ]
+   ]
+  },
+  "264098": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94298,
+   "turnIn": "Riverglades / Spek",
+   "turnInRu": "Лесоречье / Spek",
+   "bound": false,
+   "options": [
+    [
+     7391,
+     1
+    ]
+   ]
+  },
+  "264099": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94299,
+   "turnIn": "Searing Gorge / Evonice Sootsmoker",
+   "turnInRu": "Тлеющее ущелье / Эвонис Сажекурка",
+   "bound": false,
+   "options": [
+    [
+     8192,
+     1
+    ]
+   ]
+  },
+  "264100": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94300,
+   "turnIn": "Swamp of Sorrows / Mukomonji",
+   "turnInRu": "Болото Печали / Мукомонджи",
+   "bound": false,
+   "options": [
+    [
+     8201,
+     1
+    ]
+   ]
+  },
+  "264101": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94301,
+   "turnIn": "Tanaris / Yeh'kinya",
+   "turnInRu": "Танарис / Йе'кинья",
+   "bound": false,
+   "options": [
+    [
+     8200,
+     1
+    ]
+   ]
+  },
+  "264102": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94302,
+   "turnIn": "The Hinterlands / Juo",
+   "turnInRu": "Внутренние земли / Джуо",
+   "bound": false,
+   "options": [
+    [
+     8189,
+     1
+    ]
+   ]
+  },
+  "264103": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94303,
+   "turnIn": "Un'Goro Crater / Nergal",
+   "turnInRu": "Кратер Ун'Горо / Нергал",
+   "bound": false,
+   "options": [
+    [
+     8218,
+     1
+    ]
+   ]
+  },
+  "264104": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94304,
+   "turnIn": "Badlands / Rigglefuzz",
+   "turnInRu": "Бесплодные земли / Ригглфазз",
+   "bound": false,
+   "options": [
+    [
+     10050,
+     1
+    ]
+   ]
+  },
+  "264105": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94305,
+   "turnIn": "Desolace / Willow",
+   "turnInRu": "Пустоши / Ива",
+   "bound": false,
+   "options": [
+    [
+     10023,
+     1
+    ]
+   ]
+  },
+  "264106": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94306,
+   "turnIn": "Dustwallow Marsh / Tabetha",
+   "turnInRu": "Пылевые топи / Табета",
+   "bound": false,
+   "options": [
+    [
+     7063,
+     1
+    ]
+   ]
+  },
+  "264107": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94307,
+   "turnIn": "Felwood / Eridan Bluewind",
+   "turnInRu": "Оскверненный лес / Эридана Грусть Ветра",
+   "bound": false,
+   "options": [
+    [
+     10004,
+     1
+    ]
+   ]
+  },
+  "264108": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94308,
+   "turnIn": "Felwood / Impsy",
+   "turnInRu": "Оскверненный лес / Бесенок",
+   "bound": false,
+   "options": [
+    [
+     22246,
+     1
+    ]
+   ]
+  },
+  "264109": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94309,
+   "turnIn": "Moonglade / Mylentha Riverbend",
+   "turnInRu": "Лунная поляна / Милента Излучина Реки",
+   "bound": false,
+   "options": [
+    [
+     4329,
+     1
+    ]
+   ]
+  },
+  "264110": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94310,
+   "turnIn": "Riverglades / Spek",
+   "turnInRu": "Лесоречье / Spek",
+   "bound": false,
+   "options": [
+    [
+     9998,
+     1
+    ]
+   ]
+  },
+  "264111": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94311,
+   "turnIn": "Searing Gorge / Lookout Captain Lolo Longstriker",
+   "turnInRu": "Тлеющее ущелье / Lookout Captain Lolo Longstriker",
+   "bound": false,
+   "options": [
+    [
+     10009,
+     1
+    ]
+   ]
+  },
+  "264112": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94312,
+   "turnIn": "Swamp of Sorrows / Bullets Bigblast",
+   "turnInRu": "Болото Печали / Пульчик Порохс",
+   "bound": false,
+   "options": [
+    [
+     10052,
+     1
+    ]
+   ]
+  },
+  "264113": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94313,
+   "turnIn": "Tanaris / Vizzklick",
+   "turnInRu": "Танарис / Визглик",
+   "bound": false,
+   "options": [
+    [
+     10008,
+     1
+    ]
+   ]
+  },
+  "264114": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94314,
+   "turnIn": "The Hinterlands / Atal'al Exile",
+   "turnInRu": "Внутренние земли / Atal'al Exile",
+   "bound": false,
+   "options": [
+    [
+     10042,
+     1
+    ]
+   ]
+  },
+  "264115": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94315,
+   "turnIn": "Un'Goro Crater / Petra Grossen",
+   "turnInRu": "Кратер Ун'Горо / Petra Grossen",
+   "bound": false,
+   "options": [
+    [
+     7061,
+     1
+    ]
+   ]
+  },
+  "264116": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94316,
+   "turnIn": "Azshara / Archmage Xylem",
+   "turnInRu": "Азшара / Верховный маг Ксилем",
+   "bound": false,
+   "options": [
+    [
+     9224,
+     1
+    ]
+   ]
+  },
+  "264117": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94317,
+   "turnIn": "Blasted Lands / Kum'isha the Collector",
+   "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
+   "bound": false,
+   "options": [
+    [
+     12190,
+     1
+    ]
+   ]
+  },
+  "264118": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94318,
+   "turnIn": "Burning Steppes / Gorzeeki Wildeyes",
+   "turnInRu": "Пылающие степи / Gorzeeki Wildeyes",
+   "bound": false,
+   "options": [
+    [
+     13457,
+     1
+    ]
+   ]
+  },
+  "264119": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94319,
+   "turnIn": "Deadwind Pass / Hastings",
+   "turnInRu": "Перевал Мертвого Ветра / Гастингс",
+   "bound": false,
+   "options": [
+    [
+     9233,
+     1
+    ]
+   ]
+  },
+  "264120": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94320,
+   "turnIn": "Eastern Plaguelands / Adon",
+   "turnInRu": "Восточные Чумные земли / Adon",
+   "bound": false,
+   "options": [
+    [
+     9088,
+     1
+    ]
+   ]
+  },
+  "264121": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94321,
+   "turnIn": "Winterspring / Earthcaller Franzahl",
+   "turnInRu": "Зимние Ключи / Earthcaller Franzahl",
+   "bound": false,
+   "options": [
+    [
+     13513,
+     1
+    ]
+   ]
+  },
+  "264122": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94322,
+   "turnIn": "Silithus / Jarund Stoutstrider",
+   "turnInRu": "Силитус / Джанруд Отважный Странник",
+   "bound": false,
+   "options": [
+    [
+     3387,
+     1
+    ]
+   ]
+  },
+  "264123": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94323,
+   "turnIn": "Western Plaguelands / Kirala Fairgrass",
+   "turnInRu": "Западные Чумные земли / Кирала Мягкая Трава",
+   "bound": false,
+   "options": [
+    [
+     18253,
+     1
+    ]
+   ]
+  },
+  "264124": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94324,
+   "turnIn": "Winterspring / Bor'dorc",
+   "turnInRu": "Зимние Ключи / Бор'дорк",
+   "bound": false,
+   "options": [
+    [
+     246948,
+     1
+    ]
+   ]
+  },
+  "264125": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94325,
+   "turnIn": "Azshara / Rayan Dawnrisen",
+   "turnInRu": "Азшара / Райан Жаворонок",
+   "bound": false,
+   "options": [
+    [
+     12417,
+     1
+    ]
+   ]
+  },
+  "264126": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94326,
+   "turnIn": "Blasted Lands / Kum'isha the Collector",
+   "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
+   "bound": false,
+   "options": [
+    [
+     12416,
+     1
+    ]
+   ]
+  },
+  "264127": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94327,
+   "turnIn": "Burning Steppes / Ugkragg",
+   "turnInRu": "Пылающие степи / Ugkragg",
+   "bound": false,
+   "options": [
+    [
+     7929,
+     1
+    ]
+   ]
+  },
+  "264128": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94328,
+   "turnIn": "Deadwind Pass / Calliard",
+   "turnInRu": "Перевал Мертвого Ветра / Calliard",
+   "bound": false,
+   "options": [
+    [
+     7969,
+     1
+    ]
+   ]
+  },
+  "264129": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94329,
+   "turnIn": "Eastern Plaguelands / Injured Soldier",
+   "turnInRu": "Восточные Чумные земли / Injured Soldier",
+   "bound": false,
+   "options": [
+    [
+     12422,
+     1
+    ]
+   ]
+  },
+  "264130": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94330,
+   "turnIn": "Winterspring / Earthcaller Franzahl",
+   "turnInRu": "Зимние Ключи / Earthcaller Franzahl",
+   "bound": false,
+   "options": [
+    [
+     20549,
+     1
+    ]
+   ]
+  },
+  "264131": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94331,
+   "turnIn": "Silithus / Cenarion Hold Berserker",
+   "turnInRu": "Силитус / Cenarion Hold Berserker",
+   "bound": false,
+   "options": [
+    [
+     12775,
+     1
+    ]
+   ]
+  },
+  "264132": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94332,
+   "turnIn": "Western Plaguelands / Suspicious Adventurer",
+   "turnInRu": "Западные Чумные земли / Подозрительный искатель приключений",
+   "bound": false,
+   "options": [
+    [
+     15872,
+     1
+    ]
+   ]
+  },
+  "264133": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94333,
+   "turnIn": "Winterspring / Xizzer Fizzbolt",
+   "turnInRu": "Зимние Ключи / Ксиззер Шумоболт",
+   "bound": false,
+   "options": [
+    [
+     7947,
+     1
+    ]
+   ]
+  },
+  "264134": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94334,
+   "turnIn": "Azshara / Rayan Dawnrisen",
+   "turnInRu": "Азшара / Райан Жаворонок",
+   "bound": false,
+   "options": [
+    [
+     16023,
+     1
+    ]
+   ]
+  },
+  "264135": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94335,
+   "turnIn": "Blasted Lands / Kum'isha the Collector",
+   "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
+   "bound": false,
+   "options": [
+    [
+     10504,
+     1
+    ]
+   ]
+  },
+  "264136": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94336,
+   "turnIn": "Burning Steppes / Ugkragg",
+   "turnInRu": "Пылающие степи / Ugkragg",
+   "bound": false,
+   "options": [
+    [
+     15996,
+     1
+    ]
+   ]
+  },
+  "264137": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94337,
+   "turnIn": "Deadwind Pass / Hastings",
+   "turnInRu": "Перевал Мертвого Ветра / Гастингс",
+   "bound": false,
+   "options": [
+    [
+     18645,
+     1
+    ]
+   ]
+  },
+  "264138": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94338,
+   "turnIn": "Eastern Plaguelands / Light’s Hope Chapel / Caretaker Alen",
+   "turnInRu": "Восточные Чумные земли / Часовня Последней Надежды / Caretaker Alen",
+   "bound": false,
+   "options": [
+    [
+     18587,
+     1
+    ]
+   ]
+  },
+  "264139": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94339,
+   "turnIn": "Mount Hyjal / Kaylaena Springwhisper",
+   "turnInRu": "Гора Хиджал / Кайлена Шепот Ключей",
+   "bound": false,
+   "options": [
+    [
+     18232,
+     1
+    ]
+   ]
+  },
+  "264140": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94340,
+   "turnIn": "Silithus / Khur Hornstriker",
+   "turnInRu": "Силитус / Khur Hornstriker",
+   "bound": false,
+   "options": [
+    [
+     18631,
+     1
+    ]
+   ]
+  },
+  "264141": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94341,
+   "turnIn": "Western Plaguelands / Suspicious Adventurer",
+   "turnInRu": "Западные Чумные земли / Подозрительный искатель приключений",
+   "bound": false,
+   "options": [
+    [
+     10548,
+     1
+    ]
+   ]
+  },
+  "264142": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94342,
+   "turnIn": "Winterspring / Everlook / Umi Rumplesnicker",
+   "turnInRu": "Зимние Ключи / Круговзор / Юми Румпельшникер",
+   "bound": false,
+   "options": [
+    [
+     21277,
+     1
+    ]
+   ]
+  },
+  "264143": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94343,
+   "turnIn": "Azshara / Ziv'al",
+   "turnInRu": "Азшара / Зив'ал",
+   "bound": false,
+   "options": [
+    [
+     15087,
+     1
+    ]
+   ]
+  },
+  "264144": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94344,
+   "turnIn": "Blasted Lands / Kum'isha the Collector",
+   "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
+   "bound": false,
+   "options": [
+    [
+     18258,
+     1
+    ]
+   ]
+  },
+  "264145": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94345,
+   "turnIn": "Burning Steppes / Scorched Dwarf",
+   "turnInRu": "Пылающие степи / Опаленный дворф",
+   "bound": false,
+   "options": [
+    [
+     15053,
+     1
+    ]
+   ]
+  },
+  "264146": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94346,
+   "turnIn": "Deadwind Pass / Hastings",
+   "turnInRu": "Перевал Мертвого Ветра / Гастингс",
+   "bound": false,
+   "options": [
+    [
+     15094,
+     1
+    ]
+   ]
+  },
+  "264147": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94347,
+   "turnIn": "Eastern Plaguelands / Light’s Hope Chapel / Quartermaster Miranda Breechlock",
+   "turnInRu": "Восточные Чумные земли / Часовня Последней Надежды / Интендант Миранда Бричлок",
+   "bound": false,
+   "options": [
+    [
+     15084,
+     1
+    ]
+   ]
+  },
+  "264148": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94348,
+   "turnIn": "Winterspring / Earthcaller Franzahl",
+   "turnInRu": "Зимние Ключи / Earthcaller Franzahl",
+   "bound": false,
+   "options": [
+    [
+     15075,
+     1
+    ]
+   ]
+  },
+  "264149": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94349,
+   "turnIn": "Silithus / Zannok Hidepiercer",
+   "turnInRu": "Силитус / Заннок Проткни-Шкуру",
+   "bound": false,
+   "options": [
+    [
+     15080,
+     1
+    ]
+   ]
+  },
+  "264150": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94350,
+   "turnIn": "Western Plaguelands / Fallen Adventurer",
+   "turnInRu": "Западные Чумные земли / Павшая искательница приключений",
+   "bound": false,
+   "options": [
+    [
+     15092,
+     1
+    ]
+   ]
+  },
+  "264151": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94351,
+   "turnIn": "Winterspring / Everlook / Blixxrak",
+   "turnInRu": "Зимние Ключи / Круговзор / Blixxrak",
+   "bound": false,
+   "options": [
+    [
+     15071,
+     1
+    ]
+   ]
+  },
+  "264152": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94352,
+   "turnIn": "Azshara / Joy Ar'nareth",
+   "turnInRu": "Азшара / Джой Ар'нарет",
+   "bound": false,
+   "options": [
+    [
+     14130,
+     1
+    ]
+   ]
+  },
+  "264153": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94353,
+   "turnIn": "Blasted Lands / Kum'isha the Collector",
+   "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
+   "bound": false,
+   "options": [
+    [
+     14046,
+     1
+    ]
+   ]
+  },
+  "264154": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94354,
+   "turnIn": "Burning Steppes / Gorzeeki Wildeyes",
+   "turnInRu": "Пылающие степи / Gorzeeki Wildeyes",
+   "bound": false,
+   "options": [
+    [
+     13864,
+     1
+    ]
+   ]
+  },
+  "264155": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94355,
+   "turnIn": "Deadwind Pass / Hastings",
+   "turnInRu": "Перевал Мертвого Ветра / Гастингс",
+   "bound": false,
+   "options": [
+    [
+     10036,
+     1
+    ]
+   ]
+  },
+  "264156": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94356,
+   "turnIn": "Eastern Plaguelands / Egan",
+   "turnInRu": "Восточные Чумные земли / Эган",
+   "bound": false,
+   "options": [
+    [
+     14108,
+     1
+    ]
+   ]
+  },
+  "264157": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94357,
+   "turnIn": null,
+   "turnInRu": null,
+   "bound": false,
+   "options": [
+    [
+     22251,
+     1
+    ]
+   ]
+  },
+  "264158": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94358,
+   "turnIn": "Silithus / Hermit Ortell",
+   "turnInRu": "Силитус / Hermit Ortell",
+   "bound": false,
+   "options": [
+    [
+     10025,
+     1
+    ]
+   ]
+  },
+  "264159": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94359,
+   "turnIn": "Western Plaguelands / An Old Tombstone",
+   "turnInRu": "Западные Чумные земли / Старый надгробный камень",
+   "bound": false,
+   "options": [
+    [
+     14141,
+     1
+    ]
+   ]
+  },
+  "264160": {
+   "kind": "writ",
+   "level": 10,
+   "quest": 94360,
+   "turnIn": "Winterspring / Zelizax",
+   "turnInRu": "Зимние Ключи / Зелизакс",
+   "bound": false,
+   "options": [
+    [
+     21340,
+     1
+    ]
+   ]
+  },
+  "280180": {
+   "kind": "delivery",
+   "level": 10,
+   "quest": 98248,
+   "turnIn": "The Barrens / near the Crossroads / Dokimi",
+   "turnInRu": "Степи / у Перекрёстка / Докими",
+   "bound": true,
+   "options": []
+  }
+ }
+}
