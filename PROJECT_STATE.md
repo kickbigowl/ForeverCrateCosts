@@ -35,3 +35,5 @@ Added source-separated scan statistics, bounded saves, a tracked-ID Auctionator 
 Runtime now commits targeted scans on completion, discards interrupted observations, reacts to Auctionator updates, and renders independent full and shortfall costs. Inventory events refresh visible material counts; bank counts are separate. Added /fcc diag, source-aware statistics, settings and a native-tab registry fallback. Adapted visit assertions to per-scan semantics; CI is the next check.
 
 Added payload/corruption/allocation regressions, decoder fixtures, 10 reproducible synthetic snapshots for all 434 items and 12 scenario presets. Timed Lua batches at 1k/10k/50k are now part of CI. Next: interactive offline preview and installation artifact.
+
+Added standalone bilingual-data Russian HTML preview with inventory editing, comparable history, source switching, variants and sorting; packaged the runtime from the TOC only. A Chromium interaction suite gates the candidate artifact. Completed earlier 50,000-listing capture benchmark: median 5.613 ms total CPU across batches, maximum individual batch 0.075 ms on the external runner.

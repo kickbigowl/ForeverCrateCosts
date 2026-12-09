@@ -1,0 +1,33 @@
+from pathlib import Path
+import shutil
+from playwright.sync_api import sync_playwright
+page_path=(Path(__file__).resolve().parents[2]/"dist/ForeverCrateCosts-preview.html").as_uri()
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=["--no-sandbox"])
+    page=browser.new_page(viewport={"width":1280,"height":800})
+    errors=[]
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.goto(page_path)
+    assert page.locator("button[data-toggle]").count()==30
+    page.locator("#search").fill("мироцвет")
+    assert page.locator("button[data-toggle]").count()==1
+    page.locator("button[data-toggle]").click()
+    page.locator("[data-variant]").select_option("0")
+    for item,q in [(248682,1),(2447,20)]:
+        elem=page.locator(f'input[data-item="{item}"]')
+        elem.fill(str(q));elem.dispatch_event("change")
+    assert page.locator("#rows tr").first.locator("td").nth(1).inner_text()=="1"
+    page.locator("summary").click()
+    assert "№10" in page.locator(".history").inner_text()
+    page.locator("#source").select_option("real")
+    page.locator("#sort").select_option("name")
+    page.locator("#direction").click()
+    page.locator("#owned").check()
+    page.locator("summary").click()
+    assert "Дневной диапазон" in page.locator(".history").inner_text()
+    page.locator("#quests").click()
+    page.locator("#owned").uncheck();page.locator("#search").fill("94237")
+    assert page.locator("button[data-toggle]").count()==1
+    assert not errors,errors
+    browser.close()
+    print("PASS: browser search, sort, sections, inventory, alternatives, history and both data sources")

@@ -26,3 +26,12 @@ jobs:
         run: |
           lib=$(find "$RUNNER_TEMP/forever-test" -name LibAHTab.lua -print -quit)
           lua5.1 tests/auction.lua "$RUNNER_TEMP/forever-test" "$(dirname "$(dirname "$lib")")" "$(find "$RUNNER_TEMP/forever-test" -name LibStub.lua -print -quit)"
+      - name: Build and verify offline preview
+        run: |
+          python3 tools/build/package.py
+          python3 -m pip install playwright==1.56.0
+          python3 tests/integration/preview.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForeverCrateCosts-candidate
+          path: dist/
