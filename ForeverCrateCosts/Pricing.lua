@@ -1,9 +1,7 @@
 local _, M = ...
 -- Lowest checkout cost from this snapshot, in copper. Stacks indivisible for
 -- item listings; commodity listings can be bought in partial quantities.
-function M.quote(book, need)
-    if not book then return nil end
-    if book.unit then return book.unit*need end
+local function checkout(book, need)
     if book.commodity then
         local total = 0
         for _, lot in ipairs(book.lots) do
@@ -11,6 +9,12 @@ function M.quote(book, need)
             total, need = total + take * lot[2], need - take
             if need == 0 then return total end
         end
+    elseif need == 1 then
+        local best
+        for _, lot in ipairs(book.lots) do
+            if not best or lot[2] < best then best = lot[2] end
+        end
+        return best
     else
         -- Saturating 0/1 knapsack: quantity >= need all lands at need.
         local dp = {[0] = 0}
@@ -25,6 +29,18 @@ function M.quote(book, need)
         end
         return dp[need]
     end
+end
+-- Each completed search replaces the book. Its quotes stay valid until then.
+function M.quote(book, need)
+    if not book then return nil end
+    if book.unit then return book.unit * need end
+    book.quotes = book.quotes or {}
+    local price = book.quotes[need]
+    if price == nil then
+        price = checkout(book, need) or false
+        book.quotes[need] = price
+    end
+    return price or nil
 end
 local upper = {"А","Б","В","Г","Д","Е","Ё","Ж","З","И","Й","К","Л","М","Н","О","П","Р","С","Т","У","Ф","Х","Ц","Ч","Ш","Щ","Ъ","Ы","Ь","Э","Ю","Я"}
 local lower = {"а","б","в","г","д","е","е","ж","з","и","й","к","л","м","н","о","п","р","с","т","у","ф","х","ц","ч","ш","щ","ъ","ы","ь","э","ю","я"}
@@ -56,26 +72,37 @@ function M.bagCounts(api, firstBag, lastBag, crates)
     end
     return found
 end
+-- The catalogue is static. Normalize names and locations once per locale.
+local indexes = {}
+local function searchEntry(crate, locale)
+    indexes[locale] = indexes[locale] or {}
+    local entry = indexes[locale][crate]
+    if entry then return entry end
+    local label = crate[locale]
+    local short = crate.delivery and label or label:match(": (.+)$") or label
+    local searchable = label
+    if crate.questID then
+        local item = crate.delivery or crate[5][1]
+        searchable = table.concat({label, item[locale], M.turnInText(crate, locale) or ""}, "\n")
+    end
+    entry = {short=short, key=M.fold(short), text=M.fold(searchable)}
+    indexes[locale][crate] = entry
+    return entry
+end
 function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
     locale=locale or 3
     local rows={}
     local q=M.fold(search):match("^%s*(.-)%s*$")
     for _,crate in ipairs(crates) do
-        local label=crate[locale]
-        local short=crate.delivery and label or label:match(": (.+)$") or label
+        local entry=searchEntry(crate,locale)
         local inBags=owned and owned[crate[1]]
-        local matches=M.fold(label):find(q,1,true)
-        if not matches and crate.questID then
-            local item=crate.delivery or crate[5][1]
-            matches=M.fold(item[locale]):find(q,1,true) or tostring(crate.questID)==q
-                or M.fold(M.turnInText(crate,locale)):find(q,1,true)
-        end
+        local matches=q=="" or entry.text:find(q,1,true) or (crate.questID and tostring(crate.questID)==q)
         if (not owned or inBags) and crate[2]<=level and matches then
             local box=inBags and 0 or M.quote(books[crate[1]],1)
             local allMat,options=true,{}
             for _,opt in ipairs(crate[5]) do
                 local book=books[opt[1]]
-                if not book then allMat=false end
+                if not book or book.uncertain then allMat=false end
                 options[#options+1]={opt=opt,price=M.quote(book,opt[2]),checked=book~=nil}
             end
             table.sort(options,function(a,b)
@@ -85,8 +112,8 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
             local best,matCost
             if first and first.price then best,matCost=first.opt,first.price end
             rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,
-                label=short,key=M.fold(short),owned=inBags,total=crate.delivery and box or box and matCost and box+matCost or nil,
-                allMat=allMat,all=allMat and (inBags~=nil or books[crate[1]]~=nil)}
+                label=entry.short,key=entry.key,owned=inBags,total=crate.delivery and box or box and matCost and box+matCost or nil,
+                allMat=allMat,all=allMat and (inBags~=nil or (books[crate[1]] and not books[crate[1]].uncertain))}
         end
     end
     table.sort(rows,function(a,b)

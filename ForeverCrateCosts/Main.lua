@@ -2,10 +2,15 @@ local _, M = ...
 local ru = GetLocale() == "ruRU"
 local function T(a,b) return ru and a or b end
 local function name(r) return r[ru and 4 or 3] end
+local coinString = C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString or GetCoinTextureString
 local function money(v, compact)
     if v == nil then return "—" end
     v=math.floor(v)
     local g,s,c=math.floor(v/10000),math.floor(v/100)%100,v%100
+    if coinString then
+        if compact and g>=1000 then return (s+c>0 and "~" or "")..coinString(g*10000,11) end
+        return coinString(v,11)
+    end
     local function coin(n,kind)
         return n.."|TInterface\\MoneyFrame\\UI-"..kind.."Icon:11:11:0:0|t"
     end
@@ -27,7 +32,7 @@ local sections, snapshots={},{}
 local itemHeader, footer
 local function quests() return catalog==M.quests end
 local function entryLabel()
-    return quests() and T("Бланк/предмет","Writ / item") or T("Пустой ящик","Empty crate")
+    return quests() and T("Бланк","Writ / item") or T("Пустой ящик","Empty crate")
 end
 local prevSort, prevDesc
 local function bagAPI()
@@ -39,7 +44,7 @@ local function readBags()
     local last=idx and (idx.ReagentBag or idx.Bag_4) or NUM_BAG_SLOTS or 4
     bags=M.bagCounts(C_Container,first,last,catalog)
 end
-local job, doneAt
+local job, doneAt, ticker
 local cached = {}
 local cacheCount,cacheTotal = 0,0
 local mode = "live"
@@ -73,7 +78,7 @@ end
 local levelOnly = false
 local function maxLevel() return levelOnly and not bagsOnly and UnitLevel("player") or 100 end
 local function front(p, text, width, x, y, font)
-    local s = p:CreateFontString(nil,"OVERLAY",font or "GameFontHighlightSmall")
+    local s = p:CreateFontString(nil,"OVERLAY",font or "GameFontHighlight")
     s:SetPoint("TOPLEFT",x,y)
     s:SetWidth(width)
     s:SetJustifyH("LEFT")
@@ -110,8 +115,9 @@ local function tooltip(w)
     for _,opt in ipairs(row.crate[5]) do
         local book=data()[opt[1]]
         local p=M.quote(book,opt[2])
-        local missing=mode=="cache" and T("нет сохранённой цены","no cached price") or book and T("не хватает лотов","insufficient stock") or T("не проверено","not checked")
-        GameTooltip:AddDoubleLine(labelOpt(opt),p and money(p) or missing,1,1,1,.8,.9,.85)
+        local missing=book and book.uncertain and T("часть лотов не учтена","some lots excluded") or mode=="cache" and T("нет сохранённой цены","no cached price") or book and T("не хватает лотов","insufficient stock") or T("не проверено","not checked")
+        local stamp=book and book.time and ("  ("..book.time..")") or ""
+        GameTooltip:AddDoubleLine(labelOpt(opt),p and money(p)..(book.uncertain and "*" or "")..stamp or missing,1,1,1,.8,.9,.85)
     end
     if mode=="cache" then
         GameTooltip:AddLine(T("Auctionator: оценка без проверки остатков.","Auctionator: estimate, stock not checked."),1,.8,.48)
@@ -130,7 +136,8 @@ local function tooltip(w)
 end
 local render
 local visibleRows={}
-local function rowHeight() return quests() and 40 or 27 end
+local function rowHeight() return quests() and 57 or 39 end
+local drawnFirst,drawnLast
 local function drawRows(offset)
     local height=rowHeight()
     local function amount(v, incomplete)
@@ -140,6 +147,8 @@ local function drawRows(offset)
     end
     local first=math.floor(offset/height)+1
     local last=math.min(#visibleRows,first+math.ceil(scroll:GetHeight()/height))
+    if first==drawnFirst and last==drawnLast then return end
+    drawnFirst,drawnLast=first,last
     local count=0
     for i=first,last do
         local entry=visibleRows[i]
@@ -161,11 +170,15 @@ local function drawRows(offset)
                 end
             end)
             w.toggle:SetHeight(20)
-            w.a=front(w,"",184,30,-8)
-            w.place=front(w,"",710,30,-23)
-            w.place:SetTextColor(.68,.77,.71)
+            w.a=front(w,"",181,30,-4)
+            w.place=front(w,"",710,30,-37,"GameFontHighlight")
+            w.place:SetTextColor(.77,.85,.80)
             w.l=front(w,"",29,215,-8)
-            w.b=front(w,"",193,247,-8)
+            w.b=front(w,"",190,247,-4)
+            for _,label in ipairs({w.a,w.b}) do
+                label:SetWordWrap(true)
+                label:SetMaxLines(2)
+            end
             w.c=front(w,"",94,444,-8)
             w.d=front(w,"",97,542,-8)
             w.e=front(w,"",101,641,-8)
@@ -216,12 +229,12 @@ local function drawRows(offset)
     for i=count+1,#widgets do widgets[i]:Hide() end
 end
 render=function()
-    if not pane or not pane:IsShown() then return end
+    if not pane or not pane:IsVisible() then return end
     for dataset,b in pairs(sections) do
         b:SetEnabled(not job and dataset~=catalog)
     end
     itemHeader:SetText(quests() and T("Что сдать","Requested goods") or T("Дешёвый набор","Cheapest fill"))
-    headers.fill.label=quests() and T("Товар","Goods") or T("Наполнение","Fill")
+    headers.fill.label=quests() and T("Товар","Goods") or T("Набор","Fill")
     footer:SetText(quests() and T("Итого за одну сдачу. В режиме «В сумках» бланк уже учтён.","Total per turn-in. In Bags mode excludes the owned writ.")
         or T("Наведи курсор на ящик, чтобы увидеть цены всех наборов.  * Данные неполные.","Hover over a crate for bundle prices.  * Incomplete data."))
     bagButton:SetText(bagsOnly and T("Только сумки","Bags only") or T("В сумках","In bags"))
@@ -236,10 +249,10 @@ render=function()
         status:SetText(string.format(T("Auctionator: %d / %d цен. Оценка по сохранённым ценам.",
             "Auctionator: %d / %d prices. Cached estimates; stock not checked."),cacheCount,cacheTotal))
     elseif job then
-        status:SetText(string.format(T("Проверено %d / %d    С ценой: %d","Checked %d / %d    Priced: %d"),job.i-1,#job.ids,job.priced))
+        status:SetText(string.format(T("Ответы: %d / %d    С ценой: %d    Пропущено: %d","Checked %d / %d    Priced: %d    Skipped: %d"),job.checked,#job.ids,job.priced,job.missed))
     elseif doneAt then
         local looked=doneAt.checked
-        status:SetText(string.format(T("Проверено: %d из %d позиций, %s. Цены могут измениться.","Checked: %d of %d items, %s. Prices may change."),looked,doneAt.count,doneAt.time))
+        status:SetText(string.format(T("Проверено: %d из %d, %s. Пропущено: %d.","Checked %d of %d at %s. Skipped: %d."),looked,doneAt.count,doneAt.time,doneAt.missed))
         if doneAt.issue then status:SetText(doneAt.issue.." ("..looked.."/"..doneAt.count..")") end
     else
         status:SetText(T("Нажми «Обновить цены», чтобы получить цены этого аукциона.","Click Scan to get prices from this auction house."))
@@ -252,6 +265,7 @@ render=function()
     emptyState:SetText(bagsOnly and next(bags)==nil and T("В сумках нет предметов из этого списка.",
         "No items from this list in your bags.") or T("Нет совпадений.","No matching entries."))
     visibleRows=rows
+    drawnFirst,drawnLast=nil,nil
     inner:SetHeight(math.max(1,#rows*rowHeight()))
     scroll:UpdateScrollChildRect()
     local max=scroll:GetVerticalScrollRange()
@@ -260,22 +274,30 @@ render=function()
 
 end
 local function stop()
+    if ticker then ticker:Cancel(); ticker=nil end
     if job then
-        doneAt={count=#job.ids,checked=job.i-1,issue=job.issue,time=date("%H:%M")}
-        if job.i==1 and job.previousBooks and next(job.previousBooks) then
-            books=job.previousBooks
-            doneAt.issue=(job.issue or T("Поиск остановлен","Scan stopped"))..T(". Показаны предыдущие цены",". Showing previous prices")
-        end
+        doneAt={count=#job.ids,checked=job.checked,missed=job.missed,issue=job.issue,time=date("%H:%M")}
         job=nil
     end
     render()
 end
-local function bump()
-    job.retried=nil
+local function advance(missed)
+    if missed then
+        job.missed=job.missed+1
+        job.consecutiveMisses=job.consecutiveMisses+1
+    else
+        job.checked=job.checked+1
+        job.consecutiveMisses=0
+    end
+    if job.consecutiveMisses>=3 then
+        job.issue=T("Три неполных ответа подряд","Three incomplete searches")
+        stop()
+        return
+    end
     job.i=job.i+1
-    job.kind,job.mark,job.wait,job.page=nil,nil,nil,0
+    job.retried,job.kind,job.mark,job.wait,job.page=nil,nil,nil,nil,0
     job.lastPhase=GetTime()
-    render()
+    if not job.ids[job.i] then stop() else render() end
 end
 local function receive(kind, key)
     if not job or not job.wait then return end
@@ -283,7 +305,13 @@ local function receive(kind, key)
     local receivedID
     if kind=="commodity" and type(key)=="number" then receivedID=key
     elseif kind=="item" and type(key)=="table" then receivedID=key.itemID end
-    if id~=receivedID then return end
+    if id~=receivedID or (job.kind and kind~=job.kind) then return end
+    if kind=="item" then
+        local requested=job.requestKey
+        if not requested or (key.itemSuffix or 0)~=(requested.itemSuffix or 0)
+            or (key.itemLevel or 0)~=(requested.itemLevel or 0)
+            or (key.battlePetSpeciesID or 0)~=(requested.battlePetSpeciesID or 0) then return end
+    end
     job.kind,job.mark=kind,key
     job.wait=nil
     job.lastPhase=GetTime()
@@ -296,37 +324,55 @@ local function saveBook(id)
     local isCommodity=job.kind=="commodity"
     local key=job.mark
     local n=isCommodity and AH.GetNumCommoditySearchResults(key) or AH.GetNumItemSearchResults(key)
-    local lots={}
+    local lots,seen={},{}
+    local uncertain=false
     for i=1,n do
         local lot
         if isCommodity then lot=AH.GetCommoditySearchResultInfo(key,i)
         else lot=AH.GetItemSearchResultInfo(key,i) end
-        if lot then
-            local quantity, price=lot.quantity or (isCommodity and 0 or 1), isCommodity and lot.unitPrice or lot.buyoutAmount
-            if isCommodity then quantity=quantity-(lot.numOwnerItems or 0) end
-            -- If an account-owned bucket cannot be separated, exclude it.
-            if lot.containsAccountItem and (not isCommodity or not lot.containsOwnerItem) then quantity=0 end
-            if not isCommodity and lot.containsOwnerItem then quantity=0 end
-            if type(price)=="number" and price>0 and quantity>0 then
+        if not lot then return false end
+        local quantity,price=lot.quantity,lot.buyoutAmount
+        if isCommodity then
+            price=lot.unitPrice
+            quantity=(quantity or 0)-(lot.numOwnerItems or 0)
+            -- The API does not expose a count for alts in a mixed bucket.
+            if lot.containsAccountItem then
+                local owners=lot.totalNumberOfOwners or (lot.owners and #lot.owners)
+                local ownSellers=lot.containsOwnerItem and 2 or 1
+                if quantity>0 and (not owners or owners>ownSellers) then uncertain=true end
+                quantity=0
+            end
+            if lot.itemID and lot.itemID~=id then quantity=0 end
+        elseif lot.containsOwnerItem or lot.containsAccountItem or (lot.itemKey and lot.itemKey.itemID~=id) then
+            quantity=0
+        else
+            quantity=quantity or 1
+        end
+        if type(price)=="number" and price>0 and quantity>0 then
+            if isCommodity or not lot.auctionID or not seen[lot.auctionID] then
                 lots[#lots+1]={quantity,price}
+                if not isCommodity and lot.auctionID then seen[lot.auctionID]=true end
             end
         end
     end
     if isCommodity then table.sort(lots,function(a,b) return a[2]<b[2] end) end
-    books[id]={commodity=isCommodity,lots=lots}
+    books[id]={commodity=isCommodity,lots=lots,uncertain=uncertain,time=date("%H:%M")}
     if #lots>0 then job.priced=job.priced+1 end
+    return true
 end
 local soon=0
 local function tick()
     if not job then return end
     local id=job.ids[job.i]
-    if not id then stop(); return end
     local now=GetTime()
-    if job.kind and not job.wait and full() then saveBook(id); bump(); return end
+    if job.kind and not job.wait and full() then
+        local complete=saveBook(id)
+        advance(not complete)
+        return
+    end
     if job.wait and now-job.lastPhase>12 then
         if job.retried then
-            job.issue=T("Аукцион не ответил","Auction timed out")
-            stop()
+            advance(true)
         else
             job.retried=true
             job.kind,job.wait,job.page=nil,nil,0
@@ -351,14 +397,26 @@ local function tick()
     else
         local order=Enum and Enum.AuctionHouseSortOrder and Enum.AuctionHouseSortOrder.Price or 0
         ok,result=pcall(function()
-            AH.SendSearchQuery(AH.MakeItemKey(id),{{sortOrder=order,reverseSort=false}},false)
+            local itemKey=AH.MakeItemKey(id)
+            local info=AH.GetItemKeyInfo(itemKey)
+            -- Match Blizzard's ID-wide equipment search, including suffix variants.
+            local send=AH.SendSearchQuery
+            local equipment=info and info.isEquipment
+            if not info then
+                local instant=C_Item and C_Item.GetItemInfoInstant
+                local slot=instant and select(4,instant(id))
+                equipment=(slot and slot~="") or (not slot and job.retried)
+            end
+            if equipment then send=AH.SendSellSearchQuery end
+            job.requestKey=itemKey
+            send(itemKey,{{sortOrder=order,reverseSort=false}},true)
         end)
     end
     if not ok then job.issue=tostring(result); stop() end
 end
 local function start()
     if job then stop(); return end
-    if not AH or not AH.SendSearchQuery or not AH.MakeItemKey then
+    if not AH or not AH.SendSearchQuery or not AH.SendSellSearchQuery or not AH.GetItemKeyInfo or not AH.MakeItemKey then
         status:SetText(T("Нет подходящего API аукциона.","The auction API is unavailable.")); return
     end
     if bagsOnly then readBags() end
@@ -376,38 +434,18 @@ local function start()
         status:SetText(T("Нет доступных для поиска предметов.","No auctionable items to search.")); return
     end
     mode="live"
-    local previousBooks=books
-    books,doneAt={},nil
-    job={previousBooks=previousBooks,priced=0,ids=ids,i=1,page=0,lastPhase=GetTime()}
+    doneAt=nil
+    -- Refresh only this filter. An unanswered request must not show a stale quote.
+    for _,id in ipairs(ids) do books[id]=nil end
+    job={checked=0,missed=0,consecutiveMisses=0,priced=0,ids=ids,i=1,page=0,lastPhase=GetTime()}
+    ticker=C_Timer.NewTicker(.15,function()
+        local ok,err=pcall(tick)
+        if not ok and job then job.issue=tostring(err); stop() end
+    end)
     render()
 end
-local function shut()
-    if pane and pane:IsShown() then
-        GameTooltip:Hide()
-        pane:Hide()
-        if tab then tab:UnlockHighlight() end
-        stop()
-    end
-end
-local function buildPane(root)
-    pane=CreateFrame("Frame",nil,root)
-    pane:Hide()
-    pane:SetPoint("TOPLEFT",root,"TOPLEFT",4,-26)
-    pane:SetPoint("BOTTOMRIGHT",root,"BOTTOMRIGHT",-6,38)
-    pane:SetFrameLevel(root:GetFrameLevel()+40)
-    pane:EnableMouse(true)
-    local bg=pane:CreateTexture(nil,"BACKGROUND")
-    bg:SetAllPoints()
-    bg:SetColorTexture(.105,.083,.065,1)
-    content=CreateFrame("Frame",nil,pane)
-    content:SetPoint("TOPLEFT")
-    content:SetPoint("BOTTOMRIGHT")
-    -- Keep the complete table inside the auction frame even on narrow layouts.
-    local function fit()
-        if pane:GetWidth()>0 then content:SetScale(math.min(1,pane:GetWidth()/800)) end
-    end
-    pane:SetScript("OnSizeChanged",fit)
-    if pane:GetWidth()>0 then fit() end
+local function buildPane()
+    content=pane
     local tableInset=content:CreateTexture(nil,"BACKGROUND")
     tableInset:SetColorTexture(.045,.037,.03,.75)
     tableInset:SetPoint("TOPLEFT",6,-76)
@@ -418,7 +456,7 @@ local function buildPane(root)
         catalog=dataset
         local state=snapshots[catalog] or {}
         books,doneAt=state.books or {},state.doneAt
-        readCache()
+        if mode=="cache" then readCache() end
         if bagsOnly then readBags() end
         searchBox:SetText("")
         scroll:SetVerticalScroll(0)
@@ -459,7 +497,7 @@ local function buildPane(root)
     searchBox:SetPoint("TOPLEFT",590,-40)
     searchBox:SetAutoFocus(false)
     searchBox:SetMaxLetters(60)
-    local placeholder=front(searchBox,T("Поиск по названию","Search by name"),165,0,-4,"GameFontDisableSmall")
+    local placeholder=front(searchBox,T("Поиск","Search"),165,0,-3,"GameFontDisable")
     searchBox:SetScript("OnTextChanged",function(self)
         query=self:GetText() or ""
         if query=="" then placeholder:Show() else placeholder:Hide() end
@@ -471,18 +509,20 @@ local function buildPane(root)
     local specs={{"name",T("Название","Name"),211,16},
         {false,T("Ур.","Lvl"),29,224},{"goods",T("Дешёвый набор","Cheapest fill"),191,257},
         {"box",T("Пустой ящик","Empty crate"),94,452},
-        {"fill",T("Наполнение","Fill"),98,550},{"total",T("Итого","Total"),101,650}}
+        {"fill",T("Набор","Fill"),98,550},{"total",T("Итого","Total"),101,650}}
     for _,h in ipairs(specs) do
         local id,label,width,x=unpack(h)
         if id=="box" then
-            boxHeader=front(content,label,width,x,-85,"GameFontNormalSmall")
+            boxHeader=front(content,label,width,x,-85,"GameFontNormal")
+            boxHeader:SetJustifyH("RIGHT")
         elseif id=="goods" then
-            itemHeader=front(content,label,width,x,-85,"GameFontNormalSmall")
+            itemHeader=front(content,label,width,x,-85,"GameFontNormal")
         elseif id then
             local b=CreateFrame("Button",nil,content)
             b:SetPoint("TOPLEFT",x,-78)
             b:SetSize(width-4,22)
-            local text=front(b,label,width-4,0,-6,"GameFontNormalSmall")
+            local text=front(b,label,width-4,0,-6,"GameFontNormal")
+            if id~="name" then text:SetJustifyH("RIGHT") end
             b:SetFontString(text)
             b:SetScript("OnClick",function()
                 if sortBy==id then descending=not descending
@@ -493,7 +533,7 @@ local function buildPane(root)
             b.label=label
             headers[id]=b
         else
-            front(content,label,width,x,-85,"GameFontNormalSmall")
+            front(content,label,width,x,-85,"GameFontNormal")
         end
     end
     scroll=CreateFrame("ScrollFrame","ForeverCrateCostsScroll",content,"UIPanelScrollFrameTemplate")
@@ -512,47 +552,64 @@ end
 local function make()
     local root=AuctionHouseFrame
     if not root or tab then return end
-    local otherTabs={}
-    for _,other in ipairs(root.Tabs or {}) do otherTabs[#otherTabs+1]=other end
-    tab=CreateFrame("Button","ForeverCrateCostsTab",root,"AuctionHouseFrameDisplayModeTabTemplate")
-    -- This overlay is not a Blizzard display mode or part of its tab count.
-    -- Leave native IDs, indices and selection untouched.
-    if root.Tabs then
-        for i=#root.Tabs,1,-1 do
-            if root.Tabs[i]==tab then table.remove(root.Tabs,i) end
-        end
-    end
-    tab:EnableMouse(true)
-    tab:RegisterForClicks("LeftButtonUp")
-    -- Keep clear of Auctionator's own tabs next to the Blizzard tabs.
-    tab:SetPoint("BOTTOMRIGHT",root,"BOTTOMRIGHT",-22,-28)
-    tab:SetText(T("Ящики","Crates"))
-    PanelTemplates_TabResize(tab,20,nil,85)
-    tab:SetScript("OnClick",function()
-        if not pane then buildPane(root) end
-        if pane:IsShown() then shut(); return end
+    local title=T("Ящики","Crates")
+    pane=CreateFrame("Frame",nil,root)
+    pane:Hide()
+    pane:SetPoint("TOPLEFT",root.AuctionsFrame,"TOPLEFT")
+    pane:SetPoint("BOTTOMRIGHT",root.AuctionsFrame,"BOTTOMRIGHT")
+
+    pane:SetScript("OnShow",function()
+        if not content then buildPane() end
         if type(cacheAPI())=="function" then
-            readCache()
+            if mode=="cache" or not doneAt then readCache() end
             if not doneAt and cacheCount>0 then mode="cache" end
         elseif mode=="cache" then mode="live" end
         if bagsOnly then readBags() end
-        pane:Show()
-        tab:LockHighlight()
         render()
     end)
-    for _,other in ipairs(otherTabs) do other:HookScript("OnClick",shut) end
-    if type(hooksecurefunc)=="function" and type(PanelTemplates_SetTab)=="function" then
-        hooksecurefunc("PanelTemplates_SetTab",function(owner)
-            if owner==root then shut() end
+    pane:SetScript("OnHide",function()
+        GameTooltip:Hide()
+        if searchBox then searchBox:ClearFocus() end
+        if job then stop() end
+    end)
+
+    local lib=LibStub and LibStub("LibAHTab-1-0",true)
+    if lib then
+        lib:CreateTab("ForeverCrateCosts",pane,title,title)
+        tab=lib:GetButton("ForeverCrateCosts")
+        tab:SetScript("OnClick",function()
+            if not pane:IsVisible() then lib:SetSelected("ForeverCrateCosts") end
+        end)
+    else
+        local displayMode={"ForeverCrateCostsPage"}
+        root.ForeverCrateCostsPage=pane
+        AuctionHouseFrameDisplayMode.ForeverCrateCosts=displayMode
+        tab=CreateFrame("Button","ForeverCrateCostsTab",root,"AuctionHouseFrameDisplayModeTabTemplate")
+        tab.displayMode=displayMode
+        tab:SetText(title)
+        local index=#root.Tabs
+        root.tabsForDisplayMode[displayMode]=index
+        tab:SetID(index)
+        PanelTemplates_SetNumTabs(root,index)
+        if tab:GetNumPoints()==0 then
+            tab:SetPoint("TOPLEFT",root.Tabs[index-1],"TOPRIGHT",-14,0)
+        end
+        PanelTemplates_TabResize(tab,20,nil,70)
+        PanelTemplates_UpdateTabs(root)
+        hooksecurefunc(root,"UpdateTitle",function()
+            if root:GetDisplayMode()==displayMode then root:SetTitle(title) end
         end)
     end
-    root:HookScript("OnHide",function() shut(); books,doneAt,snapshots={},nil,{} end)
 end
 SLASH_FOREVERCRATECOSTS1="/fcc"
 SlashCmdList.FOREVERCRATECOSTS=function()
     if AuctionHouseFrame and AuctionHouseFrame:IsShown() then
         make()
-        tab:Click()
+        if pane:IsVisible() then
+            AuctionHouseFrame:SetDisplayMode(AuctionHouseFrameDisplayMode.Buy)
+        else
+            tab:Click()
+        end
     else
         print(T("Ящики: сначала открой аукцион.","Crates: open the auction house first."))
     end
@@ -565,14 +622,10 @@ local events = {
 for ev in pairs(events) do frame:RegisterEvent(ev) end
 frame:SetScript("OnEvent",function(_,ev,key)
     if ev=="AUCTION_HOUSE_SHOW" then C_Timer.After(0,make)
-    elseif ev=="AUCTION_HOUSE_CLOSED" then shut(); books,doneAt,snapshots={},nil,{}
+    elseif ev=="AUCTION_HOUSE_CLOSED" then
+        if job then stop() end
+        books,doneAt,snapshots={},nil,{}
     elseif ev=="BAG_UPDATE_DELAYED" then
-        if bagsOnly and pane and pane:IsShown() then readBags(); render() end
+        if bagsOnly and pane and pane:IsVisible() then readBags(); render() end
     else receive(events[ev],key) end
-end)
-local elapsed=0
-frame:SetScript("OnUpdate",function(_,dt)
-    if not job then return end
-    elapsed=elapsed+dt
-    if elapsed>=.13 then elapsed=0; tick() end
 end)

@@ -2,7 +2,7 @@
 ## Title: Forever Crate Costs
 ## Notes: Live buyout cost for Waylaid Crates and alternative bundles.
 ## Notes-ruRU: Стоимость перехваченных ящиков и наполнения по выкупу.
-## Version: 1.3.1
+## Version: 1.4.0
 ## OptionalDeps: Auctionator
 Data.lua
 Quests.lua
