@@ -41,3 +41,5 @@ Added standalone bilingual-data Russian HTML preview with inventory editing, com
 Verified the standalone preview in Chromium and the nine-file ZIP. Added closed-tab operation counts, coalesced search/progress rendering, explicit source states, shortfall sorting and bank-independent scan diagnostics. Next: release gate, reference coverage and final reports.
 
 Added upstream SetPrice execution, undefined-global lint, the repeatable candidate release gate, architecture, development, data format, performance and external test reports. Native client verification remains open.
+
+Upstream 359 execution confirmed m/h/l/a on three same-day updates. The simulated midnight rollover differed from the initial expectation, so the test now prints the actual day selection and separately verifies a new session. Added a four-file, private reconciliation command.

@@ -20,3 +20,7 @@ for name, tokens in required.items():
         if t not in source:
             raise ValueError(f"{name}: missing expected identifier {t}")
     print(f"{hashlib.sha256(raw).hexdigest()}  {name}")
+
+for i,line in enumerate((root/"Source/Database/Mixin.lua").read_text().splitlines()[:32],1):
+    if "GetScanDay" in line or "daysSinceZero" in line or "cutoffDay" in line:
+        print("359 day selection",i,line.strip())
