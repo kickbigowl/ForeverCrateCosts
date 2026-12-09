@@ -5,6 +5,7 @@ local function name(r) return r[ru and 4 or 3] end
 local coinString = C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString or GetCoinTextureString
 local function money(v, compact)
     if v == nil then return "—" end
+    if v==0 then return ru and "0 м" or "0c" end
     v=math.floor(v)
     local g,s,c=math.floor(v/10000),math.floor(v/100)%100,v%100
     if coinString then
@@ -26,7 +27,7 @@ local diagnostics={renders=0,bagReads=0,renderMs=0,bagMs=0,cacheMs=0,enabled=fal
 local function clock() return debugprofilestop and debugprofilestop() or GetTime()*1000 end
 local sortBy, descending, query = "total", false, ""
 local expanded, headers = {}, {}
-local searchBox, bagButton, boxHeader, emptyState
+local searchBox, bagButton, emptyState
 local bagsOnly, bags = false, {}
 local catalog=M.crates
 local sections, snapshots={},{}
@@ -40,6 +41,7 @@ local function bagAPI()
     return C_Container and C_Container.GetContainerNumSlots and C_Container.GetContainerItemInfo
 end
 local function readBags()
+    if not bagAPI() then bags={}; return end
     local started=diagnostics.enabled and clock()
     local idx=Enum and Enum.BagIndex
     local first=idx and idx.Backpack or 0
@@ -167,8 +169,9 @@ local function tooltip(w)
         if comparison then GameTooltip:AddLine("    "..comparison,.83,.88,.92,true) end
     end
     local selection=w.option
-    local full=selection and selection.market or row.market
-    local missing=selection and selection.shortfall or row.shortfall
+    local full,missing=row.market,row.shortfall
+    if selection then full,missing=selection.market,selection.shortfall end
+    if not selection and row.missingOption then GameTooltip:AddLine(T("Дешевле докупить: ","Lowest shortfall: ")..labelOpt(row.missingOption)) end
     GameTooltip:AddLine(T("Полная стоимость: ","Full value: ")..money(full))
     GameTooltip:AddLine(T("Докупить: ","To buy: ")..money(missing))
     if full and missing then GameTooltip:AddLine(T("Экономия на покупке: ","Purchase saving: ")..money(math.max(0,full-missing))) end
@@ -181,9 +184,6 @@ local function tooltip(w)
         GameTooltip:AddLine(T("Обновлено: ","Updated: ")..date("%d.%m %H:%M",stats.time))
         if stats.delta then GameTooltip:AddLine(T("Изменение: ","Change: ")..(stats.delta<0 and "-" or "+")..money(math.abs(stats.delta))) end
     end
-    local currentTotal=row.total
-    if w.option then currentTotal=row.box and w.option.price and row.box+w.option.price end
-    if currentTotal then GameTooltip:AddLine(T("Итого: ","Total: ")..money(currentTotal),1,1,1) end
     local totalHistory=rowHistory(row,w.option)
     if totalHistory then
         GameTooltip:AddLine(T("Стоимость сдачи · ","Turn-in cost · ")..totalHistory,.83,.88,.92,true)
@@ -197,9 +197,9 @@ local function tooltip(w)
         GameTooltip:AddLine(name(opt)..T(" · есть "," · owned ")..held..T(", нужно ещё ",", missing ")..math.max(0,opt[2]-held)..(bankHeld and T(", банк ",", bank ")..bankHeld or ""))
         if book and book.state then GameTooltip:AddLine((states[book.state] or book.state)..(book.age and " · "..book.age..T(" дн."," d") or "")) end
         if not p then
-            local prior=M.scanStats(visits,"auctionator",M.historyItemCost,opt[1],opt[2])
-            if prior.last then GameTooltip:AddLine(T("Историческая оценка: ","Historical estimate: ")..money(prior.last)) end
-            if opt[1]==2447 then GameTooltip:AddLine(T("Торговец, за штуку: ","Vendor, per unit: ")..money(40)) end
+            local ref=M.referencePrice(opt[1],visits)
+            if ref.state=="historical" then GameTooltip:AddLine(T("Историческая оценка: ","Historical estimate: ")..money(ref.unit*opt[2])) end
+            if ref.state=="vendor" then GameTooltip:AddLine(T("Торговец, за штуку: ","Vendor, per unit: ")..money(ref.unit)) end
         end
         local missing=book and book.uncertain and T("часть лотов не учтена","some lots excluded") or mode=="cache" and T("нет сохранённой цены","no cached price") or book and T("не хватает лотов","insufficient stock") or T("не проверено","not checked")
         local stamp=book and book.time and ("  ("..book.time..")") or ""
@@ -300,7 +300,6 @@ local function drawRows(offset)
             w.a:SetText(""); w.l:SetText(""); w.c:SetText("")
             w.b:SetText("    "..labelOpt(option.opt))
             w.d:SetText(amount(option.price))
-            local total=row.box and option.price and row.box+option.price or nil
             w.e:SetText(amount(option.market))
             w.c:SetText(money(option.shortfall,true))
         else
@@ -338,11 +337,11 @@ render=function()
     end
     itemHeader:SetText(quests() and T("Что сдать","Requested goods") or T("Дешёвый набор","Cheapest fill"))
     headers.fill.label=quests() and T("Товар","Goods") or T("Набор","Fill")
-    footer:SetText(quests() and T("Итого за одну сдачу. В режиме «В сумках» бланк уже учтён.","Total per turn-in. In Bags mode excludes the owned writ.")
+    footer:SetText(quests() and T("«Докупить» учитывает сумки. Полная цена включает бланк и товар.","To buy uses bag contents. Full value includes the writ and goods.")
         or T("Наведи курсор на ящик, чтобы увидеть цены всех наборов.  * Данные неполные.","Hover over a crate for bundle prices.  * Incomplete data."))
     bagButton:SetText(bagsOnly and T("Только сумки","Bags only") or T("В сумках","In bags"))
     bagButton:SetEnabled(not job and not not bagAPI())
-    boxHeader:SetText(T("Докупить","To buy"))
+    headers.shortfall.label=T("Докупить","To buy")
     filter:SetEnabled(not job and not bagsOnly)
     filter:SetText(levelOnly and T("Мой уровень","My level") or T("Все уровни","All levels"))
     scan:SetText(job and T("Остановить","Stop") or T("Обновить цены","Refresh prices"))
@@ -358,7 +357,7 @@ render=function()
         status:SetText(string.format(T("Проверено: %d из %d, %s. Пропущено: %d.","Checked %d of %d at %s. Skipped: %d."),looked,doneAt.count,doneAt.time,doneAt.missed))
         if doneAt.issue then status:SetText(doneAt.issue.." ("..looked.."/"..doneAt.count..")") end
     else
-        status:SetText(T("Нажми «Обновить цены», чтобы получить цены этого аукциона.","Click Scan to get prices from this auction house."))
+        status:SetText(M.auctionator.available() and T("Нажми «Обновить цены», чтобы проверить лоты.","Refresh prices to check listings.") or T("Auctionator недоступен. «Обновить цены» проверит выбранные предметы.","Auctionator unavailable. Refresh prices checks selected items."))
     end
     for id,h in pairs(headers) do
         h:SetText(h.label..(id==sortBy and (descending and " |TInterface\\Buttons\\Arrow-Down-Down:10|t" or " |TInterface\\Buttons\\Arrow-Up-Up:10|t") or ""))
@@ -409,7 +408,15 @@ local function advance(missed)
             openHistory()
         end
         stop()
-    else render() end
+    else
+        if not job.renderPending then
+            local current=job
+            job.renderPending=true
+            C_Timer.After(.15,function()
+                if job==current then current.renderPending=false; render() end
+            end)
+        end
+    end
 end
 local function receive(kind, key)
     if not job or not job.wait then return end
@@ -592,7 +599,7 @@ local function buildPane()
         bagsOnly=not bagsOnly
         if bagsOnly then
             prevSort,prevDesc=sortBy,descending
-            sortBy,descending="fill",false
+            sortBy,descending="shortfall",false
             readBags()
         else
             sortBy,descending=prevSort or "total",prevDesc or false
@@ -624,21 +631,24 @@ local function buildPane()
     searchBox:SetScript("OnTextChanged",function(self)
         query=self:GetText() or ""
         if query=="" then placeholder:Show() else placeholder:Hide() end
-        if scroll then scroll:SetVerticalScroll(0); render() end
+        if scroll and not M.searchPending then
+            M.searchPending=true
+            C_Timer.After(.05,function()
+                M.searchPending=false
+                if pane and pane:IsVisible() then scroll:SetVerticalScroll(0); render() end
+            end)
+        end
     end)
     searchBox:SetScript("OnEscapePressed",function(self) self:SetText(""); self:ClearFocus() end)
     searchBox:SetScript("OnEnterPressed",function(self) self:ClearFocus() end)
     status:SetWidth(560)
     local specs={{"name",T("Название","Name"),211,16},
         {false,T("Ур.","Lvl"),29,224},{"goods",T("Дешёвый набор","Cheapest fill"),191,257},
-        {"box",T("Пустой ящик","Empty crate"),94,452},
+        {"shortfall",T("Докупить","To buy"),94,452},
         {"fill",T("Набор","Fill"),98,550},{"total",T("Итого","Total"),101,650}}
     for _,h in ipairs(specs) do
         local id,label,width,x=unpack(h)
-        if id=="box" then
-            boxHeader=front(content,label,width,x,-85,"GameFontNormal")
-            boxHeader:SetJustifyH("RIGHT")
-        elseif id=="goods" then
+        if id=="goods" then
             itemHeader=front(content,label,width,x,-85,"GameFontNormal")
         elseif id then
             local b=CreateFrame("Button",nil,content)
@@ -683,7 +693,7 @@ local function make()
 
     pane:SetScript("OnShow",function()
         local settings=M.storage().settings
-        sortBy=({name=true,fill=true,total=true})[settings.sort] and settings.sort or sortBy
+        sortBy=({name=true,fill=true,total=true,shortfall=true})[settings.sort] and settings.sort or sortBy
         descending=settings.desc==true
         bagsOnly=settings.bags==true and not not bagAPI()
         levelOnly=settings.level==true
@@ -749,10 +759,12 @@ local function diagnosticReport()
         scanEvent=a.listener~=nil,bagAPI=not not bagAPI(),tab=tab~=nil,visible=pane and pane:IsVisible() or false,
         cached=cacheCount,requested=cacheTotal,bagItems=ids,bagUnits=totalBags,history=#visits,
         memoryKiB=memory and memory("ForeverCrateCosts"),priceReads=a.reads,updates=a.updates,
+        scanCPUms=a.captureMs,scanMaxBatchMs=a.maxBatchMs,completed=a.completed or 0,
         errors=a.errors,warning=M.storageWarning or (doneAt and doneAt.issue),timings=diagnostics,
         sample={},bags={},source=mode}
     for _,id in ipairs({2447,12359,8069}) do
-        report.sample[id]=M.quote(data()[id],1)
+        local reading=data()[id]
+        if reading then report.sample[id]={copper=M.quote(reading,1),age=reading.age,state=reading.state or "targeted"} end
         report.bags[id]=bags[id]
     end
     M.storage().diagnostic=report
@@ -761,6 +773,7 @@ end
 SlashCmdList.FOREVERCRATECOSTS=function(args)
     if args=="diag" or args=="diag off" then
         diagnostics.enabled=args=="diag"
+        M.auctionator.profile=diagnostics.enabled
         local r=diagnosticReport()
         print("FCC · "..(r.addon or "?").." · "..r.cached.."/"..r.requested.." · "..r.history..T(" снимков. Отчёт: ForeverCrateCostsDB.diagnostic"," scans. Report: ForeverCrateCostsDB.diagnostic"))
         return
@@ -781,25 +794,27 @@ local events = {
     COMMODITY_SEARCH_RESULTS_ADDED="commodity", COMMODITY_SEARCH_RESULTS_UPDATED="commodity",
     ITEM_SEARCH_RESULTS_ADDED="item", ITEM_SEARCH_RESULTS_UPDATED="item",
 }
+local function updated()
+    cacheDirty=true
+    if pane and pane:IsVisible() and mode=="cache" and not M.refreshPending then
+        M.refreshPending=true
+        C_Timer.After(0,function()
+            M.refreshPending=false
+            if pane and pane:IsVisible() and mode=="cache" then readCache(); openHistory(); render() end
+        end)
+    end
+end
 for ev in pairs(events) do frame:RegisterEvent(ev) end
 frame:SetScript("OnEvent",function(_,ev,key)
-    local function updated()
-        cacheDirty=true
-        if pane and pane:IsVisible() and mode=="cache" and not M.refreshPending then
-            M.refreshPending=true
-            C_Timer.After(0,function()
-                M.refreshPending=false
-                if pane and pane:IsVisible() and mode=="cache" then readCache(); openHistory(); render() end
-            end)
-        end
-    end
     if ev=="ADDON_LOADED" or ev=="PLAYER_LOGIN" then
         if ev=="PLAYER_LOGIN" or key=="Auctionator" or key=="ForeverCrateCosts" then M.auctionator.attach(updated) end
-    elseif ev=="AUCTION_HOUSE_SHOW" then M.auctionator.attach(updated); C_Timer.After(0,make)
+    elseif ev=="AUCTION_HOUSE_SHOW" then M.auctionator.houseKey=M.marketKey(); M.auctionator.attach(updated); C_Timer.After(0,make)
     elseif ev=="BANKFRAME_OPENED" or ev=="BANKFRAME_CLOSED" then
         M.bankOpen=ev=="BANKFRAME_OPENED"
         M.readBank()
     elseif ev=="AUCTION_HOUSE_CLOSED" or ev=="PLAYER_LOGOUT" then
+        if diagnostics.enabled and ev=="PLAYER_LOGOUT" then diagnosticReport() end
+        M.auctionator.houseKey=nil
         closeHistory()
         if job then stop() end
         books,doneAt,snapshots={},nil,{}

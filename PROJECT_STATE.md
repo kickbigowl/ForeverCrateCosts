@@ -37,3 +37,5 @@ Runtime now commits targeted scans on completion, discards interrupted observati
 Added payload/corruption/allocation regressions, decoder fixtures, 10 reproducible synthetic snapshots for all 434 items and 12 scenario presets. Timed Lua batches at 1k/10k/50k are now part of CI. Next: interactive offline preview and installation artifact.
 
 Added standalone bilingual-data Russian HTML preview with inventory editing, comparable history, source switching, variants and sorting; packaged the runtime from the TOC only. A Chromium interaction suite gates the candidate artifact. Completed earlier 50,000-listing capture benchmark: median 5.613 ms total CPU across batches, maximum individual batch 0.075 ms on the external runner.
+
+Verified the standalone preview in Chromium and the nine-file ZIP. Added closed-tab operation counts, coalesced search/progress rendering, explicit source states, shortfall sorting and bank-independent scan diagnostics. Next: release gate, reference coverage and final reports.

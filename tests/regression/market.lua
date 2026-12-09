@@ -57,3 +57,5 @@ assert(cheapest.shortfall==0 and cheapest.market==235 and cheapest.options[1].ha
 local partial=M.compactBook(id,{commodity=false,lots={{8,23},{10,22},{10,20}}})
 assert(M.quote(partial,5)==20 and M.quote(partial,20)==42 and M.quote(nil,0)==0)
 print("PASS: optional adapter, callback deduplication, partial coverage, source separation, migration, statistics, materials and shared inventory")
+assert(M.referencePrice(id,{}).state=="vendor" and M.referencePrice(999999,{}).state=="missing")
+assert(M.referencePrice(id,{{source="auctionator",time=10,items={[id]=quote(99)}}}).state=="historical")

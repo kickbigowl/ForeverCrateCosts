@@ -25,6 +25,7 @@ function adapter.capture(payload, token, key, now, after, complete)
     for _,r in ipairs(M.storage().markets[key] or {}) do if r.id==id then return end end
     local prices, cursor={},1
     local function step()
+        local start=adapter.profile and debugprofilestop and debugprofilestop()
         local limit=math.min(cursor+255,#payload)
         for i=cursor,limit do
             local info=payload[i].replicateInfo
@@ -36,6 +37,11 @@ function adapter.capture(payload, token, key, now, after, complete)
                 end
             end
         end
+        if start then
+            local ms=debugprofilestop()-start
+            adapter.captureMs=(adapter.captureMs or 0)+ms
+            adapter.maxBatchMs=math.max(adapter.maxBatchMs or 0,ms)
+        end
         cursor=limit+1
         if cursor<=#payload then after(0,step); return end
         local items={}
@@ -44,7 +50,10 @@ function adapter.capture(payload, token, key, now, after, complete)
             for q in pairs(M.quantities[item]) do quotes[q]=q*unit end
             items[item]=quotes
         end
-        if M.recordScan(key,id,"auctionator",items,now) and complete then complete() end
+        if M.recordScan(key,id,"auctionator",items,now) then
+            adapter.completed=(adapter.completed or 0)+1
+            if complete then complete() end
+        end
     end
     after(0,step)
 end
@@ -65,8 +74,18 @@ function adapter.attach(onUpdate)
         function listener:ReceiveEvent(name,payload)
             if name~=event then return end
             local token=Auctionator.SavedState and Auctionator.SavedState.TimeOfLastReplicateScan
-            if token then adapter.capture(payload,token,M.marketKey(),GetServerTime(),C_Timer.After,onUpdate) end
+            if token and adapter.houseKey==M.marketKey() then
+                adapter.capture(payload,token,adapter.houseKey,GetServerTime(),C_Timer.After,onUpdate)
+            end
         end
         if pcall(bus.Register,bus,listener,{event}) then adapter.listener=listener end
     end
+end
+-- Reference-only amounts never enter checkout, kit totals or scan history.
+function M.referencePrice(id,scans)
+    local history=M.scanStats(scans,"auctionator",M.historyItemCost,id,1)
+    if history.last then return {unit=history.last,state="historical",time=history.time} end
+    -- Confirmed unit offer, see data/reference/catalog.json and docs/ITEM_DATABASE.md.
+    if id==2447 then return {unit=40,state="vendor",source="Hula'mahi"} end
+    return {state="missing"}
 end

@@ -108,7 +108,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             local marketBox=M.quote(books[crate[1]],1)
             local box=inBags and 0 or marketBox
             local missingBox=haveBox>0 and 0 or marketBox
-            local ready, cheapestMissing=0,nil
+            local ready, cheapestMissing, missingOption=0,nil,nil
             local allMat,options=true,{}
             for _,opt in ipairs(crate[5]) do
                 local book=books[opt[1]]
@@ -117,7 +117,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
                 local missing=math.max(0,opt[2]-have)
                 local buy=M.quote(book,missing)
                 local shortfall=buy and missingBox and buy+missingBox
-                if shortfall and (not cheapestMissing or shortfall<cheapestMissing) then cheapestMissing=shortfall end
+                if shortfall and (not cheapestMissing or shortfall<cheapestMissing) then cheapestMissing,missingOption=shortfall,opt end
                 ready=ready+math.floor(have/opt[2])
                 options[#options+1]={opt=opt,price=M.quote(book,opt[2]),checked=book~=nil,
                     have=have,missing=missing,shortfall=shortfall,market=marketBox and M.quote(book,opt[2]) and marketBox+M.quote(book,opt[2])}
@@ -130,7 +130,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             if first and first.price then best,matCost=first.opt,first.price end
             rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,
                 label=entry.short,key=entry.key,owned=inBags,haveBox=haveBox,ready=crate.delivery and haveBox or math.min(haveBox,ready),
-                shortfall=crate.delivery and missingBox or cheapestMissing,market=crate.delivery and marketBox or marketBox and matCost and marketBox+matCost,total=crate.delivery and box or box and matCost and box+matCost or nil,
+                missingOption=missingOption,shortfall=crate.delivery and missingBox or cheapestMissing,market=crate.delivery and marketBox or marketBox and matCost and marketBox+matCost,total=crate.delivery and box or box and matCost and box+matCost or nil,
                 allMat=allMat,all=allMat and (inBags~=nil or (books[crate[1]] and not books[crate[1]].uncertain))}
         end
     end
@@ -142,7 +142,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             if desc and a.key~=b.key then return a.key>b.key end
             return tie
         end
-        local k=sortBy=="fill" and "mat" or "total"
+        local k=sortBy=="fill" and "mat" or sortBy=="shortfall" and "shortfall" or "market"
         return orderPrice(a[k],b[k],desc,tie)
     end)
     return rows

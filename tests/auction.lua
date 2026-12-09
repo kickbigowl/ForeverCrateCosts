@@ -331,4 +331,13 @@ for seed=1,40 do
         assert(M.quote(bs,need)==best)
     end
 end
-print("PASS: "..(lib and "LibAHTab" or "Blizzard native tabs")..", scanner lifecycle, both pagers, visit history, 200-shot order, 960 basket checks")
+print("PASS: "..(lib and "LibAHTab" or "Blizzard native tabs")..", scanner lifecycle, both pagers, scan history, 200-shot order, 960 basket checks")
+
+-- Count work through actual mocked events when the tab is closed.
+root.Tabs[1]:Click()
+local before=M.auctionator.reads
+local initialObjects=#objects
+local start=os.clock()
+for i=1,1000 do event("BAG_UPDATE_DELAYED") end
+assert(M.auctionator.reads==before and #objects==initialObjects)
+print(string.format("BENCH: closed_bag_events=1000 ms=%.3f price_reads=0 new_widgets=0",(os.clock()-start)*1000))
