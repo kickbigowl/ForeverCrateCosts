@@ -29,3 +29,5 @@ Both inherited integration paths passed with the real library and pinned client 
 Added a binary-safe offline reader/validator/export/diff and a six-ID anonymized real fixture. The second JSON copy matches the first. All 84 current CSV rows match by key and day. Raw file readback is still outstanding. Next: isolate runtime scan capture and catalogue calculations.
 
 Reconciled the existing reference archive into an ID-indexed machine-readable view with all 190 catalogue entries, 434 unique items and 436 relationships. Automated checks compare every entry to the live Lua tables. Unverified vendor offers remain null. Next: live snapshot and ownership integration.
+
+Added source-separated scan statistics, bounded saves, a tracked-ID Auctionator full-scan listener, per-quantity checkout for owned inputs and an atomic shared-resource allocator. Native tab hookup and UI integration are the next checkpoint. Auctionator per-unit fractional estimates use a conservative ceiling in copper.

@@ -15,8 +15,40 @@ for _, catalogue in ipairs({M.crates, M.quests}) do
     end
 end
 
+M.quantities = quantities
 function M.compactBook(id, book)
-    for amount in pairs(quantities[id]) do M.quote(book, amount) end
+    local maximum=1
+    for amount in pairs(quantities[id]) do maximum=math.max(maximum,amount) end
+    local prices={}
+    if book.commodity then
+        local q,total=0,0
+        for _,lot in ipairs(book.lots) do
+            for _=1,math.min(maximum-q,lot[1]) do
+                q=q+1
+                total=total+lot[2]
+                prices[q]=total
+            end
+            if q==maximum then break end
+        end
+    else
+        local dp={[0]=0}
+        for _,lot in ipairs(book.lots) do
+            for q=maximum-1,0,-1 do
+                if dp[q] then
+                    local nextQ=math.min(maximum,q+lot[1])
+                    local cost=dp[q]+lot[2]
+                    if not dp[nextQ] or cost<dp[nextQ] then dp[nextQ]=cost end
+                end
+            end
+        end
+        local lowest
+        for q=maximum,1,-1 do
+            if dp[q] and (not lowest or dp[q]<lowest) then lowest=dp[q] end
+            prices[q]=lowest
+        end
+    end
+    for q=1,maximum do prices[q]=prices[q] or false end
+    book.quotes=prices
     book.lots = nil
     return book
 end

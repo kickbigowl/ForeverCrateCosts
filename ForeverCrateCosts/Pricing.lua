@@ -32,6 +32,7 @@ local function checkout(book, need)
 end
 -- Each completed search replaces the book. Its quotes stay valid until then.
 function M.quote(book, need)
+    if need == 0 then return 0 end
     if not book then return nil end
     if book.unit then return book.unit * need end
     book.quotes = book.quotes or {}
@@ -60,7 +61,10 @@ end
 function M.bagCounts(api, firstBag, lastBag, crates)
     local found, known={},{}
     if not api or not api.GetContainerNumSlots or not api.GetContainerItemInfo then return found end
-    for _,crate in ipairs(crates) do known[crate[1]]=true end
+    for _,crate in ipairs(crates) do
+        known[crate[1]]=true
+        for _,opt in ipairs(crate[5]) do known[opt[1]]=true end
+    end
     for bag=firstBag,lastBag do
         local slots=api.GetContainerNumSlots(bag) or 0
         for slot=1,slots do
@@ -85,11 +89,12 @@ local function searchEntry(crate, locale)
         local item = crate.delivery or crate[5][1]
         searchable = table.concat({label, item[locale], M.turnInText(crate, locale) or ""}, "\n")
     end
+    for _, opt in ipairs(crate[5]) do searchable = searchable .. "\n" .. opt[locale] end
     entry = {short=short, key=M.fold(short), text=M.fold(searchable)}
     indexes[locale][crate] = entry
     return entry
 end
-function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
+function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inventory)
     locale=locale or 3
     local rows={}
     local q=M.fold(search):match("^%s*(.-)%s*$")
@@ -98,12 +103,24 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
         local inBags=owned and owned[crate[1]]
         local matches=q=="" or entry.text:find(q,1,true) or (crate.questID and tostring(crate.questID)==q)
         if (not owned or inBags) and crate[2]<=level and matches then
-            local box=inBags and 0 or M.quote(books[crate[1]],1)
+            local counts=inventory or owned or {}
+            local haveBox=counts[crate[1]] or 0
+            local marketBox=M.quote(books[crate[1]],1)
+            local box=inBags and 0 or marketBox
+            local missingBox=haveBox>0 and 0 or marketBox
+            local ready, cheapestMissing=0,nil
             local allMat,options=true,{}
             for _,opt in ipairs(crate[5]) do
                 local book=books[opt[1]]
                 if not book or book.uncertain then allMat=false end
-                options[#options+1]={opt=opt,price=M.quote(book,opt[2]),checked=book~=nil}
+                local have=counts[opt[1]] or 0
+                local missing=math.max(0,opt[2]-have)
+                local buy=M.quote(book,missing)
+                local shortfall=buy and missingBox and buy+missingBox
+                if shortfall and (not cheapestMissing or shortfall<cheapestMissing) then cheapestMissing=shortfall end
+                ready=ready+math.floor(have/opt[2])
+                options[#options+1]={opt=opt,price=M.quote(book,opt[2]),checked=book~=nil,
+                    have=have,missing=missing,shortfall=shortfall,market=marketBox and M.quote(book,opt[2]) and marketBox+M.quote(book,opt[2])}
             end
             table.sort(options,function(a,b)
                 return orderPrice(a.price,b.price,false,a.opt[1]<b.opt[1])
@@ -112,7 +129,8 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned)
             local best,matCost
             if first and first.price then best,matCost=first.opt,first.price end
             rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,
-                label=entry.short,key=entry.key,owned=inBags,total=crate.delivery and box or box and matCost and box+matCost or nil,
+                label=entry.short,key=entry.key,owned=inBags,haveBox=haveBox,ready=crate.delivery and haveBox or math.min(haveBox,ready),
+                shortfall=crate.delivery and missingBox or cheapestMissing,market=crate.delivery and marketBox or marketBox and matCost and marketBox+matCost,total=crate.delivery and box or box and matCost and box+matCost or nil,
                 allMat=allMat,all=allMat and (inBags~=nil or (books[crate[1]] and not books[crate[1]].uncertain))}
         end
     end
@@ -133,11 +151,27 @@ function M.visible(rows, expanded, sortBy)
     local result={}
     for _,row in ipairs(rows) do
         result[#result+1]={row=row}
-        if sortBy=="name" and expanded[row.crate[1]] then
+        if expanded[row.crate[1]] then
             for _,option in ipairs(row.options) do
                 result[#result+1]={row=row,option=option}
             end
         end
     end
     return result
+end
+
+-- Allocate an explicitly selected plan atomically. A failed line consumes nothing.
+function M.allocate(plan, inventory)
+    local remaining, results={},{}
+    for id,n in pairs(inventory) do remaining[id]=n end
+    for i,line in ipairs(plan) do
+        local entry,option,n=line.entry,line.option,line.count or 1
+        local required={[entry[1]]=n}
+        if option then required[option[1]]=(required[option[1]] or 0)+option[2]*n end
+        local enough=n>0 and n==math.floor(n) and (entry.delivery or option~=nil)
+        for id,qty in pairs(required) do if (remaining[id] or 0)<qty then enough=false end end
+        if enough then for id,qty in pairs(required) do remaining[id]=remaining[id]-qty end end
+        results[i]=not not enough
+    end
+    return results,remaining
 end

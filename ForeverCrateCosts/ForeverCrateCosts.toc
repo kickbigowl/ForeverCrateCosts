@@ -1,13 +1,15 @@
 ## Interface: 16001
 ## Title: Forever Crate Costs
-## Notes: Auction buyout costs for crates and writs, with a ten-visit price history.
-## Notes-ruRU: Стоимость ящиков и заказов на аукционе. Средняя цена за десять посещений.
-## Version: 1.5.1
-## SavedVariables: ForeverCrateCostsHistory
+## Notes: Auction buyout costs for crates and writs, with a ten-scan price history.
+## Notes-ruRU: Стоимость ящиков и заказов на аукционе. Средняя цена за десять сканирований.
+## Version: 1.6.0-beta.1
+## SavedVariables: ForeverCrateCostsHistory, ForeverCrateCostsDB
 ## OptionalDeps: Auctionator
 Data.lua
 Quests.lua
 Locations.lua
 Pricing.lua
 History.lua
+Snapshots.lua
+Auctionator.lua
 Main.lua
