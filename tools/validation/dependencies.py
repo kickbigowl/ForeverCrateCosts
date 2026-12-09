@@ -21,7 +21,3 @@ dest = out / ui
 dest.parent.mkdir(parents=True, exist_ok=True)
 urllib.request.urlretrieve("https://raw.githubusercontent.com/Gethe/wow-ui-source/733304ddcbc8d5253be566457fd2e95f59985d76/" + ui, dest)
 print("Pinned Auctionator package:", digest)
-for p in sorted((out/"Auctionator").rglob("*")):
-    if p.is_file() and any(x in str(p.relative_to(out)).lower() for x in
-                           ("database", "fullscan", "/api/", "libahtab.lua", "cbor", ".toc")):
-        print(p.relative_to(out))

@@ -112,7 +112,7 @@ end
 root:SetDisplayMode(AuctionHouseFrameDisplayMode.Buy)
 local lib, otherTab, other
 if libs then
-    dofile(libs.."/LibStub/LibStub.lua")
+    dofile(arg[3] or libs.."/LibStub/LibStub.lua")
     dofile(libs.."/LibAHTab/LibAHTab.lua")
     lib=LibStub("LibAHTab-1-0")
     other=make("Frame",root)

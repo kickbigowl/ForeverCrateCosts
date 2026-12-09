@@ -21,3 +21,5 @@ The baseline has six runtime Lua modules, no addon XML and one manifest. Data, Q
 |Data|Baseline release lists 434 unique items and 159/160 quest locations. DB2 BuyPrice alone does not establish a vendor offer.|Reconcile reference archive and preserve unknown vendor, reward and objective fields.|
 
 Commits from initialization through 1.2.1, coin/layout patches 1.2.2–1.2.4, writs and locations 1.3.x, native tab/scanner 1.4.0, visit history 1.5.0 and verification archive 1.5.1 were inspected. Nine releases start at 1.2.1. Next: verify Auctionator 359 package and run the inherited suite against pinned Forever frame code.
+
+Baseline native tab integration passed on the pinned Forever frame. The first library job exposed a fixture path assumption: Auctionator 359 separates LibStub and LibAHTab. The harness now loads their actual paths. The verified archive digest and relevant upstream data/API definitions are recorded by CI.
