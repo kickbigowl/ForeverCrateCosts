@@ -277,7 +277,7 @@ assert(#past==2 and past[2].items[8069][200]==2600)
 reopen(); assert(#past==2,"no scan, no history slot")
 scanOrder(1,199); reopen()
 assert(#past==3 and past[3].items[8069][200]==false)
-assert(row().history.text:find("2/7",1,true),"insufficient stock must not count as zero")
+assert(row().history.text:find("2/10",1,true),"insufficient stock must not count as zero")
 zone=1434; reopen()
 assert(row().history.text=="","another auction zone has its own history")
 Auctionator={API={v1={GetAuctionPriceByItemID=function() return 750 end}}}
@@ -288,14 +288,21 @@ assert(ForeverCrateCostsHistory["EU/42/Horde/1434"]==nil,"cached estimates must 
 scanOrder(20)
 event("PLAYER_LOGOUT"); event("AUCTION_HOUSE_CLOSED")
 assert(#ForeverCrateCostsHistory["EU/42/Horde/1434"]==1,"logout commits the visit only once")
-local sample={53,51,55,40,57,48,56}
+-- Seven snapshots in the existing SavedVariables format, written by 1.5.0.
 local history={}
-for _,p in ipairs(sample) do M.closeVisit(history,{[2447]={[20]=p*20}},1) end
+for i,p in ipairs({53,51,55,40,57,48,56}) do
+    history[i]={time=i,items={[2447]={[20]=p*20}}}
+end
+local oldest=history[1]
+for i,p in ipairs({49,60,42}) do M.closeVisit(history,{[2447]={[20]=p*20}},7+i) end
+assert(#history==10 and history[1]==oldest and history[10].time==10)
 local mean,n=M.historyMean(history,M.historyItemCost,2447,20)
-assert(n==7 and math.abs(mean-7200/7)<0.00001)
-assert(math.abs(100*(980-mean)/mean+4.7222222222)<0.00001)
-M.closeVisit(history,{[2447]={[20]=980}},8)
-assert(#history==7 and history[1].items[2447][20]==1020 and history[7].time==8)
+assert(n==10 and mean==1022)
+assert(math.abs(100*(800-mean)/mean+21.722113503)<0.00001)
+M.closeVisit(history,{},11)
+assert(history[1]==oldest and #history==10)
+M.closeVisit(history,{[2447]={[20]=800}},11)
+assert(#history==10 and history[1].time==2 and history[10].time==11)
 local crate={500,1,"test","test",{{100,2,"A","A"},{101,3,"B","B"}}}
 local prices={[500]={[1]=30},[100]={[2]=80}}
 assert(M.historyRowCost(prices,crate)==nil)

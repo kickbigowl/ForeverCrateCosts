@@ -1,4 +1,5 @@
 local _, M = ...
+M.historyLimit = 10
 
 -- A catalogue item may be needed in several distinct quantities. Quote all of
 -- them while the book is available, then release the underlying auction rows.
@@ -24,7 +25,7 @@ end
 -- false at the exact requested quantity. Missing keys mean "not measured".
 function M.closeVisit(visits, items, timestamp)
     if not next(items) then return end
-    if #visits >= 7 then table.remove(visits, 1) end
+    if #visits >= M.historyLimit then table.remove(visits, 1) end
     visits[#visits+1] = {time=timestamp, items=items}
 end
 

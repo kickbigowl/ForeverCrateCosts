@@ -119,7 +119,7 @@ local function closeHistory()
 end
 local function meanText(mean,count,current)
     if not mean then return end
-    local label=string.format(T("Сред. %d/7: ","Avg %d/7: "),count)..money(math.floor(mean+.5),true)
+    local label=string.format(T("Сред. %d/%d: ","Avg %d/%d: "),count,M.historyLimit)..money(math.floor(mean+.5),true)
     if current then
         local percent=100*(current-mean)/mean
         local value=string.format("%+.1f%%",percent)

@@ -13,9 +13,12 @@
     40,
     57,
     48,
-    56
+    56,
+    49,
+    60,
+    42
   ],
-  "current_unit_price_copper": 49,
+  "current_unit_price_copper": 40,
   "previous_bundle_prices_copper": [
     1060,
     1020,
@@ -23,10 +26,13 @@
     800,
     1140,
     960,
-    1120
+    1120,
+    980,
+    1200,
+    840
   ],
-  "current_bundle_price_copper": 980,
-  "mean_unit_price_copper": 51.428571,
-  "mean_bundle_price_copper": 1028.571429,
-  "change_percent": -4.722222
+  "current_bundle_price_copper": 800,
+  "mean_unit_price_copper": 51.1,
+  "mean_bundle_price_copper": 1022.0,
+  "change_percent": -21.722114
 }
