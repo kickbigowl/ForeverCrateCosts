@@ -97,6 +97,52 @@ end
 local function labelOpt(opt)
     return opt and string.format("%s ×%d",name(opt),opt[2]) or "—"
 end
+local visits, observations = {}, {}
+local market
+local function openHistory()
+    if market then return end
+    local realm=GetRealmID()
+    local faction=UnitFactionGroup("player")
+    local zone=C_Map.GetBestMapForUnit("player")
+    local region=GetCurrentRegionName()
+    if not region or not realm or realm<=0 or not faction or not zone then return end
+    market=table.concat({region,realm,faction,zone},"/")
+    ForeverCrateCostsHistory=ForeverCrateCostsHistory or {}
+    visits=ForeverCrateCostsHistory[market] or {}
+end
+local function closeHistory()
+    if market and next(observations) then
+        M.closeVisit(visits,observations,GetServerTime())
+        ForeverCrateCostsHistory[market]=visits
+    end
+    market,visits,observations=nil,{},{}
+end
+local function meanText(mean,count,current)
+    if not mean then return end
+    local label=string.format(T("Сред. %d/7: ","Avg %d/7: "),count)..money(math.floor(mean+.5),true)
+    if current then
+        local percent=100*(current-mean)/mean
+        local value=string.format("%+.1f%%",percent)
+        if ru then value=value:gsub("%.",",") end
+        local color=percent<0 and "|cff9ce0a4" or percent>0 and "|cffffaf9e" or "|cffdedbd4"
+        label=label.."   "..color..value.."|r"
+    end
+    return label
+end
+local function rowHistory(row,option)
+    local selection=option and option.opt
+    local mean,count=M.historyMean(visits,M.historyRowCost,row.crate,row.owned,selection)
+    local liveTotal
+    if mode=="live" then
+        liveTotal=M.historyRowCost(observations,row.crate,row.owned,selection)
+        -- The current display can be incomplete after a refresh or timeout.
+        if option then
+            if not option.price or not row.box or liveTotal~=row.box+option.price then liveTotal=nil end
+        elseif not row.all or liveTotal~=row.total then liveTotal=nil end
+    end
+    return meanText(mean,count,liveTotal)
+end
+
 local function tooltip(w)
     local row = w.result
     if not row then return end
@@ -111,13 +157,35 @@ local function tooltip(w)
     else
         GameTooltip:AddLine((entryLabel()..": ")..money(row.box),1,1,1)
     end
-    if row.total then GameTooltip:AddLine(T("Итого: ","Total: ")..money(row.total),1,1,1) end
-    for _,opt in ipairs(row.crate[5]) do
+    if not row.owned and not row.crate.bound then
+        local box=data()[row.crate[1]]
+        local mean,count=M.historyMean(visits,M.historyItemCost,row.crate[1],1)
+        local comparison=meanText(mean,count,mode=="live" and box and not box.uncertain and row.box)
+        if comparison then GameTooltip:AddLine("    "..comparison,.83,.88,.92,true) end
+    end
+    local currentTotal=row.total
+    if w.option then currentTotal=row.box and w.option.price and row.box+w.option.price end
+    if currentTotal then GameTooltip:AddLine(T("Итого: ","Total: ")..money(currentTotal),1,1,1) end
+    local totalHistory=rowHistory(row,w.option)
+    if totalHistory then
+        GameTooltip:AddLine(T("Стоимость сдачи · ","Turn-in cost · ")..totalHistory,.83,.88,.92,true)
+    end
+    local options=w.option and {w.option.opt} or row.crate[5]
+    for _,opt in ipairs(options) do
         local book=data()[opt[1]]
         local p=M.quote(book,opt[2])
         local missing=book and book.uncertain and T("часть лотов не учтена","some lots excluded") or mode=="cache" and T("нет сохранённой цены","no cached price") or book and T("не хватает лотов","insufficient stock") or T("не проверено","not checked")
         local stamp=book and book.time and ("  ("..book.time..")") or ""
         GameTooltip:AddDoubleLine(labelOpt(opt),p and money(p)..(book.uncertain and "*" or "")..stamp or missing,1,1,1,.8,.9,.85)
+        local mean,count=M.historyMean(visits,M.historyItemCost,opt[1],opt[2])
+        local current=mode=="live" and book and not book.uncertain and p
+        local history=meanText(mean,count,current)
+        if history then GameTooltip:AddLine("    "..history,.83,.88,.92,true) end
+    end
+    if not totalHistory and not row.crate.bound then
+        local hint=market and T("Пока нет сопоставимых прошлых сдач.","No comparable past turn-in prices yet.")
+            or T("Для истории пока не определена зона или игровой мир.","History needs a known realm and auction zone.")
+        GameTooltip:AddLine(hint,.72,.75,.78,true)
     end
     if mode=="cache" then
         GameTooltip:AddLine(T("Auctionator: оценка без проверки остатков.","Auctionator: estimate, stock not checked."),1,.8,.48)
@@ -181,10 +249,12 @@ local function drawRows(offset)
             end
             w.c=front(w,"",94,444,-8)
             w.d=front(w,"",97,542,-8)
-            w.e=front(w,"",101,641,-8)
+            w.e=front(w,"",101,641,-6)
+            w.history=front(w,"",302,440,-23,"GameFontHighlightSmall")
+            w.history:SetJustifyH("RIGHT")
             for _,col in ipairs({w.c,w.d,w.e}) do col:SetJustifyH("RIGHT") end
             w:SetScript("OnEnter",function()
-                if not w.option then tooltip(w) end
+                tooltip(w)
             end)
             w:SetScript("OnLeave",function() GameTooltip:Hide() end)
             widgets[count]=w
@@ -195,6 +265,7 @@ local function drawRows(offset)
         if quests() then
             w.place:SetText(M.turnInText(row.crate,ru and 4 or 3) or T("Место сдачи не подтверждено","Turn-in location unconfirmed"))
         end
+        w.history:SetText(rowHistory(row,option) or "")
         w.result,w.option=row,option
         if option then
             w.toggle:Hide()
@@ -356,7 +427,11 @@ local function saveBook(id)
         end
     end
     if isCommodity then table.sort(lots,function(a,b) return a[2]<b[2] end) end
-    books[id]={commodity=isCommodity,lots=lots,uncertain=uncertain,time=date("%H:%M")}
+    local book=M.compactBook(id,{commodity=isCommodity,lots=lots,uncertain=uncertain,time=date("%H:%M")})
+    books[id]=book
+    if market then
+        if uncertain then observations[id]=nil else observations[id]=book.quotes end
+    end
     if #lots>0 then job.priced=job.priced+1 end
     return true
 end
@@ -433,6 +508,7 @@ local function start()
         render()
         status:SetText(T("Нет доступных для поиска предметов.","No auctionable items to search.")); return
     end
+    openHistory()
     mode="live"
     doneAt=nil
     -- Refresh only this filter. An unanswered request must not show a stale quote.
@@ -559,6 +635,7 @@ local function make()
     pane:SetPoint("BOTTOMRIGHT",root.AuctionsFrame,"BOTTOMRIGHT")
 
     pane:SetScript("OnShow",function()
+        openHistory()
         if not content then buildPane() end
         if type(cacheAPI())=="function" then
             if mode=="cache" or not doneAt then readCache() end
@@ -615,14 +692,15 @@ SlashCmdList.FOREVERCRATECOSTS=function()
     end
 end
 local events = {
-    AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, BAG_UPDATE_DELAYED=true,
+    AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, PLAYER_LOGOUT=true, BAG_UPDATE_DELAYED=true,
     COMMODITY_SEARCH_RESULTS_ADDED="commodity", COMMODITY_SEARCH_RESULTS_UPDATED="commodity",
     ITEM_SEARCH_RESULTS_ADDED="item", ITEM_SEARCH_RESULTS_UPDATED="item",
 }
 for ev in pairs(events) do frame:RegisterEvent(ev) end
 frame:SetScript("OnEvent",function(_,ev,key)
     if ev=="AUCTION_HOUSE_SHOW" then C_Timer.After(0,make)
-    elseif ev=="AUCTION_HOUSE_CLOSED" then
+    elseif ev=="AUCTION_HOUSE_CLOSED" or ev=="PLAYER_LOGOUT" then
+        closeHistory()
         if job then stop() end
         books,doneAt,snapshots={},nil,{}
     elseif ev=="BAG_UPDATE_DELAYED" then

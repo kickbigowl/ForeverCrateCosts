@@ -1,0 +1,32 @@
+{
+  "kind": "synthetic_example",
+  "itemID": 2447,
+  "name_ru": "Мироцвет",
+  "vendor": "Hula'mahi",
+  "vendor_buy_price_copper": 40,
+  "quantity": 20,
+  "price_source": "https://questcorehq.com/wowdb/forever/item/2447/peacebloom",
+  "previous_unit_prices_copper": [
+    53,
+    51,
+    55,
+    40,
+    57,
+    48,
+    56
+  ],
+  "current_unit_price_copper": 49,
+  "previous_bundle_prices_copper": [
+    1060,
+    1020,
+    1100,
+    800,
+    1140,
+    960,
+    1120
+  ],
+  "current_bundle_price_copper": 980,
+  "mean_unit_price_copper": 51.428571,
+  "mean_bundle_price_copper": 1028.571429,
+  "change_percent": -4.722222
+}

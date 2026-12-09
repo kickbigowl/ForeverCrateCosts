@@ -120,10 +120,20 @@ if libs then
     otherTab=lib:GetButton("other")
 end
 local now, timer=0,nil
+local zone=1454
+GetRealmID=function() return 42 end
+GetCurrentRegionName=function() return "EU" end
+UnitFactionGroup=function() return "Horde" end
+C_Map={GetBestMapForUnit=function() return zone end}
+GetServerTime=function() return 100000+math.floor(now) end
 GetLocale=function() return "ruRU" end
 GetTime=function() return now end
 date=function() return "08:40" end
 GameTooltip=make("Tooltip")
+GameTooltip.SetOwner=noop
+GameTooltip.AddDoubleLine=noop
+GameTooltip.AddLine=function(self,line) self.lines[#self.lines+1]=line end
+GameTooltip.lines={}
 SlashCmdList={}
 Enum={AuctionHouseSortOrder={Price=0}}
 C_CurrencyInfo={GetCoinTextureString=function(n) return tostring(n).."c" end}
@@ -239,6 +249,62 @@ event("AUCTION_HOUSE_CLOSED"); event("AUCTION_HOUSE_SHOW"); tab:Click()
 assert(row().result.total==nil)
 search:SetText("киккль"); assert(row().result.crate.questID)
 search:SetText("94237"); ready=false; scan:Click(); step(46); assert(timer.cancelled)
+local past=assert(ForeverCrateCostsHistory["EU/42/Horde/1454"])
+assert(#past==1 and past[1].items[8069][200]==2220 and past[1].items[writ][1]==530)
+assert(row().history.text:find("2750c",1,true) and not row().history.text:find("%",1,true))
+local function reopen()
+    root.Tabs[1]:Click()
+    event("AUCTION_HOUSE_CLOSED")
+    event("AUCTION_HOUSE_SHOW")
+    tab:Click()
+end
+local function scanOrder(unit, qty)
+    lots[8069]={{quantity=qty or 200,unitPrice=unit}}
+    scan:Click(); step()
+    event("COMMODITY_SEARCH_RESULTS_UPDATED",8069); step(); step()
+    event("ITEM_SEARCH_RESULTS_UPDATED",{itemID=writ}); step()
+    assert(timer.cancelled)
+end
+ready=true
+scanOrder(12)
+assert(row().history.text:find("+6,5%",1,true),"compare to the previous visit, excluding current")
+scanOrder(13)
+assert(#past==1 and row().history.text:find("+13,8%",1,true),"rescans are not extra visits")
+row():run("OnEnter")
+assert(table.concat(GameTooltip.lines," "):find("2220c",1,true),"per-material history tooltip")
+reopen()
+assert(#past==2 and past[2].items[8069][200]==2600)
+reopen(); assert(#past==2,"no scan, no history slot")
+scanOrder(1,199); reopen()
+assert(#past==3 and past[3].items[8069][200]==false)
+assert(row().history.text:find("2/7",1,true),"insufficient stock must not count as zero")
+zone=1434; reopen()
+assert(row().history.text=="","another auction zone has its own history")
+Auctionator={API={v1={GetAuctionPriceByItemID=function() return 750 end}}}
+reopen()
+assert(row().result.mat==150000)
+reopen()
+assert(ForeverCrateCostsHistory["EU/42/Horde/1434"]==nil,"cached estimates must not enter history")
+scanOrder(20)
+event("PLAYER_LOGOUT"); event("AUCTION_HOUSE_CLOSED")
+assert(#ForeverCrateCostsHistory["EU/42/Horde/1434"]==1,"logout commits the visit only once")
+local sample={53,51,55,40,57,48,56}
+local history={}
+for _,p in ipairs(sample) do M.closeVisit(history,{[2447]={[20]=p*20}},1) end
+local mean,n=M.historyMean(history,M.historyItemCost,2447,20)
+assert(n==7 and math.abs(mean-7200/7)<0.00001)
+assert(math.abs(100*(980-mean)/mean+4.7222222222)<0.00001)
+M.closeVisit(history,{[2447]={[20]=980}},8)
+assert(#history==7 and history[1].items[2447][20]==1020 and history[7].time==8)
+local crate={500,1,"test","test",{{100,2,"A","A"},{101,3,"B","B"}}}
+local prices={[500]={[1]=30},[100]={[2]=80}}
+assert(M.historyRowCost(prices,crate)==nil)
+prices[101]={[3]=false}
+assert(M.historyRowCost(prices,crate)==110 and M.historyRowCost(prices,crate,1)==80)
+prices[101][3]=75
+assert(M.historyRowCost(prices,crate)==105 and M.historyRowCost(prices,crate,nil,crate[5][1])==110)
+local compact=M.compactBook(2447,{commodity=true,lots={{20,40}}})
+assert(not compact.lots and M.quote(compact,20)==800 and not M.quote(compact,2000))
 local book={commodity=false,lots={{3,13},{3,14},{5,33}}}
 assert(M.quote(book,5)==27 and M.quote(book,1)==13 and M.quote(book,12)==nil)
 assert(book.quotes[5]==27 and book.quotes[12]==false)
@@ -258,4 +324,4 @@ for seed=1,40 do
         assert(M.quote(bs,need)==best)
     end
 end
-print("PASS: "..(lib and "LibAHTab" or "Blizzard native tabs")..", scanner lifecycle, both pagers, 200-shot order, 960 basket checks")
+print("PASS: "..(lib and "LibAHTab" or "Blizzard native tabs")..", scanner lifecycle, both pagers, visit history, 200-shot order, 960 basket checks")

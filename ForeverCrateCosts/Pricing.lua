@@ -36,7 +36,7 @@ function M.quote(book, need)
     if book.unit then return book.unit * need end
     book.quotes = book.quotes or {}
     local price = book.quotes[need]
-    if price == nil then
+    if price == nil and book.lots then
         price = checkout(book, need) or false
         book.quotes[need] = price
     end
