@@ -11,9 +11,8 @@ local function money(v, compact)
         if compact and g>=1000 then return (s+c>0 and "~" or "")..coinString(g*10000,11) end
         return coinString(v,11)
     end
-    local function coin(n,kind)
-        return n.."|TInterface\\MoneyFrame\\UI-"..kind.."Icon:11:11:0:0|t"
-    end
+    local suffix=ru and {Gold="з",Silver="с",Copper="м"} or {Gold="g",Silver="s",Copper="c"}
+    local function coin(n,kind) return n..suffix[kind].." " end
     if compact and g>=1000 then return (s+c>0 and "~" or "")..coin(g,"Gold") end
     if g>0 then return coin(g,"Gold")..coin(s,"Silver")..coin(c,"Copper") end
     if s>0 then return coin(s,"Silver").." "..coin(c,"Copper") end
@@ -23,6 +22,8 @@ local AH = C_AuctionHouse
 local frame = CreateFrame("Frame")
 local pane, content, tab, scan, filter, sourceButton, status, inner, scroll
 local widgets, books = {}, {}
+local diagnostics={renders=0,bagReads=0,renderMs=0,bagMs=0,cacheMs=0,enabled=false}
+local function clock() return debugprofilestop and debugprofilestop() or GetTime()*1000 end
 local sortBy, descending, query = "total", false, ""
 local expanded, headers = {}, {}
 local searchBox, bagButton, boxHeader, emptyState
@@ -39,38 +40,53 @@ local function bagAPI()
     return C_Container and C_Container.GetContainerNumSlots and C_Container.GetContainerItemInfo
 end
 local function readBags()
+    local started=diagnostics.enabled and clock()
     local idx=Enum and Enum.BagIndex
     local first=idx and idx.Backpack or 0
     local last=idx and (idx.ReagentBag or idx.Bag_4) or NUM_BAG_SLOTS or 4
     bags=M.bagCounts(C_Container,first,last,catalog)
+    if started then diagnostics.bagReads=diagnostics.bagReads+1; diagnostics.bagMs=diagnostics.bagMs+clock()-started end
+end
+function M.readBank()
+    M.bankCounts=nil
+    if not M.bankOpen or not bagAPI() then return end
+    local idx=Enum and Enum.BagIndex or {}
+    local totals={}
+    for _,k in ipairs({"Bank","BankBag_1","BankBag_2","BankBag_3","BankBag_4","BankBag_5","BankBag_6","BankBag_7","CharacterBankTab_1","CharacterBankTab_2","CharacterBankTab_3","CharacterBankTab_4","CharacterBankTab_5","CharacterBankTab_6"}) do
+        local id=idx[k]
+        if id and not totals[id] then totals[id]=true end
+    end
+    M.bankCounts={}
+    for id in pairs(totals) do
+        for slot=1,C_Container.GetContainerNumSlots(id) or 0 do
+            local item=C_Container.GetContainerItemInfo(id,slot)
+            if item and M.tracked[item.itemID] then M.bankCounts[item.itemID]=(M.bankCounts[item.itemID] or 0)+(item.stackCount or 1) end
+        end
+    end
 end
 local job, doneAt, ticker
 local cached = {}
 local cacheCount,cacheTotal = 0,0
 local mode = "live"
-local function cacheAPI()
-    local a=Auctionator
-    return a and a.API and a.API.v1 and a.API.v1.GetAuctionPriceByItemID
-end
+local cacheDirty=true
 local function readCache()
+    if not cacheDirty then return end
+    local started=diagnostics.enabled and clock()
     cached,cacheCount,cacheTotal={},0,0
-    local getter=cacheAPI()
-    if type(getter)~="function" then return end
     local seen={}
     local function add(id)
         if seen[id] then return end
         seen[id]=true
         cacheTotal=cacheTotal+1
-        local ok,v=pcall(getter,"ForeverCrateCosts",id)
-        if ok and type(v)=="number" and v>0 and v<math.huge then
-            cached[id]={unit=v}
-            cacheCount=cacheCount+1
-        end
+        cached[id]=M.auctionator.price(id)
+        if cached[id] then cacheCount=cacheCount+1 end
     end
-    for _,crate in ipairs(catalog) do
-        if not crate.bound then add(crate[1]) end
-        for _,opt in ipairs(crate[5]) do add(opt[1]) end
+    for _,entry in ipairs(catalog) do
+        if not entry.bound then add(entry[1]) end
+        for _,option in ipairs(entry[5]) do add(option[1]) end
     end
+    cacheDirty=false
+    if started then diagnostics.cacheMs=diagnostics.cacheMs+clock()-started end
 end
 local function data()
     return mode=="cache" and cached or books
@@ -100,21 +116,10 @@ end
 local visits, observations = {}, {}
 local market
 local function openHistory()
-    if market then return end
-    local realm=GetRealmID()
-    local faction=UnitFactionGroup("player")
-    local zone=C_Map.GetBestMapForUnit("player")
-    local region=GetCurrentRegionName()
-    if not region or not realm or realm<=0 or not faction or not zone then return end
-    market=table.concat({region,realm,faction,zone},"/")
-    ForeverCrateCostsHistory=ForeverCrateCostsHistory or {}
-    visits=ForeverCrateCostsHistory[market] or {}
+    market=M.marketKey()
+    visits=market and M.storage().markets[market] or {}
 end
 local function closeHistory()
-    if market and next(observations) then
-        M.closeVisit(visits,observations,GetServerTime())
-        ForeverCrateCostsHistory[market]=visits
-    end
     market,visits,observations=nil,{},{}
 end
 local function meanText(mean,count,current)
@@ -131,18 +136,16 @@ local function meanText(mean,count,current)
 end
 local function rowHistory(row,option)
     local selection=option and option.opt
-    local mean,count=M.historyMean(visits,M.historyRowCost,row.crate,row.owned,selection)
-    local liveTotal
-    if mode=="live" then
-        liveTotal=M.historyRowCost(observations,row.crate,row.owned,selection)
-        -- The current display can be incomplete after a refresh or timeout.
-        if option then
-            if not option.price or not row.box or liveTotal~=row.box+option.price then liveTotal=nil end
-        elseif not row.all or liveTotal~=row.total then liveTotal=nil end
-    end
-    return meanText(mean,count,liveTotal)
+    local source=mode=="live" and "targeted" or "auctionator"
+    local stats=M.scanStats(visits,source,M.historyRowCost,row.crate,nil,selection)
+    return meanText(stats.mean,stats.count,stats.last)
 end
 
+local function itemAverage(id,q)
+    local stats=M.scanStats(visits,mode=="live" and "targeted" or "auctionator",M.historyItemCost,id,q)
+    return stats.mean,stats.count
+end
+local states=ru and {current="сегодня",stale="устаревшая",undated="возраст неизвестен"} or {current="today",stale="stale",undated="unknown age"}
 local function tooltip(w)
     local row = w.result
     if not row then return end
@@ -159,9 +162,24 @@ local function tooltip(w)
     end
     if not row.owned and not row.crate.bound then
         local box=data()[row.crate[1]]
-        local mean,count=M.historyMean(visits,M.historyItemCost,row.crate[1],1)
+        local mean,count=itemAverage(row.crate[1],1)
         local comparison=meanText(mean,count,mode=="live" and box and not box.uncertain and row.box)
         if comparison then GameTooltip:AddLine("    "..comparison,.83,.88,.92,true) end
+    end
+    local selection=w.option
+    local full=selection and selection.market or row.market
+    local missing=selection and selection.shortfall or row.shortfall
+    GameTooltip:AddLine(T("Полная стоимость: ","Full value: ")..money(full))
+    GameTooltip:AddLine(T("Докупить: ","To buy: ")..money(missing))
+    if full and missing then GameTooltip:AddLine(T("Экономия на покупке: ","Purchase saving: ")..money(math.max(0,full-missing))) end
+    GameTooltip:AddLine(T("В сумках / можно сдать: ","Owned / ready to turn in: ")..row.haveBox.." / "..row.ready)
+    local bank=M.bankCounts and M.bankCounts[row.crate[1]]
+    if bank then GameTooltip:AddLine(T("В банке: ","Bank: ")..bank) end
+    local stats=M.scanStats(visits,mode=="live" and "targeted" or "auctionator",M.historyRowCost,row.crate,nil,selection and selection.opt)
+    if stats.count>0 then
+        GameTooltip:AddLine(T("Медиана / мин. / макс.: ","Median / min / max: ")..money(stats.median).." / "..money(stats.min).." / "..money(stats.max))
+        GameTooltip:AddLine(T("Обновлено: ","Updated: ")..date("%d.%m %H:%M",stats.time))
+        if stats.delta then GameTooltip:AddLine(T("Изменение: ","Change: ")..(stats.delta<0 and "-" or "+")..money(math.abs(stats.delta))) end
     end
     local currentTotal=row.total
     if w.option then currentTotal=row.box and w.option.price and row.box+w.option.price end
@@ -174,10 +192,19 @@ local function tooltip(w)
     for _,opt in ipairs(options) do
         local book=data()[opt[1]]
         local p=M.quote(book,opt[2])
+        local held=bags[opt[1]] or 0
+        local bankHeld=M.bankCounts and M.bankCounts[opt[1]]
+        GameTooltip:AddLine(name(opt)..T(" · есть "," · owned ")..held..T(", нужно ещё ",", missing ")..math.max(0,opt[2]-held)..(bankHeld and T(", банк ",", bank ")..bankHeld or ""))
+        if book and book.state then GameTooltip:AddLine((states[book.state] or book.state)..(book.age and " · "..book.age..T(" дн."," d") or "")) end
+        if not p then
+            local prior=M.scanStats(visits,"auctionator",M.historyItemCost,opt[1],opt[2])
+            if prior.last then GameTooltip:AddLine(T("Историческая оценка: ","Historical estimate: ")..money(prior.last)) end
+            if opt[1]==2447 then GameTooltip:AddLine(T("Торговец, за штуку: ","Vendor, per unit: ")..money(40)) end
+        end
         local missing=book and book.uncertain and T("часть лотов не учтена","some lots excluded") or mode=="cache" and T("нет сохранённой цены","no cached price") or book and T("не хватает лотов","insufficient stock") or T("не проверено","not checked")
         local stamp=book and book.time and ("  ("..book.time..")") or ""
         GameTooltip:AddDoubleLine(labelOpt(opt),p and money(p)..(book.uncertain and "*" or "")..stamp or missing,1,1,1,.8,.9,.85)
-        local mean,count=M.historyMean(visits,M.historyItemCost,opt[1],opt[2])
+        local mean,count=itemAverage(opt[1],opt[2])
         local current=mode=="live" and book and not book.uncertain and p
         local history=meanText(mean,count,current)
         if history then GameTooltip:AddLine("    "..history,.83,.88,.92,true) end
@@ -231,7 +258,7 @@ local function drawRows(offset)
             w.shade:SetAllPoints()
             w.toggle=button(w,"+",21,4,-2,function()
                 local r=w.result
-                if sortBy=="name" and r and not w.option then
+                if r and not w.option then
                     local id=r.crate[1]
                     expanded[id]=not expanded[id]
                     render()
@@ -274,9 +301,10 @@ local function drawRows(offset)
             w.b:SetText("    "..labelOpt(option.opt))
             w.d:SetText(amount(option.price))
             local total=row.box and option.price and row.box+option.price or nil
-            w.e:SetText(amount(total))
+            w.e:SetText(amount(option.market))
+            w.c:SetText(money(option.shortfall,true))
         else
-            if sortBy=="name" and not quests() then
+            if #row.options>1 then
                 w.toggle:SetText(expanded[row.crate[1]] and "−" or "+"); w.toggle:Show()
             else w.toggle:Hide() end
             w.shade:SetColorTexture(.56,.53,.46,i%2==0 and .09 or .025)
@@ -291,9 +319,9 @@ local function drawRows(offset)
             else
                 w.b:SetText(row.allMat and mode=="live" and T("Нет лотов","No stock") or "")
             end
-            w.c:SetText(row.owned and "×"..row.owned or row.crate.bound and T("Персональный","Soulbound") or money(row.box,true))
+            w.c:SetText(money(row.shortfall,true))
             w.d:SetText(amount(row.mat,not row.allMat))
-            w.e:SetText(amount(row.total,not row.all))
+            w.e:SetText(amount(row.market,not row.all))
         end
         w:Show()
     end
@@ -301,6 +329,10 @@ local function drawRows(offset)
 end
 render=function()
     if not pane or not pane:IsVisible() then return end
+    local started=diagnostics.enabled and clock()
+    local settings=M.storage().settings
+    settings.sort,settings.desc,settings.level,settings.bags=sortBy,descending,levelOnly,bagsOnly
+    settings.expanded=expanded
     for dataset,b in pairs(sections) do
         b:SetEnabled(not job and dataset~=catalog)
     end
@@ -310,12 +342,12 @@ render=function()
         or T("Наведи курсор на ящик, чтобы увидеть цены всех наборов.  * Данные неполные.","Hover over a crate for bundle prices.  * Incomplete data."))
     bagButton:SetText(bagsOnly and T("Только сумки","Bags only") or T("В сумках","In bags"))
     bagButton:SetEnabled(not job and not not bagAPI())
-    boxHeader:SetText(bagsOnly and T("В сумках","In bags") or entryLabel())
+    boxHeader:SetText(T("Докупить","To buy"))
     filter:SetEnabled(not job and not bagsOnly)
     filter:SetText(levelOnly and T("Мой уровень","My level") or T("Все уровни","All levels"))
     scan:SetText(job and T("Остановить","Stop") or T("Обновить цены","Refresh prices"))
     sourceButton:SetText(mode=="cache" and "[Auctionator]" or "Auctionator")
-    sourceButton:SetEnabled(not job and type(cacheAPI())=="function")
+    sourceButton:SetEnabled(not job and M.auctionator.available())
     if mode=="cache" then
         status:SetText(string.format(T("Auctionator: %d / %d цен. Оценка по сохранённым ценам.",
             "Auctionator: %d / %d prices. Cached estimates; stock not checked."),cacheCount,cacheTotal))
@@ -331,7 +363,7 @@ render=function()
     for id,h in pairs(headers) do
         h:SetText(h.label..(id==sortBy and (descending and " |TInterface\\Buttons\\Arrow-Down-Down:10|t" or " |TInterface\\Buttons\\Arrow-Up-Up:10|t") or ""))
     end
-    local rows=M.visible(M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil),expanded,sortBy)
+    local rows=M.visible(M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags),expanded,sortBy)
     emptyState:SetShown(#rows==0)
     emptyState:SetText(bagsOnly and next(bags)==nil and T("В сумках нет предметов из этого списка.",
         "No items from this list in your bags.") or T("Нет совпадений.","No matching entries."))
@@ -342,6 +374,7 @@ render=function()
     local max=scroll:GetVerticalScrollRange()
     if max and scroll:GetVerticalScroll()>max then scroll:SetVerticalScroll(max) end
     drawRows(scroll:GetVerticalScroll())
+    if started then diagnostics.renders=diagnostics.renders+1; diagnostics.renderMs=diagnostics.renderMs+clock()-started end
 
 end
 local function stop()
@@ -368,7 +401,15 @@ local function advance(missed)
     job.i=job.i+1
     job.retried,job.kind,job.mark,job.wait,job.page=nil,nil,nil,nil,0
     job.lastPhase=GetTime()
-    if not job.ids[job.i] then stop() else render() end
+    if not job.ids[job.i] then
+        if job.missed==0 and market and next(observations) then
+            local store=M.storage()
+            store.sequence=store.sequence+1
+            M.recordScan(market,"targeted/"..store.sequence,"targeted",observations,GetServerTime())
+            openHistory()
+        end
+        stop()
+    else render() end
 end
 local function receive(kind, key)
     if not job or not job.wait then return end
@@ -430,7 +471,11 @@ local function saveBook(id)
     local book=M.compactBook(id,{commodity=isCommodity,lots=lots,uncertain=uncertain,time=date("%H:%M")})
     books[id]=book
     if market then
-        if uncertain then observations[id]=nil else observations[id]=book.quotes end
+        if not uncertain then
+            local q={[1]=book.quotes[1]}
+            for amount in pairs(M.quantities[id]) do q[amount]=book.quotes[amount] end
+            observations[id]=q
+        end
     end
     if #lots>0 then job.priced=job.priced+1 end
     return true
@@ -494,12 +539,12 @@ local function start()
     if not AH or not AH.SendSearchQuery or not AH.SendSellSearchQuery or not AH.GetItemKeyInfo or not AH.MakeItemKey then
         status:SetText(T("Нет подходящего API аукциона.","The auction API is unavailable.")); return
     end
-    if bagsOnly then readBags() end
+    readBags()
     local ids,seen={},{}
     local function add(id)
         if not seen[id] then ids[#ids+1]=id; seen[id]=true end
     end
-    local rows=M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil)
+    local rows=M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags)
     for _,row in ipairs(rows) do
         for _,opt in ipairs(row.crate[5]) do add(opt[1]) end
         if not bagsOnly and not row.crate.bound then add(row.crate[1]) end
@@ -510,6 +555,7 @@ local function start()
     end
     openHistory()
     mode="live"
+    observations={}
     doneAt=nil
     -- Refresh only this filter. An unanswered request must not show a stale quote.
     for _,id in ipairs(ids) do books[id]=nil end
@@ -530,10 +576,11 @@ local function buildPane()
         if job or catalog==dataset then return end
         snapshots[catalog]={books=books,doneAt=doneAt}
         catalog=dataset
+        cacheDirty=true
         local state=snapshots[catalog] or {}
         books,doneAt=state.books or {},state.doneAt
         if mode=="cache" then readCache() end
-        if bagsOnly then readBags() end
+        readBags()
         searchBox:SetText("")
         scroll:SetVerticalScroll(0)
         render()
@@ -548,7 +595,7 @@ local function buildPane()
             sortBy,descending="fill",false
             readBags()
         else
-            sortBy,descending=prevSort,prevDesc
+            sortBy,descending=prevSort or "total",prevDesc or false
         end
         scroll:SetVerticalScroll(0)
         render()
@@ -635,13 +682,19 @@ local function make()
     pane:SetPoint("BOTTOMRIGHT",root.AuctionsFrame,"BOTTOMRIGHT")
 
     pane:SetScript("OnShow",function()
+        local settings=M.storage().settings
+        sortBy=({name=true,fill=true,total=true})[settings.sort] and settings.sort or sortBy
+        descending=settings.desc==true
+        bagsOnly=settings.bags==true and not not bagAPI()
+        levelOnly=settings.level==true
+        expanded=type(settings.expanded)=="table" and settings.expanded or expanded
         openHistory()
         if not content then buildPane() end
-        if type(cacheAPI())=="function" then
+        if M.auctionator.available() then
             if mode=="cache" or not doneAt then readCache() end
             if not doneAt and cacheCount>0 then mode="cache" end
         elseif mode=="cache" then mode="live" end
-        if bagsOnly then readBags() end
+        readBags()
         render()
     end)
     pane:SetScript("OnHide",function()
@@ -664,7 +717,9 @@ local function make()
         tab=CreateFrame("Button","ForeverCrateCostsTab",root,"AuctionHouseFrameDisplayModeTabTemplate")
         tab.displayMode=displayMode
         tab:SetText(title)
-        local index=#root.Tabs
+        local index
+        for i,button in ipairs(root.Tabs) do if button==tab then index=i; break end end
+        if not index then index=#root.Tabs+1; root.Tabs[index]=tab end
         root.tabsForDisplayMode[displayMode]=index
         tab:SetID(index)
         PanelTemplates_SetNumTabs(root,index)
@@ -679,7 +734,37 @@ local function make()
     end
 end
 SLASH_FOREVERCRATECOSTS1="/fcc"
-SlashCmdList.FOREVERCRATECOSTS=function()
+local function diagnosticReport()
+    local get=C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
+    local build=GetBuildInfo and {GetBuildInfo()} or {}
+    local ids,totalBags=0,0
+    for _,n in pairs(bags) do ids=ids+1;totalBags=totalBags+n end
+    local memAPI=C_AddOns or {}
+    local update=memAPI.UpdateAddOnMemoryUsage or UpdateAddOnMemoryUsage
+    local memory=memAPI.GetAddOnMemoryUsage or GetAddOnMemoryUsage
+    if update then update() end
+    local a=M.auctionator
+    local report={addon=get and get("ForeverCrateCosts","Version"),client=build[1],build=build[2],
+        auctionator=get and get("Auctionator","Version"),api=not not a.available(),dbEvent=a.public==true,
+        scanEvent=a.listener~=nil,bagAPI=not not bagAPI(),tab=tab~=nil,visible=pane and pane:IsVisible() or false,
+        cached=cacheCount,requested=cacheTotal,bagItems=ids,bagUnits=totalBags,history=#visits,
+        memoryKiB=memory and memory("ForeverCrateCosts"),priceReads=a.reads,updates=a.updates,
+        errors=a.errors,warning=M.storageWarning or (doneAt and doneAt.issue),timings=diagnostics,
+        sample={},bags={},source=mode}
+    for _,id in ipairs({2447,12359,8069}) do
+        report.sample[id]=M.quote(data()[id],1)
+        report.bags[id]=bags[id]
+    end
+    M.storage().diagnostic=report
+    return report
+end
+SlashCmdList.FOREVERCRATECOSTS=function(args)
+    if args=="diag" or args=="diag off" then
+        diagnostics.enabled=args=="diag"
+        local r=diagnosticReport()
+        print("FCC · "..(r.addon or "?").." · "..r.cached.."/"..r.requested.." · "..r.history..T(" снимков. Отчёт: ForeverCrateCostsDB.diagnostic"," scans. Report: ForeverCrateCostsDB.diagnostic"))
+        return
+    end
     if AuctionHouseFrame and AuctionHouseFrame:IsShown() then
         make()
         if pane:IsVisible() then
@@ -692,18 +777,35 @@ SlashCmdList.FOREVERCRATECOSTS=function()
     end
 end
 local events = {
-    AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, PLAYER_LOGOUT=true, BAG_UPDATE_DELAYED=true,
+    ADDON_LOADED=true, PLAYER_LOGIN=true, BANKFRAME_OPENED=true, BANKFRAME_CLOSED=true, AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, PLAYER_LOGOUT=true, BAG_UPDATE_DELAYED=true,
     COMMODITY_SEARCH_RESULTS_ADDED="commodity", COMMODITY_SEARCH_RESULTS_UPDATED="commodity",
     ITEM_SEARCH_RESULTS_ADDED="item", ITEM_SEARCH_RESULTS_UPDATED="item",
 }
 for ev in pairs(events) do frame:RegisterEvent(ev) end
 frame:SetScript("OnEvent",function(_,ev,key)
-    if ev=="AUCTION_HOUSE_SHOW" then C_Timer.After(0,make)
+    local function updated()
+        cacheDirty=true
+        if pane and pane:IsVisible() and mode=="cache" and not M.refreshPending then
+            M.refreshPending=true
+            C_Timer.After(0,function()
+                M.refreshPending=false
+                if pane and pane:IsVisible() and mode=="cache" then readCache(); openHistory(); render() end
+            end)
+        end
+    end
+    if ev=="ADDON_LOADED" or ev=="PLAYER_LOGIN" then
+        if ev=="PLAYER_LOGIN" or key=="Auctionator" or key=="ForeverCrateCosts" then M.auctionator.attach(updated) end
+    elseif ev=="AUCTION_HOUSE_SHOW" then M.auctionator.attach(updated); C_Timer.After(0,make)
+    elseif ev=="BANKFRAME_OPENED" or ev=="BANKFRAME_CLOSED" then
+        M.bankOpen=ev=="BANKFRAME_OPENED"
+        M.readBank()
     elseif ev=="AUCTION_HOUSE_CLOSED" or ev=="PLAYER_LOGOUT" then
         closeHistory()
         if job then stop() end
         books,doneAt,snapshots={},nil,{}
+        cacheDirty=true
     elseif ev=="BAG_UPDATE_DELAYED" then
-        if bagsOnly and pane and pane:IsVisible() then readBags(); render() end
+        if M.bankOpen then M.readBank() end
+        if pane and pane:IsVisible() then readBags(); render() end
     else receive(events[ev],key) end
 end)

@@ -1,4 +1,8 @@
 local _, M = ...
+M.tracked={}
+for _,group in ipairs({M.crates,M.quests}) do
+    for _,entry in ipairs(group) do M.tracked[entry[1]]=true; for _,opt in ipairs(entry[5]) do M.tracked[opt[1]]=true end end
+end
 local db
 local function number(v) return type(v)=="number" and v>=0 and v<math.huge end
 local function valid(record)

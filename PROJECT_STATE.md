@@ -31,3 +31,5 @@ Added a binary-safe offline reader/validator/export/diff and a six-ID anonymized
 Reconciled the existing reference archive into an ID-indexed machine-readable view with all 190 catalogue entries, 434 unique items and 436 relationships. Automated checks compare every entry to the live Lua tables. Unverified vendor offers remain null. Next: live snapshot and ownership integration.
 
 Added source-separated scan statistics, bounded saves, a tracked-ID Auctionator full-scan listener, per-quantity checkout for owned inputs and an atomic shared-resource allocator. Native tab hookup and UI integration are the next checkpoint. Auctionator per-unit fractional estimates use a conservative ceiling in copper.
+
+Runtime now commits targeted scans on completion, discards interrupted observations, reacts to Auctionator updates, and renders independent full and shortfall costs. Inventory events refresh visible material counts; bank counts are separate. Added /fcc diag, source-aware statistics, settings and a native-tab registry fallback. Adapted visit assertions to per-scan semantics; CI is the next check.
