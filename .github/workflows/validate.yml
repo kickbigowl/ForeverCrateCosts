@@ -11,6 +11,13 @@ jobs:
       - run: python3 tools/validation/dependencies.py "$RUNNER_TEMP/forever-test"
       - run: python3 tools/auctionator/source_contract.py "$RUNNER_TEMP/forever-test/Auctionator"
       - run: python3 tools/validation/catalog.py
+      - run: |
+          python3 -m pip install -r tools/auctionator/requirements.txt
+          python3 -m unittest discover -s tests/unit
+          python3 tools/validation/synthetic.py --out "$RUNNER_TEMP/snapshots.json"
+          cmp "$RUNNER_TEMP/snapshots.json" data/synthetic/snapshots.json
+          lua5.1 tests/regression/market.lua
+          lua5.1 tools/benchmarks/market.lua
       - name: Validate Lua and native tab
         run: |
           find ForeverCrateCosts -name '*.lua' -exec luac5.1 -p '{}' +

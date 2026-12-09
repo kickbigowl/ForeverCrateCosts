@@ -33,3 +33,5 @@ Reconciled the existing reference archive into an ID-indexed machine-readable vi
 Added source-separated scan statistics, bounded saves, a tracked-ID Auctionator full-scan listener, per-quantity checkout for owned inputs and an atomic shared-resource allocator. Native tab hookup and UI integration are the next checkpoint. Auctionator per-unit fractional estimates use a conservative ceiling in copper.
 
 Runtime now commits targeted scans on completion, discards interrupted observations, reacts to Auctionator updates, and renders independent full and shortfall costs. Inventory events refresh visible material counts; bank counts are separate. Added /fcc diag, source-aware statistics, settings and a native-tab registry fallback. Adapted visit assertions to per-scan semantics; CI is the next check.
+
+Added payload/corruption/allocation regressions, decoder fixtures, 10 reproducible synthetic snapshots for all 434 items and 12 scenario presets. Timed Lua batches at 1k/10k/50k are now part of CI. Next: interactive offline preview and installation artifact.
