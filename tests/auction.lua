@@ -54,6 +54,8 @@ function widget:SetEnabled(v) self.disabled=not v end
 function widget:Click() if not self.disabled then self:run("OnClick") end end
 function widget:SetTitle(s) self.title=s end
 function widget:GetHeight() return self.height or 328 end
+function widget:SetTexture(v) self.texture=v end
+function widget:GetFrameLevel() return 5 end
 function widget:SetHeight(h) self.height=h end
 function widget:SetWidth(w) self.width=w end
 function widget:SetSize(w,h) self.width,self.height=w,h end
@@ -61,7 +63,7 @@ function widget:SetVerticalScroll(y) self.offset=y; self:run("OnVerticalScroll",
 function widget:GetVerticalScroll() return self.offset or 0 end
 function widget:GetVerticalScrollRange() return 10000 end
 function widget:SetMaxLines(n) self.maxLines=n end
-for _,k in ipairs({"SetWordWrap","SetJustifyH","SetColorTexture","SetTextColor","SetHighlightTexture",
+for _,k in ipairs({"SetFrameLevel","EnableMouse","SetWordWrap","SetJustifyH","SetColorTexture","SetTextColor","SetHighlightTexture",
     "SetAllPoints","SetScrollChild","SetAutoFocus","SetMaxLetters","SetID","RegisterEvent","ClearFocus",
     "UpdateScrollChildRect","SetHitRectInsets"}) do widget[k]=noop end
 function CreateFrame(kind,id,parent,template)
@@ -135,7 +137,7 @@ GameTooltip.AddDoubleLine=noop
 GameTooltip.AddLine=function(self,line) self.lines[#self.lines+1]=line end
 GameTooltip.lines={}
 SlashCmdList={}
-Enum={AuctionHouseSortOrder={Price=0}}
+Enum={AuctionHouseSortOrder={Price=0,Buyout=4}}
 C_CurrencyInfo={GetCoinTextureString=function(n) return tostring(n).."c" end}
 C_Timer={After=function(_,f) f() end, NewTicker=function(_,f)
     assert(not timer or timer.cancelled,"more than one active ticker")
@@ -146,9 +148,14 @@ local function step(dt) now=now+(dt or 1); assert(not timer.cancelled); timer.ru
 local requests, pages={},{}
 local lots, complete, equipment={}, {}, {[5540]=true}
 local ready=true
+local keysReady=false
+local cacheLoads=0
+local hasResults=true
+C_Item={GetItemIconByID=function(id) return 100000+id end,
+    RequestLoadItemDataByID=function(id) assert(id==8069); cacheLoads=cacheLoads+1 end}
 local function sender(name)
     return function(k,sorts,separate)
-        assert(separate and sorts[1].sortOrder==0 and not sorts[1].reverseSort)
+        assert(keysReady and separate and sorts[1].sortOrder==(k.itemID==8069 and 0 or 4) and not sorts[1].reverseSort)
         requests[#requests+1]={id=k.itemID,name=name}
     end
 end
@@ -156,7 +163,10 @@ local function id(k) return type(k)=="table" and k.itemID or k end
 local function more(k) pages[#pages+1]=id(k); return false end
 C_AuctionHouse={
     MakeItemKey=function(i) return {itemID=i,itemLevel=0,itemSuffix=0,battlePetSpeciesID=0} end,
-    GetItemKeyInfo=function(k) return {isEquipment=equipment[k.itemID]} end,
+    GetItemKeyInfo=function(k)
+        if keysReady then return {isEquipment=equipment[k.itemID],isCommodity=k.itemID==8069} end
+    end,
+    HasSearchResults=function() return hasResults end,
     SendSearchQuery=sender("search"), SendSellSearchQuery=sender("sell"),
     IsThrottledMessageSystemReady=function() return ready end,
     RequestMoreCommoditySearchResults=more, RequestMoreItemSearchResults=more,
@@ -189,9 +199,11 @@ local function row()
 end
 button("Задания"):Click()
 search:SetText("94237")
-assert(row().result.crate.questID==94237 and row().a.font=="GameFontHighlight" and row().a.maxLines==2)
+assert(row().result.crate.questID==94237 and row().a.font=="GameFontHighlight" and row().itemIcon.texture==364037 and row().goodsIcon.texture==108069)
 local scan=button("Обновить цены")
-scan:Click(); step()
+scan:Click(); step(); step()
+assert(#requests==0 and cacheLoads==1 and not timer.cancelled,"cold key must load before sending")
+keysReady=true; step()
 assert(requests[1].id==8069 and requests[1].name=="search")
 tab:Click()
 assert(not timer.cancelled)
@@ -302,6 +314,27 @@ scanOrder(20)
 assert(requests[#requests].id==writ and row().result.haveBox==1)
 assert(row().result.market==4530 and row().result.shortfall==3000)
 assert(row().e:GetText()=="4530c" and row().c:GetText()=="3000c")
+-- An update can precede usable search results. Retry the same item before paging.
+hasResults=false
+scan:Click(); step()
+local sent=#requests
+event("COMMODITY_SEARCH_RESULTS_UPDATED",8069); step()
+assert(#requests==sent+1 and requests[#requests].id==8069)
+hasResults=true
+event("COMMODITY_SEARCH_RESULTS_UPDATED",8069); step(); step()
+event("ITEM_SEARCH_RESULTS_UPDATED",{itemID=writ}); step()
+assert(timer.cancelled and row().result.market==4530)
+-- A missing key times out without sending bogus auction queries or writing history.
+local originalKeyInfo=C_AuctionHouse.GetItemKeyInfo
+C_AuctionHouse.GetItemKeyInfo=function(k)
+    if k.itemID~=8069 then return originalKeyInfo(k) end
+end
+local beforeMiss=#requests
+scan:Click(); step(); step(16); step()
+assert(#requests==beforeMiss+1 and requests[#requests].id==writ)
+event("ITEM_SEARCH_RESULTS_UPDATED",{itemID=writ}); step()
+assert(timer.cancelled and row().result.market==nil)
+C_AuctionHouse.GetItemKeyInfo=originalKeyInfo
 -- Seven snapshots in the existing SavedVariables format, written by 1.5.0.
 local history={}
 for i,p in ipairs({53,51,55,40,57,48,56}) do

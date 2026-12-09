@@ -2,6 +2,16 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Forever Crate Costs · Аукцион</title>
 <style>
 :root{color-scheme:dark;font:16px "Trebuchet MS",Arial,sans-serif;background:#191714;color:#eae0cb}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,4vw,70px)}main{max-width:1120px;margin:auto;background:#231f1a;border:1px solid #78654a;box-shadow:0 12px 50px #100f0d}header,section,footer{padding:18px 22px}header{border-bottom:1px solid #69573b;background:#302920;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:normal clamp(23px,3vw,34px) Georgia,serif;color:#f6d794;margin:0}header small,footer,.muted{color:#c3b9a6}nav,.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{padding:12px 22px 0}button,select,input{font:inherit;color:inherit;background:#302b24;border:1px solid #61584b;border-radius:3px;padding:6px 10px}button{cursor:pointer}button.active,button:hover{background:#534333;color:#ffe4a3;border-color:#a88b58}input[type=search]{flex:1;min-width:11em}input[type=number]{width:6em}label{display:inline-flex;align-items:center;gap:6px}.board{overflow:auto;max-height:60vh;border-block:1px solid #615642}.board table{width:100%;border-collapse:collapse;min-width:690px}thead{position:sticky;top:0;background:#342d24;z-index:1}th,td{text-align:right;padding:8px 11px;border-bottom:1px solid #3e372d;font-variant-numeric:tabular-nums}th{color:#e5c987;font-weight:600}th:first-child,td:first-child{text-align:left}td:first-child{width:41%}td button{border:0;background:transparent;text-align:left;color:#f0d5a0;padding:3px}tr:nth-child(even){background:#29241e}td.detail{text-align:left;background:#1f1d19;padding:16px 24px}.detail label{margin:4px 12px 4px 0}.detail p{margin:7px 0}.up{color:#ffb19b}.down{color:#9ed79b}.gold{color:#efc567}.silver{color:#d8dfe5}.copper{color:#de9d78}.history{font-size:.92em;line-height:1.55}.history span{display:inline-block;margin:2px 6px 2px 0}.toolbar{margin-bottom:12px}#summary{margin:0;font-size:.9em}footer{font-size:.85em}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f4d18c} @media(max-width:600px){section,header,footer{padding:12px}nav{padding:12px 12px 0}header{align-items:flex-start;flex-direction:column}}
+
+:root{font:14px "Trebuchet MS",Arial,sans-serif;background:#191817;color:#d4d1cb}
+main{background:#242321;border:1px solid #625b50;border-radius:4px}header{background:#282622;padding:13px 20px}h1{font-size:23px}
+nav,section{padding:10px 15px}nav{padding-bottom:0}button,select{background:linear-gradient(#33312e,#22211f);border:1px solid #5b5751;color:#dedbd4;padding:3px 8px}button.active{background:#292723;color:#ffdd85;border-color:#938163}
+.board{background:#201f1d;border:1px solid #534e46;border-radius:3px;margin:0 12px;max-height:62vh}
+th{background:linear-gradient(#33312f,#232220);color:#e6e3dd;border:1px solid #5b5751;font-weight:400;padding:4px 8px;white-space:nowrap}
+td{padding:2px 8px;height:24px;border:0}td:first-child{width:29%}th:nth-child(2),td:nth-child(2){text-align:left}tr:nth-child(even){background:rgba(255,255,255,.015)}tbody tr:hover{background:#34322d}
+td button{color:#e1ded7;padding:0;border:0;background:transparent}td button:hover{background:transparent}
+.item-icon{display:inline-block;width:18px;height:18px;background-image:url(data:image/webp;base64,__FCC_ATLAS__);vertical-align:middle;box-shadow:0 0 0 1px #111;margin:0 6px 0 1px}
+.goods{white-space:nowrap}.detail{border-top:1px solid #464139}
 </style>
 <main><header><h1>Аукционный дом</h1><small>Forever Crate Costs · предпросмотр</small></header>
 <nav aria-label="Раздел"><button id="crates" class="active">Ящики</button><button id="quests">Задания</button></nav>
@@ -9,7 +19,7 @@
 <label>Цены <select id="source"><option value="synthetic">Синтетические</option><option value="real">Реальные</option></select></label>
 <label>Сортировка <select id="sort"><option value="full">Полная стоимость</option><option value="missing">Докупить</option><option value="name">Название</option></select></label><button id="direction" aria-label="Направление сортировки">↑</button>
 <label><input type="checkbox" id="owned">В сумках</label></div><p id="summary" class="muted" aria-live="polite"></p></section>
-<div class="board"><table><thead><tr><th>Название</th><th>Можно сдать</th><th>Докупить</th><th>Полная цена</th><th>К средней</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="board"><table><thead><tr><th>Предмет</th><th>Что сдать</th><th>Можно сдать</th><th>Докупить</th><th>Полная цена</th><th>К средней</th></tr></thead><tbody id="rows"></tbody></table></div>
 <footer>Изменения сумок действуют только в предпросмотре. Все суммы указаны за одну сдачу.</footer></main>
 <script type="application/json" id="dataset">__FCC_DATA__</script>
 <script>
@@ -35,6 +45,10 @@ function info(id,e,s){
  opt:picked?.i??best("full")?.i??0,ready:e.options.length?Math.min(have(id),e.options.reduce((n,[k,q])=>n+Math.floor(have(k)/q),0)):have(id)}
 }
 function label(id){return names[id]?.ru??id}
+function icon(id){
+ const slot=D.iconSlots[id];
+ return Number.isInteger(slot)?'<span aria-hidden="true" class="item-icon" style="background-position:'+(-18*(slot%16))+'px '+(-18*Math.floor(slot/16))+'px"></span>':'';
+}
 function selector(item,value){return '<label>'+esc(label(item))+' в сумках <input inputmode="numeric" min="0" max="999999" type="number" data-item="'+item+'" value="'+value+'"></label>'}
 function render(){
  const real=$("source").value==="real",scans=D.synthetic.scans,last=scans[scans.length-1],query=fold($("search").value).trim(),sort=$("sort").value;
@@ -44,16 +58,18 @@ function render(){
  $("rows").innerHTML=rows.map(({id,e,full,missing,ready,opt})=>{
  const series=real?[]:scans.map(s=>info(id,e,s).full),valid=series.filter(p=>p!=null),mean=valid.length?valid.reduce((a,b)=>a+b)/valid.length:null;
  const pct=full!=null&&mean?100*(full-mean)/mean:null;
- let row='<tr><td><button data-toggle="'+id+'" aria-expanded="'+expanded.has(id)+'">'+(expanded.has(id)?"▾ ":"▸ ")+esc(label(id))+'</button></td><td>'+ready+'</td><td>'+money(missing)+'</td><td>'+money(full)+'</td><td class="'+(pct>0?"up":"down")+'">'+(pct==null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%")+'</td></tr>';
+ const variant=e.options[opt];
+ const goods=variant?icon(variant[0])+esc(label(variant[0]))+' ×'+variant[1]:(e.bound?icon(id)+esc(label(id)):'—');
+ let row='<tr><td><button data-toggle="'+id+'" aria-expanded="'+expanded.has(id)+'">'+(expanded.has(id)?"▾ ":"▸ ")+icon(id)+esc(label(id))+'</button></td><td class="goods">'+goods+'</td><td>'+ready+'</td><td>'+money(missing)+'</td><td>'+money(full)+'</td><td class="'+(pct>0?"up":"down")+'">'+(pct==null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%")+'</td></tr>';
  if(!expanded.has(id))return row;
- const variant=e.options[opt], sel=selections.get(id),options=e.options.map(([k,q],i)=>'<option value="'+i+'" '+(sel===i?"selected":"")+'>'+esc(label(k))+' × '+q+'</option>').join("");
- row+='<tr><td colspan="5" class="detail">'+(options?'<label>Вариант <select data-variant="'+id+'"><option value="">Самый дешёвый</option>'+options+'</select></label>':'')+selector(id,have(id))+(variant?selector(variant[0],have(variant[0])):'');
+ const sel=selections.get(id),options=e.options.map(([k,q],i)=>'<option value="'+i+'" '+(sel===i?"selected":"")+'>'+esc(label(k))+' × '+q+'</option>').join("");
+ row+='<tr><td colspan="6" class="detail">'+(options?'<label>Вариант <select data-variant="'+id+'"><option value="">Самый дешёвый</option>'+options+'</select></label>':'')+selector(id,have(id))+(variant?selector(variant[0],have(variant[0])):'');
  if(e.turnInRu)row+='<p>'+esc(e.turnInRu)+'</p>';
  if(variant)row+='<p>Требуется '+variant[1]+' · не хватает '+Math.max(0,variant[1]-have(variant[0]))+'</p>';
  row+='<details><summary>История цен</summary><div class="history">';
  if(real){const item=variant?.[0]??id,days=D.real.items[item]?.days??{};row+='<p>Дневной диапазон · '+esc(label(item))+'</p>'+ (Object.entries(days).map(([k,v])=>'<span>День '+k+' · '+money(v.low)+' – '+money(v.high)+'</span>').join("")||"Нет наблюдений для этого предмета")}
  else row+='<p>Средняя '+money(mean)+'</p>'+series.map((v,i)=>'<span>№'+(i+1)+' · '+money(v)+'</span>').join("");
- return row+'</div></details></td></tr>'}).join("")||'<tr><td colspan="5">Нет совпадений</td></tr>';
+ return row+'</div></details></td></tr>'}).join("")||'<tr><td colspan="6">Нет совпадений</td></tr>';
 }
 for(const [id,group] of [["crates","crate"],["quests","quest"]])$(id).onclick=()=>{state.group=group;$("crates").classList.toggle("active",group==="crate");$("quests").classList.toggle("active",group==="quest");render()};
 for(const id of ["search","source","sort","owned"])$(id).addEventListener(id==="search"?"input":"change",render);

@@ -9,3 +9,5 @@
 5. python3 tools/build/package.py компилирует автономный HTML и собирает ZIP из TOC. python3 tests/integration/preview.py запускает проверку в браузере.
 
 Для нового рыночного сохранения следуйте research/auctionator/README.md. Для релиза подберите новый prerelease-тег, измените TOC и release/candidate.json. Публикация привязана к успешному повторному выполнению стенда для того же SHA. Исходные аккаунтные данные остаются локальными.
+
+Для обычного релиза укажите одинаковую числовую версию в TOC и release/candidate.json. Публикация запускается из main после тестов. Предпросмотр содержит автономный атлас 18×18, построенный по icon_file_id из verification/catalog-check.zip, путям wowdev/wow-listfile и игровым миниатюрам Wowhead. Для 10008 в таблице задан нулевой ID, миниатюра взята по имени inv_misc_cape_11 из карточки предмета. В игре текстуры предоставляет C_Item.GetItemIconByID.

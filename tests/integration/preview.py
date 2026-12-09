@@ -9,6 +9,9 @@ with sync_playwright() as pw:
     page.on("pageerror",lambda e: errors.append(str(e)))
     page.goto(page_path)
     assert page.locator("button[data-toggle]").count()==30
+    assert page.locator("button[data-toggle] .item-icon").count()==30
+    assert page.locator("td.goods .item-icon").count()==30
+    page.screenshot(path=str(Path(__file__).resolve().parents[2]/"dist/ForeverCrateCosts-preview.png"))
     page.locator("#search").fill("мироцвет")
     assert page.locator("button[data-toggle]").count()==1
     page.locator("button[data-toggle]").click()
@@ -16,7 +19,7 @@ with sync_playwright() as pw:
     for item,q in [(248682,1),(2447,20)]:
         elem=page.locator(f'input[data-item="{item}"]')
         elem.fill(str(q));elem.dispatch_event("change")
-    assert page.locator("#rows tr").first.locator("td").nth(1).inner_text()=="1"
+    assert page.locator("#rows tr").first.locator("td").nth(2).inner_text()=="1"
     page.locator("summary").click()
     assert "№10" in page.locator(".history").inner_text()
     page.locator("#source").select_option("real")

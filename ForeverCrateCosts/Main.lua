@@ -105,8 +105,8 @@ local function front(p, text, width, x, y, font)
     return s
 end
 local function button(parent, label, width, x, y, fn)
-    local b=CreateFrame("Button",nil,parent,"UIPanelButtonTemplate")
-    b:SetSize(width,23)
+    local b=CreateFrame("Button",nil,parent,"ColumnDisplayButtonShortTemplate")
+    b:SetSize(width,19)
     b:SetPoint("TOPLEFT",x,y)
     b:SetText(label)
     b:SetScript("OnClick",fn)
@@ -231,13 +231,29 @@ local function tooltip(w)
 end
 local render
 local visibleRows={}
-local function rowHeight() return quests() and 57 or 39 end
+local function rowHeight()
+    return (quests() or #visits>0) and 34 or 22
+end
+
+local function itemIcon(parent, x)
+    local icon=parent:CreateTexture(nil,"ARTWORK")
+    icon:SetSize(16,16)
+    icon:SetPoint("TOPLEFT",x,-3)
+    return icon
+end
+
+local function showIcon(icon, itemID)
+    if not itemID then icon:Hide(); return end
+    local texture=C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(itemID)
+    icon:SetTexture(texture or 134400)
+    icon:Show()
+end
 local drawnFirst,drawnLast
 local function drawRows(offset)
     local height=rowHeight()
     local function amount(v, incomplete)
         if not v then return "—" end
-        if mode=="cache" then return "|cffffd07b"..money(v,true).."|r" end
+        if mode=="cache" then return money(v,true) end
         return money(v,true)..(incomplete and "*" or "")
     end
     local first=math.floor(offset/height)+1
@@ -256,7 +272,13 @@ local function drawRows(offset)
             w:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD")
             w.shade=w:CreateTexture(nil,"BACKGROUND")
             w.shade:SetAllPoints()
-            w.toggle=button(w,"+",21,4,-2,function()
+            w.toggle=CreateFrame("Button",nil,w)
+            w.toggle:SetSize(16,19)
+            w.toggle:SetPoint("TOPLEFT",1,-1)
+            local marker=front(w.toggle,"+",16,0,-3,"GameFontNormalSmall")
+            marker:SetJustifyH("CENTER")
+            w.toggle:SetFontString(marker)
+            w.toggle:SetScript("OnClick",function()
                 local r=w.result
                 if r and not w.option then
                     local id=r.crate[1]
@@ -264,20 +286,17 @@ local function drawRows(offset)
                     render()
                 end
             end)
-            w.toggle:SetHeight(20)
-            w.a=front(w,"",181,30,-4)
-            w.place=front(w,"",710,30,-37,"GameFontHighlight")
-            w.place:SetTextColor(.77,.85,.80)
-            w.l=front(w,"",29,215,-8)
-            w.b=front(w,"",190,247,-4)
-            for _,label in ipairs({w.a,w.b}) do
-                label:SetWordWrap(true)
-                label:SetMaxLines(2)
-            end
-            w.c=front(w,"",94,444,-8)
-            w.d=front(w,"",97,542,-8)
-            w.e=front(w,"",101,641,-6)
-            w.history=front(w,"",302,440,-23,"GameFontHighlightSmall")
+            w.itemIcon=itemIcon(w,18)
+            w.goodsIcon=itemIcon(w,247)
+            w.a=front(w,"",177,38,-4)
+            w.place=front(w,"",412,38,-19,"GameFontHighlightSmall")
+            w.place:SetTextColor(.69,.67,.61)
+            w.l=front(w,"",27,218,-4,"GameFontHighlightSmall")
+            w.b=front(w,"",172,268,-4)
+            w.c=front(w,"",94,444,-4)
+            w.d=front(w,"",97,542,-4)
+            w.e=front(w,"",101,641,-4)
+            w.history=front(w,"",285,457,-19,"GameFontHighlightSmall")
             w.history:SetJustifyH("RIGHT")
             for _,col in ipairs({w.c,w.d,w.e}) do col:SetJustifyH("RIGHT") end
             w:SetScript("OnEnter",function()
@@ -288,7 +307,10 @@ local function drawRows(offset)
         end
         w:SetHeight(height)
         w:SetPoint("TOPLEFT",inner,"TOPLEFT",0,-(i-1)*height)
-        w.place:SetShown(quests())
+        local goods=option and option.opt or row.crate.delivery or (quests() and row.crate[5][1]) or row.best
+        showIcon(w.itemIcon,not option and row.crate[1])
+        showIcon(w.goodsIcon,goods and goods[1])
+        w.place:SetShown(quests() and not option)
         if quests() then
             w.place:SetText(M.turnInText(row.crate,ru and 4 or 3) or T("Место сдачи не подтверждено","Turn-in location unconfirmed"))
         end
@@ -296,9 +318,9 @@ local function drawRows(offset)
         w.result,w.option=row,option
         if option then
             w.toggle:Hide()
-            w.shade:SetColorTexture(.29,.21,.12,.24)
+            w.shade:SetColorTexture(.32,.30,.26,.13)
             w.a:SetText(""); w.l:SetText(""); w.c:SetText("")
-            w.b:SetText("    "..labelOpt(option.opt))
+            w.b:SetText(labelOpt(option.opt))
             w.d:SetText(amount(option.price))
             w.e:SetText(amount(option.market))
             w.c:SetText(money(option.shortfall,true))
@@ -306,7 +328,7 @@ local function drawRows(offset)
             if #row.options>1 then
                 w.toggle:SetText(expanded[row.crate[1]] and "−" or "+"); w.toggle:Show()
             else w.toggle:Hide() end
-            w.shade:SetColorTexture(.56,.53,.46,i%2==0 and .09 or .025)
+            w.shade:SetColorTexture(.50,.48,.44,i%2==0 and .035 or .005)
             w.a:SetText(row.label)
             w.l:SetText(tostring(row.crate[2]))
             if row.crate.delivery then
@@ -351,7 +373,7 @@ render=function()
         status:SetText(string.format(T("Auctionator: %d / %d цен. Оценка по сохранённым ценам.",
             "Auctionator: %d / %d prices. Cached estimates; stock not checked."),cacheCount,cacheTotal))
     elseif job then
-        status:SetText(string.format(T("Ответы: %d / %d    С ценой: %d    Пропущено: %d","Checked %d / %d    Priced: %d    Skipped: %d"),job.checked,#job.ids,job.priced,job.missed))
+        status:SetText(string.format(T("Ответы: %d / %d    С ценой: %d    Пропущено: %d","Checked %d / %d    Priced: %d    Skipped: %d"),job.checked,#job.ids,job.priced,job.missed)..(job.phase and ("   "..job.phase.." #"..job.ids[job.i]) or ""))
     elseif doneAt then
         local looked=doneAt.checked
         status:SetText(string.format(T("Проверено: %d из %d, %s. Пропущено: %d.","Checked %d of %d at %s. Skipped: %d."),looked,doneAt.count,doneAt.time,doneAt.missed))
@@ -379,13 +401,14 @@ end
 local function stop()
     if ticker then ticker:Cancel(); ticker=nil end
     if job then
-        doneAt={count=#job.ids,checked=job.checked,missed=job.missed,issue=job.issue,time=date("%H:%M")}
+        doneAt={count=#job.ids,checked=job.checked,missed=job.missed,issue=job.issue,lastMiss=job.lastMiss,time=date("%H:%M")}
         job=nil
     end
     render()
 end
-local function advance(missed)
+local function advance(missed,reason)
     if missed then
+        job.lastMiss=string.format("%s (#%d)",reason or T("Неполные данные","Incomplete data"),job.ids[job.i])
         job.missed=job.missed+1
         job.consecutiveMisses=job.consecutiveMisses+1
     else
@@ -393,12 +416,13 @@ local function advance(missed)
         job.consecutiveMisses=0
     end
     if job.consecutiveMisses>=3 then
-        job.issue=T("Три неполных ответа подряд","Three incomplete searches")
+        job.issue=job.lastMiss
         stop()
         return
     end
     job.i=job.i+1
     job.retried,job.kind,job.mark,job.wait,job.page=nil,nil,nil,nil,0
+    job.requestKey,job.keySince,job.phase=nil,nil,nil
     job.lastPhase=GetTime()
     if not job.ids[job.i] then
         if job.missed==0 and market and next(observations) then
@@ -492,17 +516,25 @@ local function tick()
     if not job then return end
     local id=job.ids[job.i]
     local now=GetTime()
-    if job.kind and not job.wait and full() then
-        local complete=saveBook(id)
-        advance(not complete)
-        return
+    if job.kind and not job.wait then
+        local loaded=not AH.HasSearchResults or AH.HasSearchResults(job.requestKey)
+        if loaded and full() then
+            advance(not saveBook(id))
+            return
+        end
+        local quantity=job.kind=="commodity" and AH.GetCommoditySearchResultsQuantity or AH.GetItemSearchResultsQuantity
+        if not loaded or (quantity and quantity(job.mark)==0) then
+            if job.retried then advance(true,T("Пустой неполный ответ","Empty incomplete response")); return end
+            job.retried=true
+            job.kind,job.mark,job.page=nil,nil,0
+        end
     end
     if job.wait and now-job.lastPhase>12 then
         if job.retried then
-            advance(true)
+            advance(true,T("Нет ответа на запрос","No search response"))
         else
             job.retried=true
-            job.kind,job.wait,job.page=nil,nil,0
+            job.kind,job.mark,job.wait,job.page=nil,nil,nil,0
         end
         return
     end
@@ -511,8 +543,24 @@ local function tick()
         if now-job.lastPhase>45 then job.issue=T("Аукцион занят","Auction busy"); stop() end
         return
     end
+    local info
+    if not job.kind then
+        job.requestKey=job.requestKey or AH.MakeItemKey(id)
+        info=AH.GetItemKeyInfo(job.requestKey)
+        if not info then
+            if not job.keySince then
+                job.keySince=now
+                job.phase=T("Загрузка предмета","Loading item")
+                if C_Item and C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(id) end
+                render()
+            elseif now-job.keySince>15 then
+                advance(true,T("Нет данных предмета","Item data unavailable"))
+            end
+            return
+        end
+    end
     soon=now+.8
-    local ok, result
+    local ok,result
     job.wait=true
     job.lastPhase=now
     if job.kind then
@@ -522,22 +570,14 @@ local function tick()
         else ok,result=pcall(AH.RequestMoreItemSearchResults,job.mark) end
         if ok and result then job.wait=nil end
     else
-        local order=Enum and Enum.AuctionHouseSortOrder and Enum.AuctionHouseSortOrder.Price or 0
-        ok,result=pcall(function()
-            local itemKey=AH.MakeItemKey(id)
-            local info=AH.GetItemKeyInfo(itemKey)
-            -- Match Blizzard's ID-wide equipment search, including suffix variants.
-            local send=AH.SendSearchQuery
-            local equipment=info and info.isEquipment
-            if not info then
-                local instant=C_Item and C_Item.GetItemInfoInstant
-                local slot=instant and select(4,instant(id))
-                equipment=(slot and slot~="") or (not slot and job.retried)
-            end
-            if equipment then send=AH.SendSellSearchQuery end
-            job.requestKey=itemKey
-            send(itemKey,{{sortOrder=order,reverseSort=false}},true)
-        end)
+        local orders=Enum.AuctionHouseSortOrder
+        local order=info.isCommodity and orders.Price or orders.Buyout
+        local send=info.isEquipment and AH.SendSellSearchQuery or AH.SendSearchQuery
+        local wasLoading=job.keySince~=nil
+        job.keySince=nil
+        job.phase=T("Запрос","Searching")
+        if wasLoading then render() end
+        ok,result=pcall(send,job.requestKey,{{sortOrder=order,reverseSort=false}},true)
     end
     if not ok then job.issue=tostring(result); stop() end
 end
@@ -575,9 +615,10 @@ local function start()
 end
 local function buildPane()
     content=pane
-    local tableInset=content:CreateTexture(nil,"BACKGROUND")
-    tableInset:SetColorTexture(.045,.037,.03,.75)
-    tableInset:SetPoint("TOPLEFT",6,-76)
+    local tableInset=CreateFrame("Frame",nil,content,"InsetFrameTemplate")
+    tableInset:SetFrameLevel(content:GetFrameLevel())
+    tableInset:EnableMouse(false)
+    tableInset:SetPoint("TOPLEFT",6,-64)
     tableInset:SetPoint("BOTTOMRIGHT",-6,26)
     local function switch(dataset)
         if job or catalog==dataset then return end
@@ -642,35 +683,30 @@ local function buildPane()
     searchBox:SetScript("OnEscapePressed",function(self) self:SetText(""); self:ClearFocus() end)
     searchBox:SetScript("OnEnterPressed",function(self) self:ClearFocus() end)
     status:SetWidth(560)
-    local specs={{"name",T("Название","Name"),211,16},
-        {false,T("Ур.","Lvl"),29,224},{"goods",T("Дешёвый набор","Cheapest fill"),191,257},
-        {"shortfall",T("Докупить","To buy"),94,452},
-        {"fill",T("Набор","Fill"),98,550},{"total",T("Итого","Total"),101,650}}
+    local specs={{"name",T("Название","Name"),211,10},
+        {false,T("Ур.","Lvl"),32,221},{"goods",T("Дешёвый набор","Cheapest fill"),198,253},
+        {"shortfall",T("Докупить","To buy"),98,451},
+        {"fill",T("Набор","Fill"),100,549},{"total",T("Итого","Total"),105,649}}
     for _,h in ipairs(specs) do
         local id,label,width,x=unpack(h)
-        if id=="goods" then
-            itemHeader=front(content,label,width,x,-85,"GameFontNormal")
-        elseif id then
-            local b=CreateFrame("Button",nil,content)
-            b:SetPoint("TOPLEFT",x,-78)
-            b:SetSize(width-4,22)
-            local text=front(b,label,width-4,0,-6,"GameFontNormal")
-            if id~="name" then text:SetJustifyH("RIGHT") end
-            b:SetFontString(text)
+        local b=CreateFrame("Button",nil,content,"ColumnDisplayButtonShortTemplate")
+        b:SetPoint("TOPLEFT",x,-66)
+        b:SetSize(width,19)
+        b:SetText(label)
+        if id=="goods" then itemHeader=b end
+        if id and id~="goods" then
+            b.label=label
+            headers[id]=b
             b:SetScript("OnClick",function()
                 if sortBy==id then descending=not descending
                 else sortBy,descending=id,false end
                 scroll:SetVerticalScroll(0)
                 render()
             end)
-            b.label=label
-            headers[id]=b
-        else
-            front(content,label,width,x,-85,"GameFontNormal")
-        end
+        else b:EnableMouse(false) end
     end
     scroll=CreateFrame("ScrollFrame","ForeverCrateCostsScroll",content,"UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT",10,-105)
+    scroll:SetPoint("TOPLEFT",10,-86)
     scroll:SetPoint("BOTTOMRIGHT",-31,30)
     inner=CreateFrame("Frame",nil,scroll)
     inner:SetSize(747,1)
@@ -760,7 +796,8 @@ local function diagnosticReport()
         cached=cacheCount,requested=cacheTotal,bagItems=ids,bagUnits=totalBags,history=#visits,
         memoryKiB=memory and memory("ForeverCrateCosts"),priceReads=a.reads,updates=a.updates,
         scanCPUms=a.captureMs,scanMaxBatchMs=a.maxBatchMs,completed=a.completed or 0,
-        errors=a.errors,warning=M.storageWarning or (doneAt and doneAt.issue),timings=diagnostics,
+        errors=a.errors,scanItem=job and job.ids[job.i],scanPhase=job and job.phase,
+        lastMiss=job and job.lastMiss or doneAt and doneAt.lastMiss,warning=M.storageWarning or (doneAt and doneAt.issue),timings=diagnostics,
         sample={},bags={},source=mode}
     for _,id in ipairs({2447,12359,8069}) do
         local reading=data()[id]

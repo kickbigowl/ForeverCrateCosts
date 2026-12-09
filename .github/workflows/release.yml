@@ -1,15 +1,15 @@
-name: Publish tested WowUp candidate
+name: Publish tested WowUp release
 on:
   workflow_dispatch:
   push:
-    branches: [dev/auctionator-snapshots]
+    branches: [main, dev/auctionator-snapshots]
     paths: ['release/candidate.json']
 permissions:
   contents: read
 jobs:
   verify:
     uses: ./.github/workflows/validate.yml
-  candidate:
+  publish:
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -20,15 +20,23 @@ jobs:
         with:
           name: ForeverCrateCosts-candidate
           path: dist
-      - name: Publish new prerelease
+      - name: Publish version from manifest
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           version=$(sed -n 's/^## Version: //p' ForeverCrateCosts/ForeverCrateCosts.toc)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_NAME" == main ]]; then
+            [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            flags=(--latest)
+          elif [[ "$GITHUB_REF_NAME" == dev/auctionator-snapshots ]]; then
+            [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]] || exit 0
+            flags=(--prerelease --latest=false)
+          else
+            exit 1
+          fi
           test "$version" = "$(jq -r .version release/candidate.json)"
           tag="v$version"
           archive="dist/ForeverCrateCosts-$tag-forever.zip"
           unzip -t "$archive"
-          gh release create "$tag" "$archive" dist/ForeverCrateCosts-preview.html --target "$GITHUB_SHA" --prerelease --latest=false --title "Forever Crate Costs $version" --notes-file release/notes.md
+          gh release create "$tag" "$archive" dist/ForeverCrateCosts-preview.html dist/ForeverCrateCosts-preview.png --target "$GITHUB_SHA" "${flags[@]}" --title "Forever Crate Costs $version" --notes-file release/notes.md

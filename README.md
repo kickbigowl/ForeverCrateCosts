@@ -1,10 +1,10 @@
-# ForeverCrateCosts · 1.6.0-beta.1
+# ForeverCrateCosts · 1.6.0
 
 Вкладка «Ящики» в аукционном доме WoW Forever показывает, сколько стоит сдача ящика или заказа и сколько меди потребуется с учётом запасов персонажа.
 
 ## Установка на ПК
 
-В WowUp выберите WoW Forever → Get AddOns → Install from URL, укажите `https://github.com/kickbigowl/ForeverCrateCosts` и канал Beta. Для ручной установки скачайте игровой ZIP из тестового релиза. Распакуйте его так, чтобы файл оказался в `_forever_/Interface/AddOns/ForeverCrateCosts/ForeverCrateCosts.toc`. Отдельный файл HTML открывается в браузере.
+В WowUp выберите WoW Forever → Get AddOns → Install from URL, укажите `https://github.com/kickbigowl/ForeverCrateCosts` и канал Stable. Для ручной установки скачайте игровой ZIP из релиза 1.6.0. Распакуйте его так, чтобы файл оказался в `_forever_/Interface/AddOns/ForeverCrateCosts/ForeverCrateCosts.toc`. Отдельный файл HTML открывается в браузере.
 
 ## Цены и сумки
 

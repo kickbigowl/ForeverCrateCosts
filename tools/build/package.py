@@ -1,5 +1,6 @@
 """Build the runtime ZIP from its TOC and a self-contained offline preview."""
 import argparse
+import base64
 import json
 from pathlib import Path
 import re
@@ -33,9 +34,12 @@ def build(out):
             assert archive.read("ForeverCrateCosts/"+p.name)==p.read_bytes()
     data={key:json.loads((ROOT/path).read_text()) for key,path in
           (("reference","data/reference/catalog.json"),("synthetic","data/synthetic/snapshots.json"),("real","data/market/observed.json"))}
+    data["iconSlots"]=json.loads((ROOT/"preview/icon-slots.json").read_text())
+    assert data["iconSlots"].keys()==data["reference"]["items"].keys()
+    atlas=base64.b64encode((ROOT/"preview/item-icons.webp").read_bytes()).decode("ascii")
     template=(ROOT/"preview/index.html").read_text()
     assert template.count("__FCC_DATA__")==1
-    (out/"ForeverCrateCosts-preview.html").write_text(template.replace("__FCC_DATA__",json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")),encoding="utf-8")
+    (out/"ForeverCrateCosts-preview.html").write_text(template.replace("__FCC_ATLAS__",atlas).replace("__FCC_DATA__",json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")),encoding="utf-8")
     print("PASS: game ZIP",target.name,len(paths),"runtime files; standalone preview built")
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
