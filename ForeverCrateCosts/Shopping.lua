@@ -26,7 +26,7 @@ function M.restoreShopping(saved)
             if entry and type(pick)=="table" and type(pick.count)=="number"
                 and pick.count>=1 and pick.count<math.huge and pick.count==math.floor(pick.count) then
                 local option=M.pickOption(entry,pick.option)
-                clean[id]={count=pick.count,option=option and option[1]}
+                clean[id]={count=entry.rep and 1 or pick.count,option=option and option[1]}
             end
         end
     end
@@ -46,11 +46,14 @@ function M.shoppingList(selection,bags,prices,locale)
     end
     for id,pick in pairs(selection) do
         local entry=entries[id]
-        local option=M.pickOption(entry,pick.option)
-        result.count=result.count+pick.count
-        result.entries[#result.entries+1]={id=id,name=entry[locale],option=option,count=pick.count}
-        requireItem(id,pick.count,entry.bound)
-        if option then requireItem(option[1],option[2]*pick.count) end
+        if M.canPlan(entry) then
+            local count=entry.rep and 1 or pick.count
+            local option=M.pickOption(entry,pick.option)
+            result.count=result.count+count
+            result.entries[#result.entries+1]={id=id,name=entry[locale],option=option,count=count}
+            requireItem(id,count,entry.bound)
+            if option then requireItem(option[1],option[2]*count) end
+        end
     end
     for _,item in ipairs(result.items) do
         item.missing=math.max(0,item.need-item.have)

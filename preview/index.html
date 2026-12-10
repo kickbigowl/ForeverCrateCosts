@@ -76,15 +76,16 @@ function render(){
  $("repSort").hidden=state.group!=="quest";
  $("priceHead").textContent=sort==="rep"?"За 100 реп.":"Полная цена";
  drawPlan(last);
- const rows=Object.entries(D.reference.entries).filter(([id,e])=>(e.kind==="crate")===(state.group==="crate")&&(!$("owned").checked||have(id)>0)&&(!query||fold([id,label(id),e.quest,e.turnInRu,...e.options.map(o=>label(o[0]))].join(" ")).includes(query))).map(([id,e])=>({id,e,...info(id,e,last)})).filter(r=>!$("ready").checked||r.ready>0);
+ const rows=Object.entries(D.reference.entries).filter(([id,e])=>(e.kind==="crate")===(state.group==="crate")&&(!$("owned").checked||have(id)>0)&&(!query||fold([id,label(id),e.quest,e.turnInRu,...e.options.map(o=>label(o[0]))].join(" ")).includes(query))).map(([id,e])=>({id,e,...info(id,e,last)})).filter(r=>!$("ready").checked||(!r.e.rep && r.ready>0));
  rows.sort((a,b)=>{if(sort!=="name"){if((a[sort]==null)!==(b[sort]==null))return a[sort]==null?1:-1;const d=(a[sort]??0)-(b[sort]??0);if(d)return state.descending?-d:d}return (state.descending&&sort==="name"?-1:1)*label(a.id).localeCompare(label(b.id),"ru")||Number(a.id)-Number(b.id)});
  $("summary").textContent=rows.length+" записей · "+(real?"Обезличенные наблюдения Auctionator. Дневные значения не образуют снимок комплекта.":"10 учебных сканирований · фиксированный seed "+D.synthetic.seed);
  $("rows").innerHTML=rows.map(({id,e,full,missing,ready,opt,rep})=>{
  const series=real?[]:scans.map(s=>info(id,e,s).full),valid=series.filter(p=>p!=null),mean=valid.length?valid.reduce((a,b)=>a+b)/valid.length:null;
  const pct=full!=null&&mean?100*(full-mean)/mean:null;
  const variant=e.options[opt];
+ const unknown=!!e.rep; // The offline preview has no character quest history.
  const goods=variant?icon(variant[0])+esc(label(variant[0]))+' ×'+variant[1]:(e.bound?icon(id)+esc(label(id)):'—');
- let row='<tr><td><input type="checkbox" aria-label="В список покупок" data-pick="'+id+'" '+(basket.has(id)?"checked":"")+'> <button data-toggle="'+id+'" aria-expanded="'+expanded.has(id)+'">'+(expanded.has(id)?"▾ ":"▸ ")+icon(id)+esc(label(id))+'</button></td><td class="goods">'+goods+'</td><td>'+ready+'</td><td>'+money(missing)+'</td><td>'+money(sort==="rep"?rep:full)+'</td><td class="'+(pct>0?"up":"down")+'">'+(pct==null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%")+'</td></tr>';
+ let row='<tr><td><input type="checkbox" aria-label="В список покупок" data-pick="'+id+'" '+(unknown?"disabled":basket.has(id)?"checked":"")+'> <button data-toggle="'+id+'" aria-expanded="'+expanded.has(id)+'">'+(expanded.has(id)?"▾ ":"▸ ")+icon(id)+esc(label(id))+'</button>'+(unknown?' <small>Статус неизвестен</small>':'')+'</td><td class="goods">'+goods+'</td><td>'+(unknown?'—':ready)+'</td><td>'+money(unknown?null:missing)+'</td><td>'+money(sort==="rep"?rep:full)+'</td><td class="'+(pct>0?"up":"down")+'">'+(pct==null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%")+'</td></tr>';
  if(!expanded.has(id))return row;
  const sel=selections.get(id),options=e.options.map(([k,q],i)=>'<option value="'+i+'" '+(sel===i?"selected":"")+'>'+esc(label(k))+' × '+q+'</option>').join("");
  row+='<tr><td colspan="6" class="detail">'+(options?'<label>Вариант <select data-variant="'+id+'"><option value="">Самый дешёвый</option>'+options+'</select></label>':'')+selector(id,have(id))+(variant?selector(variant[0],have(variant[0])):'');

@@ -42,6 +42,8 @@ with sync_playwright() as pw:
     assert page.locator("button[data-toggle]").count()==1
     page.locator("#sort").select_option("rep")
     assert page.locator("#priceHead").inner_text()=="За 100 реп."
+    assert page.locator("[data-pick]").is_disabled()
+    assert "Статус неизвестен" in page.locator("#rows").inner_text()
     assert not errors,errors
     browser.close()
     print("PASS: browser search, sort, sections, inventory, alternatives, history and both data sources")

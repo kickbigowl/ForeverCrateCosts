@@ -6,4 +6,4 @@ Quality, class, stack, binding, names, base buy pack amount and unit sell amount
 
 ## Writ reputation
 
-The two faction tables list the same base rewards for the 150 repeatable craftsman's writs. Matching the English quest names gives 45 writs worth 75, 60 worth 125 and 45 worth 200 reputation. The addon stores the reward on the writ and compares (writ buyout + required goods) × 100 / base reputation. Character bonuses are excluded. Crates and direct deliveries have no verified reward in this dataset. [Durotar Supply and Logistics](https://www.foreverwiki.net/reputation/durotar-supply-and-logistics/) · [Azeroth Commerce Authority](https://www.foreverwiki.net/reputation/azeroth-commerce-authority/)
+The December 8 hotfix makes each Craftsman’s Writ a one-time quest per character. The 45 Journeyman writs grant 175 base reputation, the 60 Expert writs grant 225 and the 45 Artisan writs grant 300. The comparison uses (writ buyout + full required goods cost) × 100 / base reputation, before display rounding. The required goods and the writ are both valued even if already in bags. [Blizzard hotfix](https://us.forums.blizzard.com/en/wow/t/2403040/1)

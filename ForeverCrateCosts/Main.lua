@@ -157,11 +157,17 @@ local function itemAverage(id,q)
     return stats.mean,stats.count
 end
 local states=ru and {current="сегодня",stale="устаревшая",undated="возраст неизвестен"} or {current="today",stale="stale",undated="unknown age"}
+local function writLabel(state)
+    if state=="completed" then return T("Сдано","Completed") end
+    if state=="unknown" then return T("Статус неизвестен","Status unknown") end
+end
 local function tooltip(w)
     local row = w.result
     if not row then return end
     GameTooltip:SetOwner(w,"ANCHOR_CURSOR")
     GameTooltip:SetText(name(row.crate),1,.82,0,true)
+    local writLabelText=writLabel(row.writState)
+    if writLabelText then GameTooltip:AddLine(writLabelText,1,.82,0) end
     if row.crate.questID then
         local place=M.turnInText(row.crate,ru and 4 or 3)
         GameTooltip:AddLine(place or T("Место сдачи не подтверждено","Turn-in location unconfirmed"),.68,.77,.71,true)
@@ -180,7 +186,8 @@ local function tooltip(w)
     local selection=w.option
     local full,missing=row.market,row.shortfall
     if selection then full,missing=selection.market,selection.shortfall end
-    if not selection and row.missingOption then GameTooltip:AddLine(T("Дешевле докупить: ","Lowest shortfall: ")..labelOpt(row.missingOption)) end
+    if writLabelText then missing=nil end
+    if not writLabelText and not selection and row.missingOption then GameTooltip:AddLine(T("Дешевле докупить: ","Lowest shortfall: ")..labelOpt(row.missingOption)) end
     GameTooltip:AddLine(T("Полная стоимость: ","Full value: ")..money(full))
     GameTooltip:AddLine(T("Докупить: ","To buy: ")..money(missing))
     if full and missing then GameTooltip:AddLine(T("Экономия на покупке: ","Purchase saving: ")..money(math.max(0,full-missing))) end
@@ -244,6 +251,7 @@ local function tooltip(w)
 end
 local render
 local function changePick(row,option)
+    if not M.canPlan(row.crate) then return end
     local id=row.crate[1]
     if selection[id] and not option then selection[id]=nil
     else
@@ -276,7 +284,7 @@ local function drawPlan()
         local item=plan.items[index-#plan.entries]
         w.entry,w.item=entry,item
         w:SetShown(entry~=nil or item~=nil)
-        w.minus:SetShown(entry~=nil); w.plus:SetShown(entry~=nil)
+        w.minus:SetShown(entry~=nil); w.plus:SetShown(entry~=nil and not M.shoppingEntries[entry.id].rep)
         if entry then
             w.label:SetText(entry.count.." × "..entry.name)
             w.detail:SetText(entry.option and labelOpt(entry.option) or "")
@@ -379,12 +387,16 @@ local function drawRows(offset)
         showIcon(w.goodsIcon,goods and goods[1])
         w.place:SetShown(quests() and not option)
         if quests() then
-            w.place:SetText(M.turnInText(row.crate,ru and 4 or 3) or T("Место сдачи не подтверждено","Turn-in location unconfirmed"))
+            local place=M.turnInText(row.crate,ru and 4 or 3) or T("Место сдачи не подтверждено","Turn-in location unconfirmed")
+            local label=writLabel(row.writState)
+            w.place:SetText(label and label.." · "..place or place)
         end
         w.history:SetText(rowHistory(row,option) or "")
         w.result,w.option=row,option
         local picked=selection[row.crate[1]]
-        w.select:SetChecked(picked and (not option or picked.option==option.opt[1]) or false)
+        local selectable=M.canPlan(row.crate)
+        w.select:SetEnabled(selectable)
+        w.select:SetChecked(selectable and picked and (not option or picked.option==option.opt[1]) or false)
         if option then
             w.toggle:Hide()
             w.shade:SetColorTexture(.32,.30,.26,.13)
@@ -392,7 +404,7 @@ local function drawRows(offset)
             w.b:SetText(labelOpt(option.opt))
             w.d:SetText(amount(option.price))
             w.e:SetText(amount(option.market))
-            w.c:SetText(money(option.shortfall,true))
+            w.c:SetText(selectable and money(option.shortfall,true) or "—")
         else
             if #row.options>1 then
                 w.toggle:SetText(expanded[row.crate[1]] and "−" or "+"); w.toggle:Show()
@@ -409,7 +421,7 @@ local function drawRows(offset)
             else
                 w.b:SetText(row.allMat and mode=="live" and T("Нет лотов","No stock") or "")
             end
-            w.c:SetText(money(row.shortfall,true))
+            w.c:SetText(selectable and money(row.shortfall,true) or "—")
             w.d:SetText(sortBy=="rep" and money(row.repCost and math.floor(row.repCost+.5),true) or amount(row.mat,not row.allMat))
             w.e:SetText(amount(row.market,not row.all))
         end
@@ -429,6 +441,9 @@ render=function()
     end
     itemHeader:SetText(quests() and T("Что сдать","Requested goods") or T("Дешёвый набор","Cheapest fill"))
     headers.fill.label=quests() and T("Товар","Goods") or T("Набор","Fill")
+    for id in pairs(selection) do
+        if M.writState(M.shoppingEntries[id])=="completed" then selection[id]=nil end
+    end
     plan=M.shoppingList(selection,bags,data(),ru and 4 or 3)
     footer:SetText(plan.count>0 and string.format(T("Сдач: %d · Докупить: %s","Turn-ins: %d · To buy: %s"),plan.count,plan.total and money(plan.total,true) or T("цена неизвестна","unknown cost")) or T("Отметьте ящики или заказы для покупки.","Select crates or writs to plan purchases."))
     planButton:SetText(planPanel:IsShown() and T("Закрыть список","Close list") or T("Список покупок","Shopping list"))
@@ -878,6 +893,7 @@ local function make()
             selection=M.restoreShopping(ForeverCrateCostsShopping)
             ForeverCrateCostsShopping=selection
         end
+        M.refreshQuestFlags()
         local settings=M.storage().settings
         sortBy=({name=true,fill=true,total=true,shortfall=true,rep=quests()})[settings.sort] and settings.sort or sortBy
         descending=settings.desc==true
@@ -978,7 +994,7 @@ SlashCmdList.FOREVERCRATECOSTS=function(args)
     end
 end
 local events = {
-    ADDON_LOADED=true, PLAYER_LOGIN=true, BANKFRAME_OPENED=true, BANKFRAME_CLOSED=true, AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, PLAYER_LOGOUT=true, BAG_UPDATE_DELAYED=true,
+    QUEST_LOG_UPDATE=true, QUEST_TURNED_IN=true, ADDON_LOADED=true, PLAYER_LOGIN=true, BANKFRAME_OPENED=true, BANKFRAME_CLOSED=true, AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, PLAYER_LOGOUT=true, BAG_UPDATE_DELAYED=true,
     COMMODITY_SEARCH_RESULTS_ADDED="commodity", COMMODITY_SEARCH_RESULTS_UPDATED="commodity",
     ITEM_SEARCH_RESULTS_ADDED="item", ITEM_SEARCH_RESULTS_UPDATED="item",
 }
@@ -996,6 +1012,15 @@ for ev in pairs(events) do frame:RegisterEvent(ev) end
 frame:SetScript("OnEvent",function(_,ev,key)
     if ev=="ADDON_LOADED" or ev=="PLAYER_LOGIN" then
         if ev=="PLAYER_LOGIN" or key=="Auctionator" or key=="ForeverCrateCosts" then M.auctionator.attach(updated) end
+    elseif ev=="QUEST_LOG_UPDATE" or ev=="QUEST_TURNED_IN" then
+        M.refreshQuestFlags(ev=="QUEST_TURNED_IN" and key)
+        if pane and pane:IsVisible() and not M.questRefreshPending then
+            M.questRefreshPending=true
+            C_Timer.After(0,function()
+                M.questRefreshPending=false
+                render()
+            end)
+        end
     elseif ev=="AUCTION_HOUSE_SHOW" then M.auctionator.houseKey=M.marketKey(); M.auctionator.attach(updated); C_Timer.After(0,make)
     elseif ev=="BANKFRAME_OPENED" or ev=="BANKFRAME_CLOSED" then
         M.bankOpen=ev=="BANKFRAME_OPENED"

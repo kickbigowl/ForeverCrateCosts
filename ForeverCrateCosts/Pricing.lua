@@ -78,6 +78,30 @@ function M.bagCounts(api, firstBag, lastBag, crates, tracked)
     end
     return found
 end
+-- Status is session-local. A turn-in event can precede the quest flag update.
+local questFlags, turnedIn={},{}
+function M.refreshQuestFlags(questID)
+    questFlags={}
+    if questID then turnedIn[questID]=true end
+end
+function M.writState(entry)
+    if not entry.rep then return end
+    local id=entry.questID
+    if turnedIn[id] then return "completed" end
+    if not questFlags[id] then
+        local read=C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted
+        local state="unknown"
+        if type(read)=="function" then
+            local ok,value=pcall(read,id)
+            if ok and type(value)=="boolean" then state=value and "completed" or "available" end
+        end
+        questFlags[id]=state
+    end
+    return questFlags[id]
+end
+function M.canPlan(entry)
+    return not entry.rep or M.writState(entry)=="available"
+end
 -- The catalogue is static. Normalize names and locations once per locale.
 local indexes = {}
 local function searchEntry(crate, locale)
@@ -131,11 +155,15 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             local best,matCost
             if first and first.price then best,matCost=first.opt,first.price end
             local readyCount=crate.delivery and haveBox or math.min(haveBox,ready)
+            local writState=M.writState(crate)
+            if writState then
+                readyCount=writState=="available" and math.min(1,readyCount) or 0
+            end
             if not readyOnly or readyCount>0 then
                 local complete=allMat and books[crate[1]]~=nil and not books[crate[1]].uncertain
                 local repCost
                 if complete and crate.rep and marketBox and matCost then repCost=(marketBox+matCost)*100/crate.rep end
-                rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,repCost=repCost,
+                rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,repCost=repCost,writState=writState,
                     label=entry.short,key=entry.key,owned=inBags,haveBox=haveBox,ready=readyCount,
                     missingOption=missingOption,shortfall=crate.delivery and missingBox or cheapestMissing,
                     market=crate.delivery and marketBox or marketBox and matCost and marketBox+matCost,

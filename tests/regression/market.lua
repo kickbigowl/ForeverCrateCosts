@@ -68,6 +68,55 @@ assert(M.shoppingList(picks,{[box]=2,[id]=25},{},4).total==nil)
 assert(M.shoppingList(picks,{[box]=2,[id]=40},{},4).total==0)
 local big=M.compactBook(id,{commodity=false,lots={{20,40},{20,60},{20,80}}},45)
 assert(M.quote(big,45)==180 and not big.lots)
+C_QuestLog={IsQuestFlaggedCompleted=function() return false end}
 local shared=M.restoreShopping({[248710]={count=1,option=10560},[264085]={count=1,option=10560}})
 local combined=M.shoppingList(shared,{[248710]=1,[264085]=1,[10560]=10},{[10560]={unit=4}},4)
 assert(combined.needs[10560].need==13 and combined.needs[10560].missing==3 and combined.total==12)
+
+-- Guard the real catalogue, the sort direction and its full-price numerator.
+local rewardCounts={}
+for _,quest in ipairs(M.quests) do
+    if not quest.delivery then rewardCounts[quest.rep]=(rewardCounts[quest.rep] or 0)+1 end
+end
+assert(rewardCounts[175]==45 and rewardCounts[225]==60 and rewardCounts[300]==45)
+local journeyman,expert,artisan=M.shoppingEntries[264011],M.shoppingEntries[264056],M.shoppingEntries[264116]
+assert(journeyman.rep==175 and expert.rep==225 and artisan.rep==300)
+local function setCost(books,entry,blank,cost)
+    local goods=entry[5][1]
+    books[entry[1]]={unit=blank}
+    books[goods[1]]={quotes={[goods[2]]=cost-blank}}
+end
+local market={}
+setCost(market,journeyman,10000,60000)
+setCost(market,expert,15000,90000)
+local stock={[expert[1]]=2,[expert[5][1][1]]=2*expert[5][1][2]}
+local entries={expert,journeyman}
+local function byRep(desc,onlyReady)
+    return M.rank(entries,market,100,"rep",desc,3,"",nil,stock,onlyReady)
+end
+local ranked=byRep(false)
+assert(ranked[1].crate==journeyman and math.floor(ranked[1].repCost+.5)==34286)
+assert(ranked[2].crate==expert and ranked[2].repCost==40000 and ranked[2].shortfall==0)
+assert(byRep(true)[1].crate==expert and byRep(false,true)[1].ready==1)
+-- A saved quantity from 1.7.0 becomes one writ. Unknown data suspends it.
+local old=M.restoreShopping({[expert[1]]={count=4}})
+assert(old[expert[1]].count==1)
+local function planned() return M.shoppingList(old,{},market,3).count end
+assert(planned()==1)
+for _,api in ipairs({{}, {IsQuestFlaggedCompleted=function() return nil end},
+    {IsQuestFlaggedCompleted=function() error("unavailable") end}}) do
+    C_QuestLog=api
+    api.IsQuestFlaggedCompletedOnAccount=function() error("account-wide flags must not be used") end
+    M.refreshQuestFlags()
+    assert(M.writState(expert)=="unknown" and #byRep(false,true)==0 and planned()==0)
+end
+C_QuestLog={IsQuestFlaggedCompleted=function(id) return id==expert.questID end}
+M.refreshQuestFlags()
+assert(M.writState(expert)=="completed" and M.writState(journeyman)=="available")
+assert(planned()==0 and #byRep(false,true)==0)
+C_QuestLog.IsQuestFlaggedCompleted=function() return false end
+M.refreshQuestFlags()
+assert(planned()==1 and M.writState(expert)=="available")
+M.refreshQuestFlags(expert.questID)
+assert(planned()==0 and M.writState(expert)=="completed")
+print("PASS: writ rewards, full cost per 100 reputation, quest flags and one-time shopping")

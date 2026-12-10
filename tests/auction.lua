@@ -177,6 +177,7 @@ for _,k in ipairs({"Item","Commodity"}) do
     C_AuctionHouse["GetNum"..k.."SearchResults"]=function(key) return #lots[id(key)] end
     C_AuctionHouse["Get"..k.."SearchResultInfo"]=function(key,i) return lots[id(key)][i] end
 end
+C_QuestLog={IsQuestFlaggedCompleted=function() return false end}
 local M={}
 for file in read("ForeverCrateCosts/ForeverCrateCosts.toc"):gmatch("[^\n\r]+") do
     if file:match("%.lua$") then assert(loadfile("ForeverCrateCosts/"..file))("ForeverCrateCosts",M) end
@@ -348,20 +349,15 @@ assert(ForeverCrateCostsShopping[writ].count==1)
 button("Список покупок"):Click()
 local planned=find(function(o) return o.entry and o.entry.id==writ and o:IsVisible() end)
 assert(planned and planned.entry.count==1)
-planned.plus:Click(); assert(ForeverCrateCostsShopping[writ].count==2)
+assert(not planned.plus:IsShown() and ForeverCrateCostsShopping[writ].count==1)
 local function material() return find(function(o) return o.item and o.item.id==8069 and o:IsVisible() end) end
-assert(material().item.missing==350)
+assert(material().item.missing==150)
 lots[8069]={{quantity=400,unitPrice=20}}
 scan:Click()
-for i=1,2 do
-    step()
-    local requested=requests[#requests].id
-    if requested==writ then event("ITEM_SEARCH_RESULTS_UPDATED",{itemID=writ})
-    else assert(requested==8069); event("COMMODITY_SEARCH_RESULTS_UPDATED",8069) end
-    step()
-end
+step(); assert(requests[#requests].id==8069)
+event("COMMODITY_SEARCH_RESULTS_UPDATED",8069); step()
 assert(timer.cancelled)
-assert(material().item.cost==7000,"price the combined deficit beyond one turn-in")
+assert(material().item.cost==3000,"one-time writ needs only one bundle")
 local searched
 function root:SetSearchText(value) searched=value; return true end
 root.SearchBar.StartSearch=function() assert(searched==M.itemLabels[8069][4]) end
@@ -373,6 +369,20 @@ button("Можно сдать"):Click()
 assert(not find(function(o) return o.result and o:IsVisible() end))
 button("[Можно сдать]"):Click()
 assert(row().result.crate[1]==writ)
+C_QuestLog.IsQuestFlaggedCompleted=function() return nil end
+event("QUEST_LOG_UPDATE")
+assert(row().place.text:find("Статус неизвестен",1,true) and row().select.disabled)
+button("Список покупок"):Click()
+assert(not material() and ForeverCrateCostsShopping[writ], "unknown status suspends purchases")
+C_QuestLog.IsQuestFlaggedCompleted=function() return false end
+event("QUEST_LOG_UPDATE")
+assert(material() and material().item.missing==150)
+event("QUEST_TURNED_IN",94237)
+assert(not material() and not ForeverCrateCostsShopping[writ])
+button("Закрыть список"):Click()
+assert(row().place.text:find("Сдано",1,true) and row().select.disabled)
+row().select:Click()
+assert(not ForeverCrateCostsShopping[writ])
 -- Seven snapshots in the existing SavedVariables format, written by 1.5.0.
 local history={}
 for i,p in ipairs({53,51,55,40,57,48,56}) do
