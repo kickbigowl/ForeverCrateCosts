@@ -16,7 +16,7 @@ for _, catalogue in ipairs({M.crates, M.quests}) do
 end
 
 M.quantities = quantities
-function M.compactBook(id, book)
+function M.compactBook(id, book, shoppingQuantity)
     local maximum=1
     for amount in pairs(quantities[id]) do maximum=math.max(maximum,amount) end
     local prices={}
@@ -48,6 +48,11 @@ function M.compactBook(id, book)
         end
     end
     for q=1,maximum do prices[q]=prices[q] or false end
+    if shoppingQuantity and shoppingQuantity>maximum then
+        local stock=0
+        for _,lot in ipairs(book.lots) do stock=stock+lot[1] end
+        prices[shoppingQuantity]=stock>=shoppingQuantity and M.quote(book,shoppingQuantity) or false
+    end
     book.quotes=prices
     book.lots = nil
     return book

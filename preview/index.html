@@ -12,20 +12,22 @@ td{padding:2px 8px;height:24px;border:0}td:first-child{width:29%}th:nth-child(2)
 td button{color:#e1ded7;padding:0;border:0;background:transparent}td button:hover{background:transparent}
 .item-icon{display:inline-block;width:18px;height:18px;background-image:url(data:image/webp;base64,__FCC_ATLAS__);vertical-align:middle;box-shadow:0 0 0 1px #111;margin:0 6px 0 1px}
 .goods{white-space:nowrap}.detail{border-top:1px solid #464139}
+#planPanel{margin:8px 12px;border:1px solid #534e46}#planPanel ul{padding-left:0;list-style:none}#planPanel li{padding:3px 0}#planPanel button{margin-left:4px}#basketTotal{margin-left:12px}
 </style>
 <main><header><h1>Аукционный дом</h1><small>Forever Crate Costs · предпросмотр</small></header>
 <nav aria-label="Раздел"><button id="crates" class="active">Ящики</button><button id="quests">Задания</button></nav>
 <section><div class="toolbar"><input id="search" type="search" placeholder="Поиск по названию или ID" aria-label="Поиск">
 <label>Цены <select id="source"><option value="synthetic">Синтетические</option><option value="real">Реальные</option></select></label>
-<label>Сортировка <select id="sort"><option value="full">Полная стоимость</option><option value="missing">Докупить</option><option value="name">Название</option></select></label><button id="direction" aria-label="Направление сортировки">↑</button>
-<label><input type="checkbox" id="owned">В сумках</label></div><p id="summary" class="muted" aria-live="polite"></p></section>
-<div class="board"><table><thead><tr><th>Предмет</th><th>Что сдать</th><th>Можно сдать</th><th>Докупить</th><th>Полная цена</th><th>К средней</th></tr></thead><tbody id="rows"></tbody></table></div>
-<footer>Изменения сумок действуют только в предпросмотре. Все суммы указаны за одну сдачу.</footer></main>
+<label>Сортировка <select id="sort"><option value="full">Полная стоимость</option><option value="missing">Докупить</option><option id="repSort" value="rep" hidden>За 100 репутации</option><option value="name">Название</option></select></label><button id="direction" aria-label="Направление сортировки">↑</button>
+<label><input type="checkbox" id="owned">В сумках</label><label><input type="checkbox" id="ready">Можно сдать</label></div><p id="summary" class="muted" aria-live="polite"></p></section>
+<div class="board"><table><thead><tr><th>Предмет</th><th>Что сдать</th><th>Можно сдать</th><th>Докупить</th><th id="priceHead">Полная цена</th><th>К средней</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><button id="openPlan" aria-expanded="false">Список покупок</button><span id="basketTotal" aria-live="polite"></span></footer>
+<section id="planPanel" hidden><div id="planContents"></div></section></main>
 <script type="application/json" id="dataset">__FCC_DATA__</script>
 <script>
 "use strict";
 const D=JSON.parse(document.querySelector("#dataset").textContent), $=id=>document.getElementById(id);
-const inventory=new Map(), selections=new Map(), expanded=new Set(), coins=new Intl.NumberFormat("ru");
+const inventory=new Map(), basket=new Map(), selections=new Map(), expanded=new Set(), coins=new Intl.NumberFormat("ru");
 const state={group:"crate",descending:false}, names=D.reference.items;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fold=s=>String(s??"").toLocaleLowerCase("ru").replace(/ё/g,"е");
@@ -42,7 +44,8 @@ function info(id,e,s){
  const best=(field)=>choices.filter(a=>a[field]!=null).sort((a,b)=>a[field]-b[field]||a.i-b.i)[0];
  const picked=Number.isInteger(selected)?choices[selected]:null;
  return {full:(picked??best("full"))?.full??null,missing:(picked??best("missing"))?.missing??null,
- opt:picked?.i??best("full")?.i??0,ready:e.options.length?Math.min(have(id),e.options.reduce((n,[k,q])=>n+Math.floor(have(k)/q),0)):have(id)}
+ rep:e.rep&&best("full")?best("full").full*100/e.rep:null,
+ planOpt:picked?.i??best("missing")?.i??best("full")?.i??0, opt:picked?.i??best("full")?.i??0,ready:e.options.length?Math.min(have(id),e.options.reduce((n,[k,q])=>n+Math.floor(have(k)/q),0)):have(id)}
 }
 function label(id){return names[id]?.ru??id}
 function icon(id){
@@ -50,20 +53,42 @@ function icon(id){
  return Number.isInteger(slot)?'<span aria-hidden="true" class="item-icon" style="background-position:'+(-18*(slot%16))+'px '+(-18*Math.floor(slot/16))+'px"></span>':'';
 }
 function selector(item,value){return '<label>'+esc(label(item))+' в сумках <input inputmode="numeric" min="0" max="999999" type="number" data-item="'+item+'" value="'+value+'"></label>'}
+function drawPlan(scan){
+ const need=new Map(), entries=[];
+ let count=0,total=0;
+ const add=(id,n)=>need.set(String(id),(need.get(String(id))??0)+n);
+ for(const [id,pick] of basket){
+   const entry=D.reference.entries[id], option=entry.options[pick.option];
+   count+=pick.count; add(id,pick.count);
+   if(option)add(option[0],option[1]*pick.count);
+   entries.push('<li>'+icon(id)+esc(label(id))+' × '+pick.count+' <button data-change="-1" data-id="'+id+'" aria-label="Уменьшить количество">−</button><button data-change="1" data-id="'+id+'" aria-label="Увеличить количество">+</button></li>');
+ }
+ const items=[...need].sort(([a],[b])=>label(a).localeCompare(label(b),"ru")).map(([id,q])=>{
+   const missing=Math.max(0,q-have(id)), price=cost(D.reference.entries[id]?.bound?null:unit(id,scan),missing);
+   total=sum(total,price);
+   return '<li data-need="'+id+'">'+icon(id)+esc(label(id))+' · Нужно '+q+' · Есть '+have(id)+' · Докупить '+missing+' · '+money(price)+'</li>';
+ });
+ $("basketTotal").innerHTML=count?'Сдач: '+count+' · Докупить: '+(total==null?'цена неизвестна':money(total)):'Отметьте ящики или заказы для покупки.';
+ $("planContents").innerHTML=count?'<ul>'+entries.join("")+'</ul><ul>'+items.join("")+'</ul>':'Список покупок пуст.';
+}
 function render(){
  const real=$("source").value==="real",scans=D.synthetic.scans,last=scans[scans.length-1],query=fold($("search").value).trim(),sort=$("sort").value;
- const rows=Object.entries(D.reference.entries).filter(([id,e])=>(e.kind==="crate")===(state.group==="crate")&&(!$("owned").checked||have(id)>0)&&(!query||fold([id,label(id),e.quest,e.turnInRu,...e.options.map(o=>label(o[0]))].join(" ")).includes(query))).map(([id,e])=>({id,e,...info(id,e,last)}));
+ $("repSort").hidden=state.group!=="quest";
+ $("priceHead").textContent=sort==="rep"?"За 100 реп.":"Полная цена";
+ drawPlan(last);
+ const rows=Object.entries(D.reference.entries).filter(([id,e])=>(e.kind==="crate")===(state.group==="crate")&&(!$("owned").checked||have(id)>0)&&(!query||fold([id,label(id),e.quest,e.turnInRu,...e.options.map(o=>label(o[0]))].join(" ")).includes(query))).map(([id,e])=>({id,e,...info(id,e,last)})).filter(r=>!$("ready").checked||r.ready>0);
  rows.sort((a,b)=>{if(sort!=="name"){if((a[sort]==null)!==(b[sort]==null))return a[sort]==null?1:-1;const d=(a[sort]??0)-(b[sort]??0);if(d)return state.descending?-d:d}return (state.descending&&sort==="name"?-1:1)*label(a.id).localeCompare(label(b.id),"ru")||Number(a.id)-Number(b.id)});
  $("summary").textContent=rows.length+" записей · "+(real?"Обезличенные наблюдения Auctionator. Дневные значения не образуют снимок комплекта.":"10 учебных сканирований · фиксированный seed "+D.synthetic.seed);
- $("rows").innerHTML=rows.map(({id,e,full,missing,ready,opt})=>{
+ $("rows").innerHTML=rows.map(({id,e,full,missing,ready,opt,rep})=>{
  const series=real?[]:scans.map(s=>info(id,e,s).full),valid=series.filter(p=>p!=null),mean=valid.length?valid.reduce((a,b)=>a+b)/valid.length:null;
  const pct=full!=null&&mean?100*(full-mean)/mean:null;
  const variant=e.options[opt];
  const goods=variant?icon(variant[0])+esc(label(variant[0]))+' ×'+variant[1]:(e.bound?icon(id)+esc(label(id)):'—');
- let row='<tr><td><button data-toggle="'+id+'" aria-expanded="'+expanded.has(id)+'">'+(expanded.has(id)?"▾ ":"▸ ")+icon(id)+esc(label(id))+'</button></td><td class="goods">'+goods+'</td><td>'+ready+'</td><td>'+money(missing)+'</td><td>'+money(full)+'</td><td class="'+(pct>0?"up":"down")+'">'+(pct==null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%")+'</td></tr>';
+ let row='<tr><td><input type="checkbox" aria-label="В список покупок" data-pick="'+id+'" '+(basket.has(id)?"checked":"")+'> <button data-toggle="'+id+'" aria-expanded="'+expanded.has(id)+'">'+(expanded.has(id)?"▾ ":"▸ ")+icon(id)+esc(label(id))+'</button></td><td class="goods">'+goods+'</td><td>'+ready+'</td><td>'+money(missing)+'</td><td>'+money(sort==="rep"?rep:full)+'</td><td class="'+(pct>0?"up":"down")+'">'+(pct==null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%")+'</td></tr>';
  if(!expanded.has(id))return row;
  const sel=selections.get(id),options=e.options.map(([k,q],i)=>'<option value="'+i+'" '+(sel===i?"selected":"")+'>'+esc(label(k))+' × '+q+'</option>').join("");
  row+='<tr><td colspan="6" class="detail">'+(options?'<label>Вариант <select data-variant="'+id+'"><option value="">Самый дешёвый</option>'+options+'</select></label>':'')+selector(id,have(id))+(variant?selector(variant[0],have(variant[0])):'');
+ if(e.rep)row+='<p>Базовая репутация: '+e.rep+' · За 100 реп.: '+money(rep)+'</p>';
  if(e.turnInRu)row+='<p>'+esc(e.turnInRu)+'</p>';
  if(variant)row+='<p>Требуется '+variant[1]+' · не хватает '+Math.max(0,variant[1]-have(variant[0]))+'</p>';
  row+='<details><summary>История цен</summary><div class="history">';
@@ -71,10 +96,31 @@ function render(){
  else row+='<p>Средняя '+money(mean)+'</p>'+series.map((v,i)=>'<span>№'+(i+1)+' · '+money(v)+'</span>').join("");
  return row+'</div></details></td></tr>'}).join("")||'<tr><td colspan="6">Нет совпадений</td></tr>';
 }
-for(const [id,group] of [["crates","crate"],["quests","quest"]])$(id).onclick=()=>{state.group=group;$("crates").classList.toggle("active",group==="crate");$("quests").classList.toggle("active",group==="quest");render()};
-for(const id of ["search","source","sort","owned"])$(id).addEventListener(id==="search"?"input":"change",render);
+for(const [id,group] of [["crates","crate"],["quests","quest"]])$(id).onclick=()=>{state.group=group;if(group==="crate"&&$("sort").value==="rep")$("sort").value="full";$("crates").classList.toggle("active",group==="crate");$("quests").classList.toggle("active",group==="quest");render()};
+for(const id of ["search","source","sort","owned","ready"])$(id).addEventListener(id==="search"?"input":"change",render);
 $("direction").onclick=()=>{state.descending=!state.descending;$("direction").textContent=state.descending?"↓":"↑";render()};
 $("rows").onclick=e=>{const b=e.target.closest("[data-toggle]");if(b){const id=b.dataset.toggle;if(expanded.has(id))expanded.delete(id);else expanded.add(id);render()}};
-$("rows").onchange=e=>{const t=e.target;if(t.dataset.item){inventory.set(t.dataset.item,Math.min(999999,Math.max(0,Math.floor(Number(t.value)||0))));render()}if(t.dataset.variant){if(t.value==="")selections.delete(t.dataset.variant);else selections.set(t.dataset.variant,Number(t.value));render()}};
+$("rows").onchange=e=>{
+ const t=e.target,scan=D.synthetic.scans[D.synthetic.scans.length-1];
+ if(t.dataset.pick){
+   const id=t.dataset.pick;
+   if(t.checked)basket.set(id,{count:1,option:info(id,D.reference.entries[id],scan).planOpt});
+   else basket.delete(id);
+ }
+ if(t.dataset.item)inventory.set(t.dataset.item,Math.min(999999,Math.max(0,Math.floor(Number(t.value)||0))));
+ if(t.dataset.variant){
+   const id=t.dataset.variant;
+   if(t.value==="")selections.delete(id);else selections.set(id,Number(t.value));
+   if(basket.has(id))basket.get(id).option=info(id,D.reference.entries[id],scan).planOpt;
+ }
+ render();
+};
+$("openPlan").onclick=()=>{const p=$("planPanel");p.hidden=!p.hidden;$("openPlan").setAttribute("aria-expanded",String(!p.hidden))};
+$("planContents").onclick=e=>{
+ const b=e.target.closest("[data-change]");if(!b)return;
+ const pick=basket.get(b.dataset.id);pick.count+=Number(b.dataset.change);
+ if(!pick.count)basket.delete(b.dataset.id);
+ render();
+};
 render();
 </script></html>

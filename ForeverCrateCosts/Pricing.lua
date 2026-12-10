@@ -58,12 +58,14 @@ local function orderPrice(a,b,desc,tie)
     if desc then return a>b end
     return a<b
 end
-function M.bagCounts(api, firstBag, lastBag, crates)
-    local found, known={},{}
+function M.bagCounts(api, firstBag, lastBag, crates, tracked)
+    local found, known={},tracked or {}
     if not api or not api.GetContainerNumSlots or not api.GetContainerItemInfo then return found end
-    for _,crate in ipairs(crates) do
-        known[crate[1]]=true
-        for _,opt in ipairs(crate[5]) do known[opt[1]]=true end
+    if not tracked then
+        for _,crate in ipairs(crates) do
+            known[crate[1]]=true
+            for _,opt in ipairs(crate[5]) do known[opt[1]]=true end
+        end
     end
     for bag=firstBag,lastBag do
         local slots=api.GetContainerNumSlots(bag) or 0
@@ -94,7 +96,7 @@ local function searchEntry(crate, locale)
     indexes[locale][crate] = entry
     return entry
 end
-function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inventory)
+function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inventory, readyOnly)
     locale=locale or 3
     local rows={}
     local q=M.fold(search):match("^%s*(.-)%s*$")
@@ -128,10 +130,17 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             local first=options[1]
             local best,matCost
             if first and first.price then best,matCost=first.opt,first.price end
-            rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,
-                label=entry.short,key=entry.key,owned=inBags,haveBox=haveBox,ready=crate.delivery and haveBox or math.min(haveBox,ready),
-                missingOption=missingOption,shortfall=crate.delivery and missingBox or cheapestMissing,market=crate.delivery and marketBox or marketBox and matCost and marketBox+matCost,total=crate.delivery and box or box and matCost and box+matCost or nil,
-                allMat=allMat,all=allMat and books[crate[1]]~=nil and not books[crate[1]].uncertain}
+            local readyCount=crate.delivery and haveBox or math.min(haveBox,ready)
+            if not readyOnly or readyCount>0 then
+                local complete=allMat and books[crate[1]]~=nil and not books[crate[1]].uncertain
+                local repCost
+                if complete and crate.rep and marketBox and matCost then repCost=(marketBox+matCost)*100/crate.rep end
+                rows[#rows+1]={crate=crate,box=box,best=best,mat=matCost,options=options,repCost=repCost,
+                    label=entry.short,key=entry.key,owned=inBags,haveBox=haveBox,ready=readyCount,
+                    missingOption=missingOption,shortfall=crate.delivery and missingBox or cheapestMissing,
+                    market=crate.delivery and marketBox or marketBox and matCost and marketBox+matCost,
+                    total=crate.delivery and box or box and matCost and box+matCost or nil,allMat=allMat,all=complete}
+            end
         end
     end
     table.sort(rows,function(a,b)
@@ -142,7 +151,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             if desc and a.key~=b.key then return a.key>b.key end
             return tie
         end
-        local k=sortBy=="fill" and "mat" or sortBy=="shortfall" and "shortfall" or "market"
+        local k=sortBy=="rep" and "repCost" or sortBy=="fill" and "mat" or sortBy=="shortfall" and "shortfall" or "market"
         return orderPrice(a[k],b[k],desc,tie)
     end)
     return rows

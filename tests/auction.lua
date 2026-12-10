@@ -50,6 +50,7 @@ function widget:SetText(s)
     if self.kind=="EditBox" then self:run("OnTextChanged") end
 end
 function widget:GetText() return self.text end
+function widget:SetChecked(value) self.checked=value end
 function widget:SetEnabled(v) self.disabled=not v end
 function widget:Click() if not self.disabled then self:run("OnClick") end end
 function widget:SetTitle(s) self.title=s end
@@ -335,6 +336,43 @@ assert(#requests==beforeMiss+1 and requests[#requests].id==writ)
 event("ITEM_SEARCH_RESULTS_UPDATED",{itemID=writ}); step()
 assert(timer.cancelled and row().result.market==nil)
 C_AuctionHouse.GetItemKeyInfo=originalKeyInfo
+local beforeRetry=#requests
+button("Повторить: 1"):Click(); step()
+assert(#requests==beforeRetry+1 and requests[#requests].id==8069)
+event("COMMODITY_SEARCH_RESULTS_UPDATED",8069); step()
+assert(timer.cancelled and row().result.market==4530)
+button("За 100 реп."):Click()
+assert(row().result.repCost==4530*100/row().result.crate.rep)
+row().select:Click()
+assert(ForeverCrateCostsShopping[writ].count==1)
+button("Список покупок"):Click()
+local planned=find(function(o) return o.entry and o.entry.id==writ and o:IsVisible() end)
+assert(planned and planned.entry.count==1)
+planned.plus:Click(); assert(ForeverCrateCostsShopping[writ].count==2)
+local function material() return find(function(o) return o.item and o.item.id==8069 and o:IsVisible() end) end
+assert(material().item.missing==350)
+lots[8069]={{quantity=400,unitPrice=20}}
+scan:Click()
+for i=1,2 do
+    step()
+    local requested=requests[#requests].id
+    if requested==writ then event("ITEM_SEARCH_RESULTS_UPDATED",{itemID=writ})
+    else assert(requested==8069); event("COMMODITY_SEARCH_RESULTS_UPDATED",8069) end
+    step()
+end
+assert(timer.cancelled)
+assert(material().item.cost==7000,"price the combined deficit beyond one turn-in")
+local searched
+function root:SetSearchText(value) searched=value; return true end
+root.SearchBar.StartSearch=function() assert(searched==M.itemLabels[8069][4]) end
+material():Click()
+assert(root:GetDisplayMode()==AuctionHouseFrameDisplayMode.Buy)
+tab:Click()
+button("Закрыть список"):Click()
+button("Можно сдать"):Click()
+assert(not find(function(o) return o.result and o:IsVisible() end))
+button("[Можно сдать]"):Click()
+assert(row().result.crate[1]==writ)
 -- Seven snapshots in the existing SavedVariables format, written by 1.5.0.
 local history={}
 for i,p in ipairs({53,51,55,40,57,48,56}) do

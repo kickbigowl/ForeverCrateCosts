@@ -34,6 +34,11 @@ def build(out):
             assert archive.read("ForeverCrateCosts/"+p.name)==p.read_bytes()
     data={key:json.loads((ROOT/path).read_text()) for key,path in
           (("reference","data/reference/catalog.json"),("synthetic","data/synthetic/snapshots.json"),("real","data/market/observed.json"))}
+    writs={entry["quest"]:entry for entry in data["reference"]["entries"].values() if entry["kind"]=="writ"}
+    rewards=re.findall(r"questID=(\d+), rep=(\d+)",(ADDON/"Quests.lua").read_text())
+    assert len(rewards)==len(writs) and {int(q) for q,_ in rewards}==writs.keys()
+    for quest,rep in rewards:
+        writs[int(quest)]["rep"]=int(rep)
     data["iconSlots"]=json.loads((ROOT/"preview/icon-slots.json").read_text())
     assert data["iconSlots"].keys()==data["reference"]["items"].keys()
     atlas=base64.b64encode((ROOT/"preview/item-icons.webp").read_bytes()).decode("ascii")

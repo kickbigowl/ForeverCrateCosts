@@ -32,6 +32,10 @@ local bagsOnly, bags = false, {}
 local catalog=M.crates
 local sections, snapshots={},{}
 local itemHeader, footer
+local readyOnly, readyButton, retryButton, repButton=false
+local planButton, planPanel, planPage, planRows, planPrev, planNext, planPageText
+local plan, selection, start, planHint
+local pageSize=8
 local function quests() return catalog==M.quests end
 local function entryLabel()
     return quests() and T("Бланк","Writ / item") or T("Пустой ящик","Empty crate")
@@ -46,7 +50,7 @@ local function readBags()
     local idx=Enum and Enum.BagIndex
     local first=idx and idx.Backpack or 0
     local last=idx and (idx.ReagentBag or idx.Bag_4) or NUM_BAG_SLOTS or 4
-    bags=M.bagCounts(C_Container,first,last,catalog)
+    bags=M.bagCounts(C_Container,first,last,catalog,M.tracked)
     if started then diagnostics.bagReads=diagnostics.bagReads+1; diagnostics.bagMs=diagnostics.bagMs+clock()-started end
 end
 function M.readBank()
@@ -86,6 +90,11 @@ local function readCache()
     for _,entry in ipairs(catalog) do
         if not entry.bound then add(entry[1]) end
         for _,option in ipairs(entry[5]) do add(option[1]) end
+    end
+    for id,pick in pairs(selection or {}) do
+        if not M.shoppingEntries[id].bound then add(id) end
+        local opt=M.pickOption(M.shoppingEntries[id],pick.option)
+        if opt then add(opt[1]) end
     end
     cacheDirty=false
     if started then diagnostics.cacheMs=diagnostics.cacheMs+clock()-started end
@@ -184,6 +193,10 @@ local function tooltip(w)
         GameTooltip:AddLine(T("Обновлено: ","Updated: ")..date("%d.%m %H:%M",stats.time))
         if stats.delta then GameTooltip:AddLine(T("Изменение: ","Change: ")..(stats.delta<0 and "-" or "+")..money(math.abs(stats.delta))) end
     end
+    if row.crate.rep then
+        local per100=row.repCost and math.floor(row.repCost+.5)
+        GameTooltip:AddLine(string.format(T("Базовая репутация: %d · За 100 реп.: %s","Base reputation: %d · Per 100 rep: %s"),row.crate.rep,money(per100)))
+    end
     local totalHistory=rowHistory(row,w.option)
     if totalHistory then
         GameTooltip:AddLine(T("Стоимость сдачи · ","Turn-in cost · ")..totalHistory,.83,.88,.92,true)
@@ -230,6 +243,56 @@ local function tooltip(w)
     GameTooltip:Show()
 end
 local render
+local function changePick(row,option)
+    local id=row.crate[1]
+    if selection[id] and not option then selection[id]=nil
+    else
+        local opt=option and option.opt or row.missingOption or row.best or row.crate[5][1]
+        selection[id]={count=selection[id] and selection[id].count or 1,option=opt and opt[1]}
+    end
+    cacheDirty=true
+    if mode=="cache" then readCache() end
+    render()
+end
+
+local function auctionSearch(item)
+    if not item or item.bound then return end
+    local root=AuctionHouseFrame
+    root:SetDisplayMode(AuctionHouseFrameDisplayMode.Buy)
+    if root:SetSearchText(item.name) then root.SearchBar:StartSearch() end
+end
+
+local function drawPlan()
+    local lines=#plan.entries+#plan.items
+    local pages=math.max(1,math.ceil(lines/pageSize))
+    planPage=math.min(pages,math.max(1,planPage))
+    planPrev:SetEnabled(planPage>1)
+    planNext:SetEnabled(planPage<pages)
+    planPageText:SetText(planPage.." / "..pages)
+    planHint:SetText(lines==0 and T("Список пуст. Отметьте ящики или заказы в таблице.","Select crates or writs in the table.") or "")
+    for i,w in ipairs(planRows) do
+        local index=(planPage-1)*pageSize+i
+        local entry=plan.entries[index]
+        local item=plan.items[index-#plan.entries]
+        w.entry,w.item=entry,item
+        w:SetShown(entry~=nil or item~=nil)
+        w.minus:SetShown(entry~=nil); w.plus:SetShown(entry~=nil)
+        if entry then
+            w.label:SetText(entry.count.." × "..entry.name)
+            w.detail:SetText(entry.option and labelOpt(entry.option) or "")
+        elseif item then
+            w.label:SetText(item.name)
+            w.detail:SetText(string.format(T("Нужно %d · Есть %d · Докупить %d","Need %d · Have %d · Buy %d"),item.need,item.have,item.missing).."   "..money(item.cost,true))
+        end
+    end
+end
+
+local function scanProgress()
+    local label=M.itemLabels[job.ids[job.i]]
+    status:SetText(string.format(T("%d/%d · %s · %s · Пропуски: %d","%d/%d · %s · %s · Skipped: %d"),
+        job.checked+job.missed,#job.ids,label and name(label) or "",job.phase or T("В очереди","Queued"),job.missed))
+end
+
 local visibleRows={}
 local function rowHeight()
     return (quests() or #visits>0) and 34 or 22
@@ -274,7 +337,7 @@ local function drawRows(offset)
             w.shade:SetAllPoints()
             w.toggle=CreateFrame("Button",nil,w)
             w.toggle:SetSize(16,19)
-            w.toggle:SetPoint("TOPLEFT",1,-1)
+            w.toggle:SetPoint("TOPLEFT",20,-1)
             local marker=front(w.toggle,"+",16,0,-3,"GameFontNormalSmall")
             marker:SetJustifyH("CENTER")
             w.toggle:SetFontString(marker)
@@ -286,9 +349,13 @@ local function drawRows(offset)
                     render()
                 end
             end)
-            w.itemIcon=itemIcon(w,18)
+            w.select=CreateFrame("CheckButton",nil,w,"UICheckButtonTemplate")
+            w.select:SetSize(19,19)
+            w.select:SetPoint("TOPLEFT",1,-1)
+            w.select:SetScript("OnClick",function() changePick(w.result,w.option) end)
+            w.itemIcon=itemIcon(w,37)
             w.goodsIcon=itemIcon(w,247)
-            w.a=front(w,"",177,38,-4)
+            w.a=front(w,"",158,57,-4)
             w.place=front(w,"",412,38,-19,"GameFontHighlightSmall")
             w.place:SetTextColor(.69,.67,.61)
             w.l=front(w,"",27,218,-4,"GameFontHighlightSmall")
@@ -316,6 +383,8 @@ local function drawRows(offset)
         end
         w.history:SetText(rowHistory(row,option) or "")
         w.result,w.option=row,option
+        local picked=selection[row.crate[1]]
+        w.select:SetChecked(picked and (not option or picked.option==option.opt[1]) or false)
         if option then
             w.toggle:Hide()
             w.shade:SetColorTexture(.32,.30,.26,.13)
@@ -341,7 +410,7 @@ local function drawRows(offset)
                 w.b:SetText(row.allMat and mode=="live" and T("Нет лотов","No stock") or "")
             end
             w.c:SetText(money(row.shortfall,true))
-            w.d:SetText(amount(row.mat,not row.allMat))
+            w.d:SetText(sortBy=="rep" and money(row.repCost and math.floor(row.repCost+.5),true) or amount(row.mat,not row.allMat))
             w.e:SetText(amount(row.market,not row.all))
         end
         w:Show()
@@ -354,13 +423,23 @@ render=function()
     local settings=M.storage().settings
     settings.sort,settings.desc,settings.level,settings.bags=sortBy,descending,levelOnly,bagsOnly
     settings.expanded=expanded
+    settings.ready=readyOnly
     for dataset,b in pairs(sections) do
         b:SetEnabled(not job and dataset~=catalog)
     end
     itemHeader:SetText(quests() and T("Что сдать","Requested goods") or T("Дешёвый набор","Cheapest fill"))
     headers.fill.label=quests() and T("Товар","Goods") or T("Набор","Fill")
-    footer:SetText(quests() and T("«Докупить» учитывает сумки. Полная цена включает бланк и товар.","To buy uses bag contents. Full value includes the writ and goods.")
-        or T("Наведи курсор на ящик, чтобы увидеть цены всех наборов.  * Данные неполные.","Hover over a crate for bundle prices.  * Incomplete data."))
+    plan=M.shoppingList(selection,bags,data(),ru and 4 or 3)
+    footer:SetText(plan.count>0 and string.format(T("Сдач: %d · Докупить: %s","Turn-ins: %d · To buy: %s"),plan.count,plan.total and money(plan.total,true) or T("цена неизвестна","unknown cost")) or T("Отметьте ящики или заказы для покупки.","Select crates or writs to plan purchases."))
+    planButton:SetText(planPanel:IsShown() and T("Закрыть список","Close list") or T("Список покупок","Shopping list"))
+    if planPanel:IsShown() then drawPlan() end
+    readyButton:SetText(readyOnly and T("[Можно сдать]","[Ready]") or T("Можно сдать","Ready"))
+    readyButton:SetEnabled(not job and not planPanel:IsShown() and not not bagAPI())
+    repButton:SetShown(quests()); repButton:SetEnabled(not job and not planPanel:IsShown())
+    repButton:SetText(sortBy=="rep" and T("[За 100 реп.]","[Per 100 rep]") or T("За 100 реп.","Per 100 rep"))
+    if sortBy=="rep" then headers.fill.label=T("За 100 реп.","Per 100 rep") end
+    retryButton:SetShown(not job and doneAt and #doneAt.failed>0 or false)
+    if doneAt then retryButton:SetText(string.format(T("Повторить: %d","Retry: %d"),#doneAt.failed)) end
     bagButton:SetText(bagsOnly and T("Только сумки","Bags only") or T("В сумках","In bags"))
     bagButton:SetEnabled(not job and not not bagAPI())
     headers.shortfall.label=T("Докупить","To buy")
@@ -373,7 +452,7 @@ render=function()
         status:SetText(string.format(T("Auctionator: %d / %d цен. Оценка по сохранённым ценам.",
             "Auctionator: %d / %d prices. Cached estimates; stock not checked."),cacheCount,cacheTotal))
     elseif job then
-        status:SetText(string.format(T("Ответы: %d / %d    С ценой: %d    Пропущено: %d","Checked %d / %d    Priced: %d    Skipped: %d"),job.checked,#job.ids,job.priced,job.missed)..(job.phase and ("   "..job.phase.." #"..job.ids[job.i]) or ""))
+        scanProgress()
     elseif doneAt then
         local looked=doneAt.checked
         status:SetText(string.format(T("Проверено: %d из %d, %s. Пропущено: %d.","Checked %d of %d at %s. Skipped: %d."),looked,doneAt.count,doneAt.time,doneAt.missed))
@@ -382,9 +461,9 @@ render=function()
         status:SetText(M.auctionator.available() and T("Нажми «Обновить цены», чтобы проверить лоты.","Refresh prices to check listings.") or T("Auctionator недоступен. «Обновить цены» проверит выбранные предметы.","Auctionator unavailable. Refresh prices checks selected items."))
     end
     for id,h in pairs(headers) do
-        h:SetText(h.label..(id==sortBy and (descending and " |TInterface\\Buttons\\Arrow-Down-Down:10|t" or " |TInterface\\Buttons\\Arrow-Up-Up:10|t") or ""))
+        h:SetText(h.label..((id==sortBy or (id=="fill" and sortBy=="rep")) and (descending and " |TInterface\\Buttons\\Arrow-Down-Down:10|t" or " |TInterface\\Buttons\\Arrow-Up-Up:10|t") or ""))
     end
-    local rows=M.visible(M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags),expanded,sortBy)
+    local rows=M.visible(M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags,readyOnly),expanded,sortBy)
     emptyState:SetShown(#rows==0)
     emptyState:SetText(bagsOnly and next(bags)==nil and T("В сумках нет предметов из этого списка.",
         "No items from this list in your bags.") or T("Нет совпадений.","No matching entries."))
@@ -401,13 +480,17 @@ end
 local function stop()
     if ticker then ticker:Cancel(); ticker=nil end
     if job then
-        doneAt={count=#job.ids,checked=job.checked,missed=job.missed,issue=job.issue,lastMiss=job.lastMiss,time=date("%H:%M")}
+        if job.issue and job.ids[job.i] and job.failed[#job.failed]~=job.ids[job.i] then
+            job.failed[#job.failed+1]=job.ids[job.i]
+        end
+        doneAt={failed=job.failed,count=#job.ids,checked=job.checked,missed=#job.failed,issue=job.issue,lastMiss=job.lastMiss,time=date("%H:%M")}
         job=nil
     end
     render()
 end
 local function advance(missed,reason)
     if missed then
+        job.failed[#job.failed+1]=job.ids[job.i]
         job.lastMiss=string.format("%s (#%d)",reason or T("Неполные данные","Incomplete data"),job.ids[job.i])
         job.missed=job.missed+1
         job.consecutiveMisses=job.consecutiveMisses+1
@@ -455,6 +538,8 @@ local function receive(kind, key)
             or (key.itemLevel or 0)~=(requested.itemLevel or 0)
             or (key.battlePetSpeciesID or 0)~=(requested.battlePetSpeciesID or 0) then return end
     end
+    job.phase=T("Чтение лотов","Reading listings")
+    scanProgress()
     job.kind,job.mark=kind,key
     job.wait=nil
     job.lastPhase=GetTime()
@@ -499,7 +584,7 @@ local function saveBook(id)
         end
     end
     if isCommodity then table.sort(lots,function(a,b) return a[2]<b[2] end) end
-    local book=M.compactBook(id,{commodity=isCommodity,lots=lots,uncertain=uncertain,time=date("%H:%M")})
+    local book=M.compactBook(id,{commodity=isCommodity,lots=lots,uncertain=uncertain,time=date("%H:%M")},job.needs[id])
     books[id]=book
     if market then
         if not uncertain then
@@ -540,6 +625,7 @@ local function tick()
     end
     if job.wait or now<soon then return end
     if AH.IsThrottledMessageSystemReady and not AH.IsThrottledMessageSystemReady() then
+        if job.phase~=T("Ожидание аукциона","Waiting for auction") then job.phase=T("Ожидание аукциона","Waiting for auction"); scanProgress() end
         if now-job.lastPhase>45 then job.issue=T("Аукцион занят","Auction busy"); stop() end
         return
     end
@@ -566,6 +652,8 @@ local function tick()
     if job.kind then
         if job.page>=100 then job.issue=T("Слишком много страниц","Page limit reached"); stop(); return end
         job.page=job.page+1
+        job.phase=T("Страница ","Page ")..(job.page+1)
+        scanProgress()
         if job.kind=="commodity" then ok,result=pcall(AH.RequestMoreCommoditySearchResults,job.mark)
         else ok,result=pcall(AH.RequestMoreItemSearchResults,job.mark) end
         if ok and result then job.wait=nil end
@@ -573,15 +661,14 @@ local function tick()
         local orders=Enum.AuctionHouseSortOrder
         local order=info.isCommodity and orders.Price or orders.Buyout
         local send=info.isEquipment and AH.SendSellSearchQuery or AH.SendSearchQuery
-        local wasLoading=job.keySince~=nil
         job.keySince=nil
         job.phase=T("Запрос","Searching")
-        if wasLoading then render() end
+        scanProgress()
         ok,result=pcall(send,job.requestKey,{{sortOrder=order,reverseSort=false}},true)
     end
     if not ok then job.issue=tostring(result); stop() end
 end
-local function start()
+start=function(retryIds)
     if job then stop(); return end
     if not AH or not AH.SendSearchQuery or not AH.SendSellSearchQuery or not AH.GetItemKeyInfo or not AH.MakeItemKey then
         status:SetText(T("Нет подходящего API аукциона.","The auction API is unavailable.")); return
@@ -591,10 +678,23 @@ local function start()
     local function add(id)
         if not seen[id] then ids[#ids+1]=id; seen[id]=true end
     end
-    local rows=M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags)
-    for _,row in ipairs(rows) do
-        for _,opt in ipairs(row.crate[5]) do add(opt[1]) end
-        if not row.crate.bound then add(row.crate[1]) end
+    local needs={}
+    local currentPlan=M.shoppingList(selection,bags,data(),ru and 4 or 3)
+    for _,item in ipairs(currentPlan.items) do
+        needs[item.id]=item.missing
+    end
+    if retryIds then
+        for _,id in ipairs(retryIds) do add(id) end
+    elseif planPanel:IsShown() then
+        for _,item in ipairs(currentPlan.items) do
+            if item.missing>0 and not item.bound then add(item.id) end
+        end
+    else
+        local rows=M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags,readyOnly)
+        for _,row in ipairs(rows) do
+            for _,opt in ipairs(row.crate[5]) do add(opt[1]) end
+            if not row.crate.bound then add(row.crate[1]) end
+        end
     end
     if #ids==0 then
         render()
@@ -606,7 +706,7 @@ local function start()
     doneAt=nil
     -- Refresh only this filter. An unanswered request must not show a stale quote.
     for _,id in ipairs(ids) do books[id]=nil end
-    job={checked=0,missed=0,consecutiveMisses=0,priced=0,ids=ids,i=1,page=0,lastPhase=GetTime()}
+    job={needs=needs,failed={},checked=0,missed=0,consecutiveMisses=0,priced=0,ids=ids,i=1,page=0,lastPhase=GetTime()}
     ticker=C_Timer.NewTicker(.15,function()
         local ok,err=pcall(tick)
         if not ok and job then job.issue=tostring(err); stop() end
@@ -622,11 +722,12 @@ local function buildPane()
     tableInset:SetPoint("BOTTOMRIGHT",-6,26)
     local function switch(dataset)
         if job or catalog==dataset then return end
-        snapshots[catalog]={books=books,doneAt=doneAt}
+        snapshots[catalog]={doneAt=doneAt}
         catalog=dataset
         cacheDirty=true
         local state=snapshots[catalog] or {}
-        books,doneAt=state.books or {},state.doneAt
+        doneAt=state.doneAt
+        if not quests() and sortBy=="rep" then sortBy,descending="total",false end
         if mode=="cache" then readCache() end
         readBags()
         searchBox:SetText("")
@@ -648,7 +749,7 @@ local function buildPane()
         scroll:SetVerticalScroll(0)
         render()
     end)
-    scan=button(content,T("Обновить цены","Refresh prices"),139,481,-7,start)
+    scan=button(content,T("Обновить цены","Refresh prices"),139,481,-7,function() start() end)
     sourceButton=button(content,"Auctionator",123,350,-7,function()
         if job then return end
         if mode=="cache" then mode="live"
@@ -662,7 +763,7 @@ local function buildPane()
         scroll:SetVerticalScroll(0)
         render()
     end)
-    status=front(content,"",743,15,-39)
+    status=front(content,"",562,15,-39)
     searchBox=CreateFrame("EditBox",nil,content,"InputBoxTemplate")
     searchBox:SetSize(180,20)
     searchBox:SetPoint("TOPLEFT",590,-40)
@@ -698,7 +799,7 @@ local function buildPane()
             b.label=label
             headers[id]=b
             b:SetScript("OnClick",function()
-                if sortBy==id then descending=not descending
+                if sortBy==id or (sortBy=="rep" and id=="fill") then descending=not descending
                 else sortBy,descending=id,false end
                 scroll:SetVerticalScroll(0)
                 render()
@@ -713,9 +814,54 @@ local function buildPane()
     scroll:SetScrollChild(inner)
     scroll:HookScript("OnVerticalScroll",function(_,offset) drawRows(offset) end)
     footer=front(content,T("Наведи курсор на ящик, чтобы увидеть цены всех наборов.  * Данные неполные.",
-        "Hover over a crate for bundle prices.  * Incomplete data."),750,0,0)
+        "Hover over a crate for bundle prices.  * Incomplete data."),216,0,0)
     footer:ClearAllPoints()
     footer:SetPoint("BOTTOMLEFT",content,"BOTTOMLEFT",15,7)
+    local function bottom(label,width,x,fn)
+        local b=button(content,label,width,x,0,fn)
+        b:ClearAllPoints()
+        b:SetPoint("BOTTOMLEFT",content,"BOTTOMLEFT",x,4)
+        return b
+    end
+    planButton=bottom(T("Список покупок","Shopping list"),135,231,function()
+        planPage=1; planPanel:SetShown(not planPanel:IsShown()); render()
+    end)
+    readyButton=bottom(T("Можно сдать","Ready"),116,367,function()
+        readyOnly=not readyOnly; scroll:SetVerticalScroll(0); render()
+    end)
+    repButton=bottom(T("За 100 реп.","Per 100 rep"),110,484,function()
+        sortBy=sortBy=="rep" and "total" or "rep"; descending=false; scroll:SetVerticalScroll(0); render()
+    end)
+    retryButton=bottom("",139,596,function() if doneAt then start(doneAt.failed) end end)
+    planPanel=CreateFrame("Frame",nil,content,"InsetFrameTemplate")
+    planPanel:SetPoint("TOPLEFT",6,-64); planPanel:SetPoint("BOTTOMRIGHT",-6,26)
+    planPanel:SetFrameLevel(scroll:GetFrameLevel()+8); planPanel:EnableMouse(true)
+    local bg=planPanel:CreateTexture(nil,"BACKGROUND")
+    bg:SetAllPoints(); bg:SetColorTexture(.12,.115,.10,1)
+    front(planPanel,T("Сдачи и покупки","Turn-ins and shopping"),260,14,-7)
+    front(planPanel,T("Нажмите на предмет, чтобы найти его на аукционе.","Click an item to search the auction house."),445,280,-7,"GameFontHighlightSmall")
+    planHint=front(planPanel,"",650,14,-39,"GameFontHighlight")
+    planRows={}
+    for i=1,pageSize do
+        local w=CreateFrame("Button",nil,planPanel)
+        planRows[i]=w
+        w:SetSize(730,23); w:SetPoint("TOPLEFT",12,-30-(i-1)*25)
+        w.label=front(w,"",292,0,-4,"GameFontHighlightSmall")
+        w.detail=front(w,"",348,298,-4,"GameFontHighlightSmall")
+        w:SetScript("OnClick",function() auctionSearch(w.item) end)
+        w.minus=button(w,"−",29,651,0,function()
+            local pick=selection[w.entry.id]
+            pick.count=pick.count-1
+            if pick.count==0 then selection[w.entry.id]=nil end
+            render()
+        end)
+        w.plus=button(w,"+",29,685,0,function() selection[w.entry.id].count=selection[w.entry.id].count+1; render() end)
+    end
+    planPrev=button(planPanel,"<",30,12,-235,function() planPage=planPage-1; drawPlan() end)
+    planPageText=front(planPanel,"",68,50,-239)
+    planNext=button(planPanel,">",30,121,-235,function() planPage=planPage+1; drawPlan() end)
+    planPage=1
+    planPanel:Hide()
     emptyState=front(content,"",650,30,-137,"GameFontHighlight")
 end
 local function make()
@@ -728,10 +874,15 @@ local function make()
     pane:SetPoint("BOTTOMRIGHT",root.AuctionsFrame,"BOTTOMRIGHT")
 
     pane:SetScript("OnShow",function()
+        if not selection then
+            selection=M.restoreShopping(ForeverCrateCostsShopping)
+            ForeverCrateCostsShopping=selection
+        end
         local settings=M.storage().settings
-        sortBy=({name=true,fill=true,total=true,shortfall=true})[settings.sort] and settings.sort or sortBy
+        sortBy=({name=true,fill=true,total=true,shortfall=true,rep=quests()})[settings.sort] and settings.sort or sortBy
         descending=settings.desc==true
         bagsOnly=settings.bags==true and not not bagAPI()
+        readyOnly=settings.ready==true and not not bagAPI()
         levelOnly=settings.level==true
         expanded=type(settings.expanded)=="table" and settings.expanded or expanded
         openHistory()

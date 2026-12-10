@@ -1,5 +1,5 @@
 local M={}
-for _,file in ipairs({"Data","Quests","Locations","Pricing","History","Snapshots","Auctionator"}) do
+for _,file in ipairs({"Data","Quests","Locations","Pricing","Shopping","History","Snapshots","Auctionator"}) do
     assert(loadfile("ForeverCrateCosts/"..file..".lua"))("ForeverCrateCosts",M)
 end
 local id,box,scope=2447,248682,"test"
@@ -59,3 +59,15 @@ assert(M.quote(partial,5)==20 and M.quote(partial,20)==42 and M.quote(nil,0)==0)
 print("PASS: optional adapter, callback deduplication, partial coverage, source separation, migration, statistics, materials and shared inventory")
 assert(M.referencePrice(id,{}).state=="vendor" and M.referencePrice(999999,{}).state=="missing")
 assert(M.referencePrice(id,{{source="auctionator",time=10,items={[id]=quote(99)}}}).state=="historical")
+
+
+local picks=M.restoreShopping({[box]={count=2,option=id},bad=5,[16000]={count=-1}})
+local shopping=M.shoppingList(picks,{[box]=2,[id]=25},{[id]={unit=9}},4)
+assert(shopping.needs[id].need==40 and shopping.needs[id].missing==15 and shopping.total==135)
+assert(M.shoppingList(picks,{[box]=2,[id]=25},{},4).total==nil)
+assert(M.shoppingList(picks,{[box]=2,[id]=40},{},4).total==0)
+local big=M.compactBook(id,{commodity=false,lots={{20,40},{20,60},{20,80}}},45)
+assert(M.quote(big,45)==180 and not big.lots)
+local shared=M.restoreShopping({[248710]={count=1,option=10560},[264085]={count=1,option=10560}})
+local combined=M.shoppingList(shared,{[248710]=1,[264085]=1,[10560]=10},{[10560]={unit=4}},4)
+assert(combined.needs[10560].need==13 and combined.needs[10560].missing==3 and combined.total==12)
