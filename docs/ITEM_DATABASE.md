@@ -7,3 +7,5 @@ Quality, class, stack, binding, names, base buy pack amount and unit sell amount
 ## Writ reputation
 
 The December 8 hotfix makes each Craftsman’s Writ a one-time quest per character. The 45 Journeyman writs grant 175 base reputation, the 60 Expert writs grant 225 and the 45 Artisan writs grant 300. The comparison uses (writ buyout + full required goods cost) × 100 / base reputation, before display rounding. The required goods and the writ are both valued even if already in bags. [Blizzard hotfix](https://us.forums.blizzard.com/en/wow/t/2403040/1)
+
+The entry level is the minimum quest level for writs. Expert requires level 20 and Artisan requires 35 under the same hotfix. The archived DB2 item fields retain the client build values.

@@ -7916,7 +7916,7 @@
   },
   "264056": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94256,
    "turnIn": "Badlands / Lotwil Veriatus",
    "turnInRu": "Бесплодные земли / Лотвиль Вериатус",
@@ -7930,7 +7930,7 @@
   },
   "264057": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94257,
    "turnIn": "Desolace / Centaur Pariah",
    "turnInRu": "Пустоши / Кентавр-пария",
@@ -7944,7 +7944,7 @@
   },
   "264058": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94258,
    "turnIn": "Dustwallow Marsh / Mudcrush Durtfeet",
    "turnInRu": "Пылевые топи / Дробильщик Грязноног",
@@ -7958,7 +7958,7 @@
   },
   "264059": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94259,
    "turnIn": "Felwood / Greta Mosshoof",
    "turnInRu": "Оскверненный лес / Грета Замшелое Копыто",
@@ -7972,7 +7972,7 @@
   },
   "264060": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94260,
    "turnIn": "Feralas / Scout Raroul",
    "turnInRu": "Фералас / Разведчик Рарул",
@@ -7986,7 +7986,7 @@
   },
   "264061": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94261,
    "turnIn": "Moonglade / Dendrite Starblaze",
    "turnInRu": "Лунная поляна / Dendrite Starblaze",
@@ -8000,7 +8000,7 @@
   },
   "264062": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94262,
    "turnIn": "Riverglades / Spek",
    "turnInRu": "Лесоречье / Spek",
@@ -8014,7 +8014,7 @@
   },
   "264063": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94263,
    "turnIn": "Searing Gorge / Durganon",
    "turnInRu": "Тлеющее ущелье / Дурганон",
@@ -8028,7 +8028,7 @@
   },
   "264064": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94264,
    "turnIn": "Swamp of Sorrows / Mukomonji",
    "turnInRu": "Болото Печали / Мукомонджи",
@@ -8042,7 +8042,7 @@
   },
   "264065": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94265,
    "turnIn": "Tanaris / Alchemist Pestlezugg",
    "turnInRu": "Танарис / Alchemist Pestlezugg",
@@ -8056,7 +8056,7 @@
   },
   "264066": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94266,
    "turnIn": "The Hinterlands / Juo",
    "turnInRu": "Внутренние земли / Джуо",
@@ -8070,7 +8070,7 @@
   },
   "264067": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94267,
    "turnIn": "Un'Goro Crater / Spark Nilminer",
    "turnInRu": "Кратер Ун'Горо / Искр Пустокоп",
@@ -8084,7 +8084,7 @@
   },
   "264068": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94268,
    "turnIn": "Badlands / Furious Shadowforge Digger",
    "turnInRu": "Бесплодные земли / Furious Shadowforge Digger",
@@ -8098,7 +8098,7 @@
   },
   "264069": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94269,
    "turnIn": "Desolace / Bibbly F'utzbuckle",
    "turnInRu": "Пустоши / Биббли Скобкофуз",
@@ -8112,7 +8112,7 @@
   },
   "264070": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94270,
    "turnIn": "Dustwallow Marsh / Ugbert",
    "turnInRu": "Пылевые топи / Угберт",
@@ -8126,7 +8126,7 @@
   },
   "264071": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94271,
    "turnIn": "Felwood / Taronn Redfeather",
    "turnInRu": "Оскверненный лес / Тарун Красное Перо",
@@ -8140,7 +8140,7 @@
   },
   "264072": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94272,
    "turnIn": "Feralas / Scout Raroul",
    "turnInRu": "Фералас / Разведчик Рарул",
@@ -8154,7 +8154,7 @@
   },
   "264073": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94273,
    "turnIn": "Moonglade / Meliri",
    "turnInRu": "Лунная поляна / Meliri",
@@ -8168,7 +8168,7 @@
   },
   "264074": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94274,
    "turnIn": "Riverglades / Spek",
    "turnInRu": "Лесоречье / Spek",
@@ -8182,7 +8182,7 @@
   },
   "264075": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94275,
    "turnIn": "Searing Gorge / Master Smith Burninate",
    "turnInRu": "Тлеющее ущелье / Master Smith Burninate",
@@ -8196,7 +8196,7 @@
   },
   "264076": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94276,
    "turnIn": "Swamp of Sorrows / Mukomonji",
    "turnInRu": "Болото Печали / Мукомонджи",
@@ -8210,7 +8210,7 @@
   },
   "264077": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94277,
    "turnIn": "Tanaris / Spigot Operator Luglunket",
    "turnInRu": "Танарис / Оператор крана Тормозиллер",
@@ -8224,7 +8224,7 @@
   },
   "264078": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94278,
    "turnIn": "The Hinterlands / Gilveradin Sunchaser",
    "turnInRu": "Внутренние земли / Гилверадин Ловчий Солнца",
@@ -8238,7 +8238,7 @@
   },
   "264079": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94279,
    "turnIn": "Un'Goro Crater / Torwa Pathfinder",
    "turnInRu": "Кратер Ун'Горо / Torwa Pathfinder",
@@ -8252,7 +8252,7 @@
   },
   "264080": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94280,
    "turnIn": "Badlands / Garyanne Fleezlebop",
    "turnInRu": "Бесплодные земли / Garyanne Fleezlebop",
@@ -8266,7 +8266,7 @@
   },
   "264081": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94281,
    "turnIn": "Desolace / Bibbly F'utzbuckle",
    "turnInRu": "Пустоши / Биббли Скобкофуз",
@@ -8280,7 +8280,7 @@
   },
   "264082": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94282,
    "turnIn": "Dustwallow Marsh / The Ravenous",
    "turnInRu": "Пылевые топи / Ненасытный",
@@ -8294,7 +8294,7 @@
   },
   "264083": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94283,
    "turnIn": "Felwood / Jessir Moonbow",
    "turnInRu": "Оскверненный лес / Джессира Лунная Радуга",
@@ -8308,7 +8308,7 @@
   },
   "264084": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94284,
    "turnIn": "Feralas / Scout Raroul",
    "turnInRu": "Фералас / Разведчик Рарул",
@@ -8322,7 +8322,7 @@
   },
   "264085": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94285,
    "turnIn": "Moonglade / Narianna",
    "turnInRu": "Лунная поляна / Нарианна",
@@ -8336,7 +8336,7 @@
   },
   "264086": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94286,
    "turnIn": "Riverglades / Spek",
    "turnInRu": "Лесоречье / Spek",
@@ -8350,7 +8350,7 @@
   },
   "264087": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94287,
    "turnIn": "Searing Gorge / Durganon",
    "turnInRu": "Тлеющее ущелье / Дурганон",
@@ -8364,7 +8364,7 @@
   },
   "264088": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94288,
    "turnIn": "Swamp of Sorrows / Bullets Bigblast",
    "turnInRu": "Болото Печали / Пульчик Порохс",
@@ -8378,7 +8378,7 @@
   },
   "264089": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94289,
    "turnIn": "Tanaris / Jhordy Lapforge",
    "turnInRu": "Танарис / Jhordy Lapforge",
@@ -8392,7 +8392,7 @@
   },
   "264090": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94290,
    "turnIn": "The Hinterlands / Rhapsody Shindigger",
    "turnInRu": "Внутренние земли / Рапсод Землекоп",
@@ -8406,7 +8406,7 @@
   },
   "264091": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94291,
    "turnIn": "Un'Goro Crater / Gibbert",
    "turnInRu": "Кратер Ун'Горо / Таратор",
@@ -8420,7 +8420,7 @@
   },
   "264092": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94292,
    "turnIn": "Badlands / Garek",
    "turnInRu": "Бесплодные земли / Гарек",
@@ -8434,7 +8434,7 @@
   },
   "264093": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94293,
    "turnIn": "Desolace / Azore Aldamort",
    "turnInRu": "Пустоши / Азор Альдаморт",
@@ -8448,7 +8448,7 @@
   },
   "264094": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94294,
    "turnIn": "Dustwallow Marsh / The Ravenous",
    "turnInRu": "Пылевые топи / Ненасытный",
@@ -8462,7 +8462,7 @@
   },
   "264095": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94295,
    "turnIn": "Felwood / Ivy Leafrunner",
    "turnInRu": "Оскверненный лес / Ivy Leafrunner",
@@ -8476,7 +8476,7 @@
   },
   "264096": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94296,
    "turnIn": "Feralas / Scout Raroul",
    "turnInRu": "Фералас / Разведчик Рарул",
@@ -8490,7 +8490,7 @@
   },
   "264097": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94297,
    "turnIn": "Moonglade / Narianna",
    "turnInRu": "Лунная поляна / Нарианна",
@@ -8504,7 +8504,7 @@
   },
   "264098": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94298,
    "turnIn": "Riverglades / Spek",
    "turnInRu": "Лесоречье / Spek",
@@ -8518,7 +8518,7 @@
   },
   "264099": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94299,
    "turnIn": "Searing Gorge / Evonice Sootsmoker",
    "turnInRu": "Тлеющее ущелье / Эвонис Сажекурка",
@@ -8532,7 +8532,7 @@
   },
   "264100": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94300,
    "turnIn": "Swamp of Sorrows / Mukomonji",
    "turnInRu": "Болото Печали / Мукомонджи",
@@ -8546,7 +8546,7 @@
   },
   "264101": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94301,
    "turnIn": "Tanaris / Yeh'kinya",
    "turnInRu": "Танарис / Йе'кинья",
@@ -8560,7 +8560,7 @@
   },
   "264102": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94302,
    "turnIn": "The Hinterlands / Juo",
    "turnInRu": "Внутренние земли / Джуо",
@@ -8574,7 +8574,7 @@
   },
   "264103": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94303,
    "turnIn": "Un'Goro Crater / Nergal",
    "turnInRu": "Кратер Ун'Горо / Нергал",
@@ -8588,7 +8588,7 @@
   },
   "264104": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94304,
    "turnIn": "Badlands / Rigglefuzz",
    "turnInRu": "Бесплодные земли / Ригглфазз",
@@ -8602,7 +8602,7 @@
   },
   "264105": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94305,
    "turnIn": "Desolace / Willow",
    "turnInRu": "Пустоши / Ива",
@@ -8616,7 +8616,7 @@
   },
   "264106": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94306,
    "turnIn": "Dustwallow Marsh / Tabetha",
    "turnInRu": "Пылевые топи / Табета",
@@ -8630,7 +8630,7 @@
   },
   "264107": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94307,
    "turnIn": "Felwood / Eridan Bluewind",
    "turnInRu": "Оскверненный лес / Эридана Грусть Ветра",
@@ -8644,7 +8644,7 @@
   },
   "264108": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94308,
    "turnIn": "Felwood / Impsy",
    "turnInRu": "Оскверненный лес / Бесенок",
@@ -8658,7 +8658,7 @@
   },
   "264109": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94309,
    "turnIn": "Moonglade / Mylentha Riverbend",
    "turnInRu": "Лунная поляна / Милента Излучина Реки",
@@ -8672,7 +8672,7 @@
   },
   "264110": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94310,
    "turnIn": "Riverglades / Spek",
    "turnInRu": "Лесоречье / Spek",
@@ -8686,7 +8686,7 @@
   },
   "264111": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94311,
    "turnIn": "Searing Gorge / Lookout Captain Lolo Longstriker",
    "turnInRu": "Тлеющее ущелье / Lookout Captain Lolo Longstriker",
@@ -8700,7 +8700,7 @@
   },
   "264112": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94312,
    "turnIn": "Swamp of Sorrows / Bullets Bigblast",
    "turnInRu": "Болото Печали / Пульчик Порохс",
@@ -8714,7 +8714,7 @@
   },
   "264113": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94313,
    "turnIn": "Tanaris / Vizzklick",
    "turnInRu": "Танарис / Визглик",
@@ -8728,7 +8728,7 @@
   },
   "264114": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94314,
    "turnIn": "The Hinterlands / Atal'al Exile",
    "turnInRu": "Внутренние земли / Atal'al Exile",
@@ -8742,7 +8742,7 @@
   },
   "264115": {
    "kind": "writ",
-   "level": 10,
+   "level": 20,
    "quest": 94315,
    "turnIn": "Un'Goro Crater / Petra Grossen",
    "turnInRu": "Кратер Ун'Горо / Petra Grossen",
@@ -8756,7 +8756,7 @@
   },
   "264116": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94316,
    "turnIn": "Azshara / Archmage Xylem",
    "turnInRu": "Азшара / Верховный маг Ксилем",
@@ -8770,7 +8770,7 @@
   },
   "264117": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94317,
    "turnIn": "Blasted Lands / Kum'isha the Collector",
    "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
@@ -8784,7 +8784,7 @@
   },
   "264118": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94318,
    "turnIn": "Burning Steppes / Gorzeeki Wildeyes",
    "turnInRu": "Пылающие степи / Gorzeeki Wildeyes",
@@ -8798,7 +8798,7 @@
   },
   "264119": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94319,
    "turnIn": "Deadwind Pass / Hastings",
    "turnInRu": "Перевал Мертвого Ветра / Гастингс",
@@ -8812,7 +8812,7 @@
   },
   "264120": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94320,
    "turnIn": "Eastern Plaguelands / Adon",
    "turnInRu": "Восточные Чумные земли / Adon",
@@ -8826,7 +8826,7 @@
   },
   "264121": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94321,
    "turnIn": "Winterspring / Earthcaller Franzahl",
    "turnInRu": "Зимние Ключи / Earthcaller Franzahl",
@@ -8840,7 +8840,7 @@
   },
   "264122": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94322,
    "turnIn": "Silithus / Jarund Stoutstrider",
    "turnInRu": "Силитус / Джанруд Отважный Странник",
@@ -8854,7 +8854,7 @@
   },
   "264123": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94323,
    "turnIn": "Western Plaguelands / Kirala Fairgrass",
    "turnInRu": "Западные Чумные земли / Кирала Мягкая Трава",
@@ -8868,7 +8868,7 @@
   },
   "264124": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94324,
    "turnIn": "Winterspring / Bor'dorc",
    "turnInRu": "Зимние Ключи / Бор'дорк",
@@ -8882,7 +8882,7 @@
   },
   "264125": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94325,
    "turnIn": "Azshara / Rayan Dawnrisen",
    "turnInRu": "Азшара / Райан Жаворонок",
@@ -8896,7 +8896,7 @@
   },
   "264126": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94326,
    "turnIn": "Blasted Lands / Kum'isha the Collector",
    "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
@@ -8910,7 +8910,7 @@
   },
   "264127": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94327,
    "turnIn": "Burning Steppes / Ugkragg",
    "turnInRu": "Пылающие степи / Ugkragg",
@@ -8924,7 +8924,7 @@
   },
   "264128": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94328,
    "turnIn": "Deadwind Pass / Calliard",
    "turnInRu": "Перевал Мертвого Ветра / Calliard",
@@ -8938,7 +8938,7 @@
   },
   "264129": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94329,
    "turnIn": "Eastern Plaguelands / Injured Soldier",
    "turnInRu": "Восточные Чумные земли / Injured Soldier",
@@ -8952,7 +8952,7 @@
   },
   "264130": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94330,
    "turnIn": "Winterspring / Earthcaller Franzahl",
    "turnInRu": "Зимние Ключи / Earthcaller Franzahl",
@@ -8966,7 +8966,7 @@
   },
   "264131": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94331,
    "turnIn": "Silithus / Cenarion Hold Berserker",
    "turnInRu": "Силитус / Cenarion Hold Berserker",
@@ -8980,7 +8980,7 @@
   },
   "264132": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94332,
    "turnIn": "Western Plaguelands / Suspicious Adventurer",
    "turnInRu": "Западные Чумные земли / Подозрительный искатель приключений",
@@ -8994,7 +8994,7 @@
   },
   "264133": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94333,
    "turnIn": "Winterspring / Xizzer Fizzbolt",
    "turnInRu": "Зимние Ключи / Ксиззер Шумоболт",
@@ -9008,7 +9008,7 @@
   },
   "264134": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94334,
    "turnIn": "Azshara / Rayan Dawnrisen",
    "turnInRu": "Азшара / Райан Жаворонок",
@@ -9022,7 +9022,7 @@
   },
   "264135": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94335,
    "turnIn": "Blasted Lands / Kum'isha the Collector",
    "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
@@ -9036,7 +9036,7 @@
   },
   "264136": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94336,
    "turnIn": "Burning Steppes / Ugkragg",
    "turnInRu": "Пылающие степи / Ugkragg",
@@ -9050,7 +9050,7 @@
   },
   "264137": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94337,
    "turnIn": "Deadwind Pass / Hastings",
    "turnInRu": "Перевал Мертвого Ветра / Гастингс",
@@ -9064,7 +9064,7 @@
   },
   "264138": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94338,
    "turnIn": "Eastern Plaguelands / Light’s Hope Chapel / Caretaker Alen",
    "turnInRu": "Восточные Чумные земли / Часовня Последней Надежды / Caretaker Alen",
@@ -9078,7 +9078,7 @@
   },
   "264139": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94339,
    "turnIn": "Mount Hyjal / Kaylaena Springwhisper",
    "turnInRu": "Гора Хиджал / Кайлена Шепот Ключей",
@@ -9092,7 +9092,7 @@
   },
   "264140": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94340,
    "turnIn": "Silithus / Khur Hornstriker",
    "turnInRu": "Силитус / Khur Hornstriker",
@@ -9106,7 +9106,7 @@
   },
   "264141": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94341,
    "turnIn": "Western Plaguelands / Suspicious Adventurer",
    "turnInRu": "Западные Чумные земли / Подозрительный искатель приключений",
@@ -9120,7 +9120,7 @@
   },
   "264142": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94342,
    "turnIn": "Winterspring / Everlook / Umi Rumplesnicker",
    "turnInRu": "Зимние Ключи / Круговзор / Юми Румпельшникер",
@@ -9134,7 +9134,7 @@
   },
   "264143": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94343,
    "turnIn": "Azshara / Ziv'al",
    "turnInRu": "Азшара / Зив'ал",
@@ -9148,7 +9148,7 @@
   },
   "264144": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94344,
    "turnIn": "Blasted Lands / Kum'isha the Collector",
    "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
@@ -9162,7 +9162,7 @@
   },
   "264145": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94345,
    "turnIn": "Burning Steppes / Scorched Dwarf",
    "turnInRu": "Пылающие степи / Опаленный дворф",
@@ -9176,7 +9176,7 @@
   },
   "264146": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94346,
    "turnIn": "Deadwind Pass / Hastings",
    "turnInRu": "Перевал Мертвого Ветра / Гастингс",
@@ -9190,7 +9190,7 @@
   },
   "264147": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94347,
    "turnIn": "Eastern Plaguelands / Light’s Hope Chapel / Quartermaster Miranda Breechlock",
    "turnInRu": "Восточные Чумные земли / Часовня Последней Надежды / Интендант Миранда Бричлок",
@@ -9204,7 +9204,7 @@
   },
   "264148": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94348,
    "turnIn": "Winterspring / Earthcaller Franzahl",
    "turnInRu": "Зимние Ключи / Earthcaller Franzahl",
@@ -9218,7 +9218,7 @@
   },
   "264149": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94349,
    "turnIn": "Silithus / Zannok Hidepiercer",
    "turnInRu": "Силитус / Заннок Проткни-Шкуру",
@@ -9232,7 +9232,7 @@
   },
   "264150": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94350,
    "turnIn": "Western Plaguelands / Fallen Adventurer",
    "turnInRu": "Западные Чумные земли / Павшая искательница приключений",
@@ -9246,7 +9246,7 @@
   },
   "264151": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94351,
    "turnIn": "Winterspring / Everlook / Blixxrak",
    "turnInRu": "Зимние Ключи / Круговзор / Blixxrak",
@@ -9260,7 +9260,7 @@
   },
   "264152": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94352,
    "turnIn": "Azshara / Joy Ar'nareth",
    "turnInRu": "Азшара / Джой Ар'нарет",
@@ -9274,7 +9274,7 @@
   },
   "264153": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94353,
    "turnIn": "Blasted Lands / Kum'isha the Collector",
    "turnInRu": "Выжженные земли / Кум'иша Коллекционер",
@@ -9288,7 +9288,7 @@
   },
   "264154": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94354,
    "turnIn": "Burning Steppes / Gorzeeki Wildeyes",
    "turnInRu": "Пылающие степи / Gorzeeki Wildeyes",
@@ -9302,7 +9302,7 @@
   },
   "264155": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94355,
    "turnIn": "Deadwind Pass / Hastings",
    "turnInRu": "Перевал Мертвого Ветра / Гастингс",
@@ -9316,7 +9316,7 @@
   },
   "264156": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94356,
    "turnIn": "Eastern Plaguelands / Egan",
    "turnInRu": "Восточные Чумные земли / Эган",
@@ -9330,7 +9330,7 @@
   },
   "264157": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94357,
    "turnIn": null,
    "turnInRu": null,
@@ -9344,7 +9344,7 @@
   },
   "264158": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94358,
    "turnIn": "Silithus / Hermit Ortell",
    "turnInRu": "Силитус / Hermit Ortell",
@@ -9358,7 +9358,7 @@
   },
   "264159": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94359,
    "turnIn": "Western Plaguelands / An Old Tombstone",
    "turnInRu": "Западные Чумные земли / Старый надгробный камень",
@@ -9372,7 +9372,7 @@
   },
   "264160": {
    "kind": "writ",
-   "level": 10,
+   "level": 35,
    "quest": 94360,
    "turnIn": "Winterspring / Zelizax",
    "turnInRu": "Зимние Ключи / Зелизакс",

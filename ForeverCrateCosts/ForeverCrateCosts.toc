@@ -2,7 +2,7 @@
 ## Title: Forever Crate Costs
 ## Notes: Auction buyout costs for crates and writs, with a ten-scan price history.
 ## Notes-ruRU: Стоимость ящиков и заказов на аукционе. Средняя цена за десять сканирований.
-## Version: 1.7.1
+## Version: 1.7.2
 ## SavedVariables: ForeverCrateCostsHistory, ForeverCrateCostsDB
 ## SavedVariablesPerCharacter: ForeverCrateCostsShopping
 ## OptionalDeps: Auctionator

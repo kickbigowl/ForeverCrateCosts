@@ -76,7 +76,10 @@ assert(combined.needs[10560].need==13 and combined.needs[10560].missing==3 and c
 -- Guard the real catalogue, the sort direction and its full-price numerator.
 local rewardCounts={}
 for _,quest in ipairs(M.quests) do
-    if not quest.delivery then rewardCounts[quest.rep]=(rewardCounts[quest.rep] or 0)+1 end
+    if not quest.delivery then
+        rewardCounts[quest.rep]=(rewardCounts[quest.rep] or 0)+1
+        assert(quest[2]==({[175]=10,[225]=20,[300]=35})[quest.rep])
+    end
 end
 assert(rewardCounts[175]==45 and rewardCounts[225]==60 and rewardCounts[300]==45)
 local journeyman,expert,artisan=M.shoppingEntries[264011],M.shoppingEntries[264056],M.shoppingEntries[264116]
@@ -120,3 +123,22 @@ assert(planned()==1 and M.writState(expert)=="available")
 M.refreshQuestFlags(expert.questID)
 assert(planned()==0 and M.writState(expert)=="completed")
 print("PASS: writ rewards, full cost per 100 reputation, quest flags and one-time shopping")
+
+for _,entry in ipairs({expert,artisan}) do
+    local qty=entry[5][1][2]
+    local bags={[entry[1]]=1,[entry[5][1][1]]=qty}
+    local function ranks(cap,player,onlyReady)
+        return M.rank({entry},{},cap,"total",false,3,"",bags,bags,onlyReady,player)
+    end
+    -- Fresh addon session on a character who has not completed this quest.
+    assert(loadfile("ForeverCrateCosts/Pricing.lua"))("ForeverCrateCosts",M)
+    local threshold=entry[2]
+    assert(#ranks(threshold-1,threshold-1,false)==0)
+    assert(ranks(100,threshold-1,false)[1].ready==0 and #ranks(100,threshold-1,true)==0)
+    assert(ranks(threshold,threshold,true)[1].ready==1)
+    C_QuestLog.IsQuestFlaggedCompleted=function(q) return q==entry.questID end
+    assert(loadfile("ForeverCrateCosts/Pricing.lua"))("ForeverCrateCosts",M)
+    assert(#ranks(100,threshold,true)==0 and not M.canPlan(entry))
+    C_QuestLog.IsQuestFlaggedCompleted=function() return false end
+end
+print("PASS: writ level thresholds, bags and per-character status after a fresh load")

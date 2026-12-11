@@ -103,7 +103,8 @@ local function data()
     return mode=="cache" and cached or books
 end
 local levelOnly = false
-local function maxLevel() return levelOnly and not bagsOnly and UnitLevel("player") or 100 end
+local characterLevel=0
+local function maxLevel() return levelOnly and not bagsOnly and characterLevel or 100 end
 local function front(p, text, width, x, y, font)
     local s = p:CreateFontString(nil,"OVERLAY",font or "GameFontHighlight")
     s:SetPoint("TOPLEFT",x,y)
@@ -478,7 +479,7 @@ render=function()
     for id,h in pairs(headers) do
         h:SetText(h.label..((id==sortBy or (id=="fill" and sortBy=="rep")) and (descending and " |TInterface\\Buttons\\Arrow-Down-Down:10|t" or " |TInterface\\Buttons\\Arrow-Up-Up:10|t") or ""))
     end
-    local rows=M.visible(M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags,readyOnly),expanded,sortBy)
+    local rows=M.visible(M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags,readyOnly,characterLevel),expanded,sortBy)
     emptyState:SetShown(#rows==0)
     emptyState:SetText(bagsOnly and next(bags)==nil and T("В сумках нет предметов из этого списка.",
         "No items from this list in your bags.") or T("Нет совпадений.","No matching entries."))
@@ -705,7 +706,7 @@ start=function(retryIds)
             if item.missing>0 and not item.bound then add(item.id) end
         end
     else
-        local rows=M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags,readyOnly)
+        local rows=M.rank(catalog,data(),maxLevel(),sortBy,descending,ru and 4 or 3,query,bagsOnly and bags or nil,bags,readyOnly,characterLevel)
         for _,row in ipairs(rows) do
             for _,opt in ipairs(row.crate[5]) do add(opt[1]) end
             if not row.crate.bound then add(row.crate[1]) end
@@ -900,6 +901,7 @@ local function make()
         bagsOnly=settings.bags==true and not not bagAPI()
         readyOnly=settings.ready==true and not not bagAPI()
         levelOnly=settings.level==true
+        characterLevel=UnitLevel("player") or 0
         expanded=type(settings.expanded)=="table" and settings.expanded or expanded
         openHistory()
         if not content then buildPane() end
@@ -994,7 +996,7 @@ SlashCmdList.FOREVERCRATECOSTS=function(args)
     end
 end
 local events = {
-    QUEST_LOG_UPDATE=true, QUEST_TURNED_IN=true, ADDON_LOADED=true, PLAYER_LOGIN=true, BANKFRAME_OPENED=true, BANKFRAME_CLOSED=true, AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, PLAYER_LOGOUT=true, BAG_UPDATE_DELAYED=true,
+    PLAYER_LEVEL_UP=true, QUEST_LOG_UPDATE=true, QUEST_TURNED_IN=true, ADDON_LOADED=true, PLAYER_LOGIN=true, BANKFRAME_OPENED=true, BANKFRAME_CLOSED=true, AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true, PLAYER_LOGOUT=true, BAG_UPDATE_DELAYED=true,
     COMMODITY_SEARCH_RESULTS_ADDED="commodity", COMMODITY_SEARCH_RESULTS_UPDATED="commodity",
     ITEM_SEARCH_RESULTS_ADDED="item", ITEM_SEARCH_RESULTS_UPDATED="item",
 }
@@ -1012,6 +1014,9 @@ for ev in pairs(events) do frame:RegisterEvent(ev) end
 frame:SetScript("OnEvent",function(_,ev,key)
     if ev=="ADDON_LOADED" or ev=="PLAYER_LOGIN" then
         if ev=="PLAYER_LOGIN" or key=="Auctionator" or key=="ForeverCrateCosts" then M.auctionator.attach(updated) end
+    elseif ev=="PLAYER_LEVEL_UP" then
+        characterLevel=key
+        render()
     elseif ev=="QUEST_LOG_UPDATE" or ev=="QUEST_TURNED_IN" then
         M.refreshQuestFlags(ev=="QUEST_TURNED_IN" and key)
         if pane and pane:IsVisible() and not M.questRefreshPending then

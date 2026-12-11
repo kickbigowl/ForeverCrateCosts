@@ -120,7 +120,7 @@ local function searchEntry(crate, locale)
     indexes[locale][crate] = entry
     return entry
 end
-function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inventory, readyOnly)
+function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inventory, readyOnly, characterLevel)
     locale=locale or 3
     local rows={}
     local q=M.fold(search):match("^%s*(.-)%s*$")
@@ -157,7 +157,7 @@ function M.rank(crates, books, level, sortBy, desc, locale, search, owned, inven
             local readyCount=crate.delivery and haveBox or math.min(haveBox,ready)
             local writState=M.writState(crate)
             if writState then
-                readyCount=writState=="available" and math.min(1,readyCount) or 0
+                readyCount=writState=="available" and crate[2]<=(characterLevel or level) and math.min(1,readyCount) or 0
             end
             if not readyOnly or readyCount>0 then
                 local complete=allMat and books[crate[1]]~=nil and not books[crate[1]].uncertain

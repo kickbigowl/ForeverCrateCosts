@@ -126,6 +126,7 @@ local now, timer=0,nil
 local zone=1454
 GetRealmID=function() return 42 end
 GetCurrentRegionName=function() return "EU" end
+UnitLevel=function(unit) assert(unit=="player"); return 19 end
 UnitFactionGroup=function() return "Horde" end
 C_Map={GetBestMapForUnit=function() return zone end}
 GetServerTime=function() return 100000+math.floor(now) end
@@ -200,6 +201,13 @@ local function row()
     return assert(find(function(o) return o.result and o:IsVisible() end))
 end
 button("Задания"):Click()
+search:SetText("94256")
+assert(row().l.text=="20")
+button("Все уровни"):Click()
+assert(not find(function(o) return o.result and o:IsVisible() end))
+event("PLAYER_LEVEL_UP",20)
+assert(row().result.crate.questID==94256)
+button("Мой уровень"):Click()
 search:SetText("94237")
 assert(row().result.crate.questID==94237 and row().a.font=="GameFontHighlight" and row().itemIcon.texture==364037 and row().goodsIcon.texture==108069)
 local scan=button("Обновить цены")
